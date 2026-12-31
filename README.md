@@ -1,5 +1,7 @@
 # RePanel
 
+**Mac Companion preview** · [Guida in italiano, configurazione Microsoft 365 e limiti](mac/README.md)
+
 Turn a spare phone or tablet into a second screen for macOS, Linux or Windows. Follow CPU, memory, disk usage and notifications from a browser. Switch between eight themes. The dashboard works offline with optional online weather.
 
 **Studio 1.0.0-rc.2 · experimental**

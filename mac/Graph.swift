@@ -43,7 +43,8 @@ final class RedirectBlock: NSObject, URLSessionTaskDelegate {
     private var mail = Feed(), chat = Feed()
     var enabled = true
     let callback = "org.repanel.companion://auth"
-    let login = "https://login.microsoftonline.com/organizations/oauth2/v2.0/"
+    private var tenant = "organizations"
+    private var login:String { "https://login.microsoftonline.com/\(tenant)/oauth2/v2.0/" }
     private var anchor: NSWindow?
     func presentationAnchor(for session: ASWebAuthenticationSession) -> ASPresentationAnchor {
         if let w = NSApp.keyWindow { anchor = w; return w }
@@ -59,8 +60,12 @@ final class RedirectBlock: NSObject, URLSessionTaskDelegate {
         let allowed = CharacterSet(charactersIn:"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._~")
         return fields.map { $0.key+"="+($0.value.addingPercentEncoding(withAllowedCharacters:allowed) ?? "") }.joined(separator:"&")
     }
-    func connect(id:String, outlook:Bool, teams:Bool) async throws {
+    func connect(id:String, directory:String, outlook:Bool, teams:Bool) async throws {
         guard UUID(uuidString:id) != nil, outlook || teams else { throw CompanionError.auth }
+        if !directory.isEmpty {
+            guard let uuid = UUID(uuidString:directory) else {throw CompanionError.auth}
+            tenant = uuid.uuidString
+        }
         client = id
         scope = "offline_access" + (outlook ? " Mail.ReadBasic" : "") + (teams ? " Chat.Read User.Read" : "")
         let state = UUID().uuidString

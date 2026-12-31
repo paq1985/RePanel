@@ -3,11 +3,23 @@ import EventKit
 import AppKit
 
 @MainActor final class Panel: ObservableObject {
-    @Published var status = "Fermo", pin = "", addresses:[String] = []
-    @Published var running = false, ready = false, lan = false, cert:URL?, password = ""
-    @Published var calendar = false, power = true, calendarNote = ""
+    @Published var status = "Fermo"
+    @Published var pin = ""
+    @Published var addresses:[String] = []
+    @Published var running = false
+    @Published var ready = false
+    @Published var lan = false
+    @Published var cert:URL?
+    @Published var password = ""
+    @Published var calendar = false
+    @Published var power = true
+    @Published var calendarNote = ""
     @Published var client = UserDefaults.standard.string(forKey:"clientID") ?? ""
-    @Published var teams = false, mail = false, graphStatus = "", connected = false
+    @Published var directory = UserDefaults.standard.string(forKey:"directoryID") ?? ""
+    @Published var teams = false
+    @Published var mail = false
+    @Published var graphStatus = ""
+    @Published var connected = false
     private var host:Host?, battery = Battery(), graph:Graph?
     private let events = EKEventStore()
     private var sent = [Date:Date]()
@@ -103,8 +115,9 @@ import AppKit
         let g = Graph()
         graph = g; connected = true; graphStatus = "Accesso Microsoft…"
         UserDefaults.standard.set(client,forKey:"clientID")
+        UserDefaults.standard.set(directory,forKey:"directoryID")
         auth = Task {
-            do { try await g.connect(id:client,outlook:mail,teams:teams) }
+            do { try await g.connect(id:client,directory:directory,outlook:mail,teams:teams) }
             catch {if graph === g {disconnect();graphStatus = "Verifica accesso, ID e permessi"};return}
             while !Task.isCancelled && graph === g {
                 var failures = [String]()
@@ -124,10 +137,10 @@ import AppKit
     }
 }
 
-@main struct Companion: App {
+@main @MainActor struct Companion: App {
     @StateObject private var model = Panel()
     var body: some Scene {
-        MenuBarExtra("RePanel",systemImage:"rectangle.connected.to.line.below") {
+        MenuBarExtra("RePanel",systemImage:"display") {
             VStack(alignment:.leading,spacing:11){
                 Label("RePanel",systemImage:"display").font(.title2.bold())
                 Text(model.status).foregroundStyle(.secondary)
@@ -160,6 +173,7 @@ import AppKit
                         Text("Microsoft 365 · facoltativo").font(.headline)
                         if !model.connected {
                             TextField("ID applicazione Entra",text:$model.client)
+                            TextField("ID tenant · facoltativo",text:$model.directory)
                             HStack{Toggle("Outlook",isOn:$model.mail);Toggle("Teams",isOn:$model.teams)}
                             Button("Accedi con Microsoft"){model.login()}.disabled(UUID(uuidString:model.client)==nil || (!model.mail && !model.teams))
                         } else {Button("Disconnetti Microsoft"){model.disconnect()}}

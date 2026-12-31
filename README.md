@@ -17,6 +17,12 @@ The dashboard is a dedicated second screen for system information. It does not m
 
 <br clear="right">
 
+## Mac Companion · separate preview for macOS 14+
+
+[Download the menu bar app for Apple Silicon or Intel](https://github.com/paq1985/RePanel/releases/tag/mac-companion-v0.1.0) · [Setup and privacy guide in Italian](https://github.com/paq1985/RePanel/blob/mac-companion-v0.1.0/mac/README.md)
+
+The companion includes its own RePanel server. Stop any running instance before opening it. Get calendar reminders, MacBook battery alerts and optional Microsoft 365 alerts for new Outlook mail and Teams chats. The app polls Microsoft Graph once a minute with an approved Entra public client ID and delegated permissions. It forwards generic alerts to all paired dashboards without message text. It does not read the macOS Notification Center. The preview has an ad hoc signature and is not notarized.
+
 ## Download and setup
 
 **Release candidate 1.0 RC 2** is the cross-platform preview. The files on `main` still contain the earlier Windows 0.7 RC 1 implementation. For the features above, use the downloads below or [build from the RC 2 tag](https://github.com/paq1985/RePanel/tree/v1.0.0-rc.2#build-and-test).
@@ -31,13 +37,15 @@ The dashboard is a dedicated second screen for system information. It does not m
 
 Start locally at `http://127.0.0.1:8765` on the host computer. To connect a phone or tablet, configure [trusted HTTPS and pairing](https://github.com/paq1985/RePanel/tree/v1.0.0-rc.2#https-and-pairing--collegamento-da-telefono) and enter the one-time PIN in the mobile browser. The preview builds are unsigned. The macOS packages are not notarized. Respect device policies and security warnings.
 
-**Will I see Teams and Outlook alerts?** On Windows, the [experimental listener](https://github.com/paq1985/RePanel/blob/v1.0.0-rc.2/NOTIFICHE.md) requires a developer setup and explicit permission. Only alerts exposed by Windows can appear. On macOS and Linux, RePanel supports system usage alerts and messages submitted through the local API. Keep the dashboard open to see banners.
+**Will I see Teams and Outlook alerts?** On Windows, the [experimental listener](https://github.com/paq1985/RePanel/blob/v1.0.0-rc.2/NOTIFICHE.md) requires a developer setup and explicit permission. Only alerts exposed by Windows can appear. The standard macOS and Linux builds support system usage alerts and messages submitted through the local API. For Microsoft 365 on Mac, see the [separate Companion preview](https://github.com/paq1985/RePanel/releases/tag/mac-companion-v0.1.0). Keep the dashboard open to see banners.
 
 ## Guida in italiano
 
 Puoi **riutilizzare un vecchio smartphone o tablet** come pannello per monitorare il PC o il Mac. Scarica la [demo interattiva](https://github.com/paq1985/RePanel/releases/download/v1.0.0-rc.2/RePanel-Demo.html), aprila nel browser e tocca **+ Avviso** per provare le notifiche simulate. In **Studio** trovi il timer, l’orologio e il meteo facoltativo.
 
-Per vedere i dati reali, avvia sul computer la versione adatta dalla tabella. Per collegare il telefono serve un certificato HTTPS attendibile per l’indirizzo del computer. Segui la [guida alla connessione](https://github.com/paq1985/RePanel/tree/v1.0.0-rc.2#https-and-pairing--collegamento-da-telefono). Il PIN è monouso. Le notifiche automatiche delle app desktop richiedono il componente sperimentale per Windows.
+Per vedere i dati reali, avvia sul computer la versione adatta dalla tabella. Per collegare il telefono serve un certificato HTTPS attendibile per l’indirizzo del computer. Segui la [guida alla connessione](https://github.com/paq1985/RePanel/tree/v1.0.0-rc.2#https-and-pairing--collegamento-da-telefono). Il PIN è monouso. Per gli avvisi del Centro notifiche di Windows serve il componente sperimentale dedicato.
+
+**Su macOS 14 o successivo** puoi usare [Mac Companion](https://github.com/paq1985/RePanel/releases/tag/mac-companion-v0.1.0) al posto del pacchetto standard. Include il server e si avvia dalla barra dei menu. Calendario e batteria funzionano senza Microsoft. Gli avvisi generici di Outlook e delle chat Teams richiedono un account aziendale o scolastico e la [configurazione di Microsoft Entra](https://github.com/paq1985/RePanel/blob/mac-companion-v0.1.0/mac/README.md).
 
 ## Developer notes for main · Windows 0.7 RC 1
 

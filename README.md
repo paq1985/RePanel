@@ -1,2 +1,46 @@
 # RePanel
-Turn a spare phone or tablet into a Windows dashboard with live metrics, notifications and five themes. Includes an offline demo.
+
+Turn a spare phone or tablet into a second screen for Windows. Follow CPU, memory, disk usage and notifications from a browser. Switch between five themes. The web client has no external dependencies.
+
+**0.7.0-rc.1 • experimental • Windows x64**  
+Try [the offline demo](RePanel-Demo.html) by downloading the HTML and opening it in a browser. It uses synthetic data and makes no network requests. Choose a theme, tap + Avviso and open the banner. Use EN for English. The sample messages are in Italian.
+
+## Quick start
+
+On an authorized computer, extract the portable release and open RePanel.exe. The launcher uses .NET Framework 4.8. The server runtime is bundled. Start locally with Apri sul PC and enter the one-time PIN within five minutes. Sessions expire after 24 hours. Stop the host to revoke all sessions. The default configuration is read-only and loopback only. These binaries are unsigned. Respect OS warnings and workplace policy.
+
+## Prova in italiano
+
+Per provare il pannello sul telefono basta aprire RePanel-Demo.html in un browser con JavaScript. Nessun accesso al PC o alle notifiche reali. Tocca + Avviso, apri il banner e prova i filtri. I dati sono simulati.
+
+Per un PC autorizzato estrai lo ZIP Windows. Avvia RePanel.exe e premi Apri sul PC. Inserisci il PIN monouso. Riduci a icona per lasciare acceso il server. Chiudendo la finestra scadono tutte le associazioni. Se SmartScreen blocca l’avvio su un PC gestito, rivolgiti all’IT. Nessun metodo di avvio sostituisce il permesso aziendale.
+
+## HTTPS and pairing / Collegamento da telefono
+
+External access requires an existing trusted PFX certificate whose SAN includes the private IP used by the phone. Configure REPANEL_PFX with its absolute path and REPANEL_PFX_PASSWORD with its password in the server process environment. Never commit secrets, copy the PFX to the phone or bypass certificate warnings. Restart the launcher, stop local mode and select Wi-Fi or Bluetooth PAN. Open the displayed HTTPS address on the phone and pair. LAN mode listens on every active private IPv4 address including VPNs. Only use trusted networks. Local notification delivery uses loopback HTTP on port 8765. No public port forwarding.
+
+Per la rete serve un certificato PFX attendibile per l’IP privato del PC, con percorso in REPANEL_PFX e password in REPANEL_PFX_PASSWORD. In azienda usa solo certificati, dispositivi e connessioni approvati dall’IT. Se il certificato manca il server rifiuta l’avvio in rete. Il PIN non sostituisce il certificato. Ferma il server locale, seleziona la rete e premi Avvia. La modalità LAN include eventuali VPN.
+
+## Scope
+
+- [Bluetooth PAN](BLUETOOTH.md) and [Windows notification listener](NOTIFICHE.md) are experimental. The listener is optional, requires an authorized development setup and explicit Windows permission. Previews are off by default. All paired clients see the same feed. Only the last 30 entries are kept in memory.
+- Keep the dashboard visible. No background push. Dismissing an item only changes the current page.
+- Commands are disabled by default. On a personally controlled Windows machine only, the server option --controls enables the six predefined commands for every paired client. No per-user permissions.
+- Windows GUI, native toast delivery, hardware metrics and a physical PAN link still require Windows validation. No enterprise certification or code signing.
+
+## Build and test
+
+Use .NET 11 SDK, Python 3.12 and Node.js. From the repository root run
+
+    dotnet publish src/RePanel.Host -c Release -p:UseAppHost=false -o app
+    python scripts/demo.py
+    python -m pip install playwright websockets
+    python -m playwright install chromium
+    python tests/demo.py
+    python tests/api.py
+    python tests/launcher.py
+    python tests/smoke.py
+
+Set TEST_SIGNALR=1 to test the WebSocket handshake. Run tests/no_pan.py only without an active PAN. Build-Windows.cmd creates a console distribution. The GitHub workflow builds the launcher separately. The desktop launcher expects runtime/dotnet.exe in the portable ZIP.
+
+MIT. See LICENSE. Report security issues privately using GitHub security advisories if enabled. Never include a PIN, notification key, certificate or real notification content in a report.

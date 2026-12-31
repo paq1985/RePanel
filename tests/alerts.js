@@ -1,0 +1,14 @@
+var assert=require('node:assert/strict'), Alerts=require('../app/wwwroot/alerts.js');
+var a=new Alerts(), rows=[{id:2},{id:1}];
+assert.equal(a.update(rows).unread,0);
+rows.unshift({id:4},{id:3});
+var first=a.update(rows);
+assert.equal(first.unread,2);
+assert.equal(first.newest.id,4);
+assert.equal(a.update(rows).newest,undefined);
+a.read();
+assert.equal(a.update(rows).unread,0);
+rows.unshift({id:5});
+assert.equal(a.update(rows).unread,1);
+assert.equal(new Alerts().update([]).unread,0);
+console.log('7 checks passed');

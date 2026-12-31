@@ -4,6 +4,15 @@ Turn an old smartphone or tablet into a **real-time PC monitoring dashboard** fo
 
 **[Download RePanel 1.0 RC 2](https://github.com/paq1985/RePanel/releases/tag/v1.0.0-rc.2)** · [Try the HTML demo](https://github.com/paq1985/RePanel/releases/download/v1.0.0-rc.2/RePanel-Demo.html) · [RC 2 source code](https://github.com/paq1985/RePanel/tree/v1.0.0-rc.2) · [Guida in italiano](#guida-in-italiano)
 
+## Guides · Guide
+
+| Feature | English | Italiano |
+| --- | --- | --- |
+| Mac Companion | [Setup and privacy](docs/mac-companion.en.md) | [Avvio e privacy](https://github.com/paq1985/RePanel/blob/mac-companion-v0.1.0/mac/README.md) |
+| Microsoft 365 | [Teams and Outlook on Mac](docs/mac-companion.en.md#microsoft-365-setup) | [Configurazione Microsoft 365](https://github.com/paq1985/RePanel/blob/mac-companion-v0.1.0/mac/README.md#microsoft-365-per-organizzazioni) |
+| Bluetooth PAN | [Connect without Wi-Fi](docs/bluetooth.en.md) | [Connessione senza Wi-Fi](https://github.com/paq1985/RePanel/blob/v1.0.0-rc.2/BLUETOOTH.md) |
+| Windows notifications | [Desktop listener](docs/windows-notifications.en.md) | [Notifiche Windows](https://github.com/paq1985/RePanel/blob/v1.0.0-rc.2/NOTIFICHE.md) |
+
 <img align="right" width="215" src="https://raw.githubusercontent.com/paq1985/RePanel/v1.0.0-rc.2/docs/Studio.png" alt="RePanel Studio on a phone with CPU and RAM meters, a Pomodoro timer, weather and an animated dragon">
 
 ## What can I do with an old tablet?
@@ -19,7 +28,7 @@ The dashboard is a dedicated second screen for system information. It does not m
 
 ## Mac Companion · separate preview for macOS 14+
 
-[Download the menu bar app for Apple Silicon or Intel](https://github.com/paq1985/RePanel/releases/tag/mac-companion-v0.1.0) · [Setup and privacy guide in Italian](https://github.com/paq1985/RePanel/blob/mac-companion-v0.1.0/mac/README.md)
+[Download the menu bar app for Apple Silicon or Intel](https://github.com/paq1985/RePanel/releases/tag/mac-companion-v0.1.0) · [English setup guide](docs/mac-companion.en.md) · [Guida in italiano](https://github.com/paq1985/RePanel/blob/mac-companion-v0.1.0/mac/README.md)
 
 The companion includes its own RePanel server. Stop any running instance before opening it. Get calendar reminders, MacBook battery alerts and optional Microsoft 365 alerts for new Outlook mail and Teams chats. The app polls Microsoft Graph once a minute with an approved Entra public client ID and delegated permissions. It forwards generic alerts to all paired dashboards without message text. It does not read the macOS Notification Center. The preview has an ad hoc signature and is not notarized.
 
@@ -37,7 +46,7 @@ The companion includes its own RePanel server. Stop any running instance before 
 
 Start locally at `http://127.0.0.1:8765` on the host computer. To connect a phone or tablet, configure [trusted HTTPS and pairing](https://github.com/paq1985/RePanel/tree/v1.0.0-rc.2#https-and-pairing--collegamento-da-telefono) and enter the one-time PIN in the mobile browser. The preview builds are unsigned. The macOS packages are not notarized. Respect device policies and security warnings.
 
-**Will I see Teams and Outlook alerts?** On Windows, the [experimental listener](https://github.com/paq1985/RePanel/blob/v1.0.0-rc.2/NOTIFICHE.md) requires a developer setup and explicit permission. Only alerts exposed by Windows can appear. The standard macOS and Linux builds support system usage alerts and messages submitted through the local API. For Microsoft 365 on Mac, see the [separate Companion preview](https://github.com/paq1985/RePanel/releases/tag/mac-companion-v0.1.0). Keep the dashboard open to see banners.
+**Will I see Teams and Outlook alerts?** On Windows, the [experimental listener](docs/windows-notifications.en.md) requires a developer setup and explicit permission. Only alerts exposed by Windows can appear. The standard macOS and Linux builds support system usage alerts and messages submitted through the local API. For Microsoft 365 on Mac, see the [separate Companion preview](https://github.com/paq1985/RePanel/releases/tag/mac-companion-v0.1.0). Keep the dashboard open to see banners.
 
 ## Guida in italiano
 

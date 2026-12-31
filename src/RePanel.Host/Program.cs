@@ -85,7 +85,7 @@ app.Use(async (context, next) =>
     res.Headers["X-Content-Type-Options"] = "nosniff";
     res.Headers["X-Frame-Options"] = "DENY";
     res.Headers["Referrer-Policy"] = "no-referrer";
-    res.Headers["Content-Security-Policy"] = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'";
+    res.Headers["Content-Security-Policy"] = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'";
     res.Headers["Cache-Control"] = "no-store";
     if (!req.IsHttps && req.Host.Host is not ("localhost" or "127.0.0.1")) { res.StatusCode=403; return; }
     if (!allowedHosts.Contains(req.Host.Host) || (req.Host.Port ?? 80) != port ||
@@ -118,7 +118,7 @@ app.Use(async (context, next) =>
 app.MapHub<RefreshHub>("/live");
 app.UseDefaultFiles();
 app.UseStaticFiles();
-app.MapGet("/api/session", (HttpContext ctx) => Results.Ok(new { paired = IsPaired(ctx), version = "0.8.0-beta.1" }));
+app.MapGet("/api/session", (HttpContext ctx) => Results.Ok(new { paired = IsPaired(ctx), version = "0.8.0-beta.5" }));
 app.MapPost("/api/pair", (PairRequest request, HttpContext ctx) =>
 {
     var result = pairing.TryPair(request.Code);
@@ -177,7 +177,7 @@ bool IsPaired(HttpContext context) => context.Request.Cookies.TryGetValue("repan
 static bool FixedEquals(string? actual, string expected) =>
     actual is not null && CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(actual), Encoding.UTF8.GetBytes(expected));
 
-Console.WriteLine("\n  RePanel 0.8.0-beta.1 — your second screen, reimagined\n");
+Console.WriteLine("\n  RePanel 0.8.0-beta.5 — your second screen, reimagined\n");
 Console.WriteLine($"  On this PC: http://127.0.0.1:{port}");
 if (lan)
 {

@@ -7,7 +7,8 @@ with sync_playwright() as pw:
  p.set_default_timeout(3000)
  errors=[]
  p.on('pageerror',lambda e: errors.append(str(e)))
- p.on('request',lambda r: errors.append(r.url) if not r.url.startswith('file:') else None)
+ def offline_check(r): errors.append(r.url) if not r.url.startswith('file:') else None
+ p.on('request',offline_check)
  p.goto(Path('RePanel-Demo.html').resolve().as_uri())
  assert not errors,errors
  for w in [320,390,768,1280]:
@@ -18,7 +19,7 @@ with sync_playwright() as pw:
  p.click('#simulate')
  p.click('#toast')
  assert p.locator('.fresh').count()>=1
- p.click('#readAll')
+ p.click('#options');p.click('#readAll')
  p.click('#sys')
  assert p.inner_text('#cpuValue')!='—'
  assert not errors,errors
@@ -30,7 +31,7 @@ with sync_playwright() as pw:
  for w in (320,390,768,1280):
   p.set_viewport_size(dict(width=w,height=850))
   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),w
- p.click('#feed');p.click('#group');p.click('#quiet');p.click('.mini >> nth=0');assert p.locator('.groupLabel').count()
+ p.click('#feed');p.click('#group');p.click('#quiet');p.click('.more');p.click('.mini >> nth=0');assert p.locator('.groupLabel').count()
  assert not errors,errors
  p.click('#studioTab');p.click('#lock');assert p.is_visible('#shield')
  p.keyboard.press('Escape');assert not p.is_visible('#shield')
@@ -39,4 +40,36 @@ with sync_playwright() as pw:
  assert p.locator('#deck > section').first.get_attribute('id')=='widget-pc'
  assert not errors,errors
  print('Offline demo PASS')
+ p.remove_listener('request',offline_check)
+ # Stub both endpoints so CI never sends real location data.
+ import time
+ def weather_route(route):
+  if 'geocoding-api' in route.request.url:
+   route.fulfill(json={'results':[dict(name='Roma',latitude=41.9,longitude=12.5)]})
+  else:
+   times=[int(time.time())+3600*i for i in range(1,8)]
+   route.fulfill(json=dict(hourly=dict(time=times,temperature_2m=[12]*7,precipitation_probability=[65]*7),
+                           current=dict(temperature_2m=12.2,weather_code=61,is_day=1)))
+ p.route('**/*',weather_route)
+ p.click('#weather')
+ p.locator('#temp',has_text='12').wait_for()
+ p.fill('#city','Roma')
+ p.click('#searchCity')
+ p.click('#results button')
+ p.locator('#place',has_text='Roma').wait_for()
+ p.click('#weatherBox .closeBox')
+ p.click('#bedBtn')
+ assert p.locator('#hoursBig div').count()==6
+ p.click('#lowBtn')
+ p.click('#secondBtn')
+ p.click('#exitBed')
+ p.unroute('**/*')
+ p.route('**/*',lambda route:route.abort())
+ p.click('#weather')
+ p.click('#refresh')
+ p.locator('#condition',has_text='Dato salvato').wait_for()
+ p.click('#disableWx')
+ assert 'Attiva' in p.inner_text('#condition')
+ assert not errors,errors
+ print('Weather and bedside mode PASS')
  b.close()

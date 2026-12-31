@@ -1,9 +1,18 @@
 # RePanel
 
-Turn a spare phone or tablet into a second screen for Windows. Follow CPU, memory, disk usage and notifications from a browser. Switch between eight themes. The web client has no external dependencies.
+Turn a spare phone or tablet into a second screen for Windows. Follow CPU, memory, disk usage and notifications from a browser. Switch between eight themes. The dashboard works offline with optional online weather.
 
-**0.8.0-beta.1 • experimental • Windows x64**  
-Try [the offline demo](RePanel-Demo.html) by downloading the HTML and opening it in a browser. It uses synthetic data and makes no network requests. Choose a theme, tap + Avviso and open the banner. Use EN for English. The sample messages are in Italian.
+**Studio 0.8.0-beta.5 · experimental**
+
+[Download the standalone demo](https://raw.githubusercontent.com/paq1985/RePanel/studio-0.8-beta/RePanel-Demo.html) · [HTML source](RePanel-Demo.html)
+
+Save the HTML file and open it in a browser. The demo simulates notifications and PC metrics. Tap **+ Avviso** to test a notification. Use **EN** for English. Open **Studio** for the bedside clock, six-hour forecast, animated companion, focus timer, per-app alert tones and local music. The Windows host requires a separate build. No new Windows binary accompanies this preview.
+
+<img src="docs/Studio.png" width="320" alt="RePanel Studio on a phone, showing the clock, timer, dragon and PC metrics">
+
+### Weather and privacy
+
+Weather is off by default. Tapping **Attiva meteo** requests the forecast for Salerno. City search sends your query to geocoding-api.open-meteo.com. Forecast requests send city coordinates to api.open-meteo.com. No GPS permission is needed. The browser stores your selection and the last forecast locally. While Studio is visible, it checks for updates every 30 minutes. Use **Disattiva** to remove the saved forecast and stop updates. Network restrictions may prevent weather updates. Weather data by [Open-Meteo](https://open-meteo.com/). Icons by [Lucide](https://lucide.dev/) with license included in studio.css.
 
 ## Quick start
 

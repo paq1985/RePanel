@@ -37,7 +37,7 @@ try:
                 page.select_option('#theme',theme)
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(w,theme)
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),w
-        page.click('.toggle');assert page.locator('.note-item').count()==0;page.click('#all');page.click('#sys');page.click('#feed')
+        page.click('.more');page.click('.toggle');assert page.locator('.note-item').count()==0;page.click('#all');page.click('#sys');page.click('#feed')
         page.click('#language')
         assert page.inner_text('#disconnect')=='Disconnect'
         page.reload()

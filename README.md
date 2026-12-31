@@ -1,6 +1,6 @@
-# RePanel · A system monitor for your phone or tablet
+# RePanel · Real-time system monitoring on any mobile device
 
-Turn an old smartphone or tablet into a **real-time PC monitoring dashboard** for Windows, macOS or Linux. Open the dashboard in a browser to track CPU usage, RAM and disk space, or keep notifications visible while you work. RePanel runs on your computer without a cloud account.
+Turn any mobile device with a compatible browser into a **real-time monitoring dashboard** for Windows, macOS or Linux. Use a smartphone, tablet or another mobile device to track CPU usage, RAM and disk space, or keep notifications visible while you work. RePanel runs on your computer without a cloud account.
 
 **[Download RePanel 1.0 RC 2](https://github.com/paq1985/RePanel/releases/tag/v1.0.0-rc.2)** · [Try the HTML demo](https://github.com/paq1985/RePanel/releases/download/v1.0.0-rc.2/RePanel-Demo.html) · [RC 2 source code](https://github.com/paq1985/RePanel/tree/v1.0.0-rc.2) · [Guida in italiano](#guida-in-italiano)
 
@@ -15,7 +15,7 @@ Turn an old smartphone or tablet into a **real-time PC monitoring dashboard** fo
 
 <img align="right" width="215" src="https://raw.githubusercontent.com/paq1985/RePanel/v1.0.0-rc.2/docs/Studio.png" alt="RePanel Studio on a phone with CPU and RAM meters, a Pomodoro timer, weather and an animated dragon">
 
-## What can I do with an old tablet?
+## What can I do with RePanel on my mobile device?
 
 - **Build a desk display.** Watch live system metrics and get alerts when CPU or memory usage stays high.
 - **Keep an eye on notifications.** Filter alerts by app, pin important messages and assign different sounds. The optional Windows notification listener can forward supported desktop alerts with permission.
@@ -44,15 +44,15 @@ The companion includes its own RePanel server. Stop any running instance before 
 
 [SHA-256 checksums](https://github.com/paq1985/RePanel/releases/download/v1.0.0-rc.2/SHA256SUMS.txt) · [Build and test results](https://github.com/paq1985/RePanel/actions/runs/52972727385) · [MIT license](LICENSE)
 
-Start locally at `http://127.0.0.1:8765` on the host computer. To connect a phone or tablet, configure [trusted HTTPS and pairing](https://github.com/paq1985/RePanel/tree/v1.0.0-rc.2#https-and-pairing--collegamento-da-telefono) and enter the one-time PIN in the mobile browser. The preview builds are unsigned. The macOS packages are not notarized. Respect device policies and security warnings.
+Start locally at `http://127.0.0.1:8765` on the host computer. To connect a mobile device, configure [trusted HTTPS and pairing](https://github.com/paq1985/RePanel/tree/v1.0.0-rc.2#https-and-pairing--collegamento-da-telefono) and enter the one-time PIN in the mobile browser. The preview builds are unsigned. The macOS packages are not notarized. Respect device policies and security warnings.
 
 **Will I see Teams and Outlook alerts?** On Windows, the [experimental listener](docs/windows-notifications.en.md) requires a developer setup and explicit permission. Only alerts exposed by Windows can appear. The standard macOS and Linux builds support system usage alerts and messages submitted through the local API. For Microsoft 365 on Mac, see the [separate Companion preview](https://github.com/paq1985/RePanel/releases/tag/mac-companion-v0.1.0). Keep the dashboard open to see banners.
 
 ## Guida in italiano
 
-Puoi **riutilizzare un vecchio smartphone o tablet** come pannello per monitorare il PC o il Mac. Scarica la [demo interattiva](https://github.com/paq1985/RePanel/releases/download/v1.0.0-rc.2/RePanel-Demo.html), aprila nel browser e tocca **+ Avviso** per provare le notifiche simulate. In **Studio** trovi il timer, l’orologio e il meteo facoltativo.
+Puoi monitorare il tuo computer Windows, macOS o Linux da **qualsiasi dispositivo mobile con un browser compatibile**, inclusi smartphone e tablet. Scarica la [demo interattiva](https://github.com/paq1985/RePanel/releases/download/v1.0.0-rc.2/RePanel-Demo.html), aprila nel browser e tocca **+ Avviso** per provare le notifiche simulate. In **Studio** trovi il timer, l’orologio e il meteo facoltativo.
 
-Per vedere i dati reali, avvia sul computer la versione adatta dalla tabella. Per collegare il telefono serve un certificato HTTPS attendibile per l’indirizzo del computer. Segui la [guida alla connessione](https://github.com/paq1985/RePanel/tree/v1.0.0-rc.2#https-and-pairing--collegamento-da-telefono). Il PIN è monouso. Per gli avvisi del Centro notifiche di Windows serve il componente sperimentale dedicato.
+Per vedere i dati reali, avvia sul computer la versione adatta dalla tabella. Per collegare il dispositivo mobile serve un certificato HTTPS attendibile per l’indirizzo del computer. Segui la [guida alla connessione](https://github.com/paq1985/RePanel/tree/v1.0.0-rc.2#https-and-pairing--collegamento-da-telefono). Il PIN è monouso. Per gli avvisi del Centro notifiche di Windows serve il componente sperimentale dedicato.
 
 **Su macOS 14 o successivo** puoi usare [Mac Companion](https://github.com/paq1985/RePanel/releases/tag/mac-companion-v0.1.0) al posto del pacchetto standard. Include il server e si avvia dalla barra dei menu. Calendario e batteria funzionano senza Microsoft. Gli avvisi generici di Outlook e delle chat Teams richiedono un account aziendale o scolastico e la [configurazione di Microsoft Entra](https://github.com/paq1985/RePanel/blob/mac-companion-v0.1.0/mac/README.md).
 
@@ -67,13 +67,13 @@ On an authorized computer, extract the portable release and open RePanel.exe. Th
 
 ## Prova in italiano
 
-Per provare il pannello sul telefono basta aprire RePanel-Demo.html in un browser con JavaScript. Nessun accesso al PC o alle notifiche reali. Tocca + Avviso, apri il banner e prova i filtri. I dati sono simulati.
+Per provare il pannello sul dispositivo mobile basta aprire RePanel-Demo.html in un browser con JavaScript. Nessun accesso al PC o alle notifiche reali. Tocca + Avviso, apri il banner e prova i filtri. I dati sono simulati.
 
 Per un PC autorizzato estrai lo ZIP Windows. Avvia RePanel.exe e premi Apri sul PC. Inserisci il PIN monouso. Riduci a icona per lasciare acceso il server. Chiudendo la finestra scadono tutte le associazioni. Se SmartScreen blocca l’avvio su un PC gestito, rivolgiti all’IT. Nessun metodo di avvio sostituisce il permesso aziendale.
 
-## HTTPS and pairing / Collegamento da telefono
+## HTTPS and pairing / Collegamento da dispositivo mobile
 
-External access requires an existing trusted PFX certificate whose SAN includes the private IP used by the phone. Configure REPANEL_PFX with its absolute path and REPANEL_PFX_PASSWORD with its password in the server process environment. Never commit secrets, copy the PFX to the phone or bypass certificate warnings. Restart the launcher, stop local mode and select Wi-Fi or Bluetooth PAN. Open the displayed HTTPS address on the phone and pair. LAN mode listens on every active private IPv4 address including VPNs. Only use trusted networks. Local notification delivery uses loopback HTTP on port 8765. No public port forwarding.
+External access requires an existing trusted PFX certificate whose SAN includes the private IP used by the mobile device. Configure REPANEL_PFX with its absolute path and REPANEL_PFX_PASSWORD with its password in the server process environment. Never commit secrets, copy the PFX to the mobile device or bypass certificate warnings. Restart the launcher, stop local mode and select Wi-Fi or Bluetooth PAN. Open the displayed HTTPS address on the phone and pair. LAN mode listens on every active private IPv4 address including VPNs. Only use trusted networks. Local notification delivery uses loopback HTTP on port 8765. No public port forwarding.
 
 Per la rete serve un certificato PFX attendibile per l’IP privato del PC, con percorso in REPANEL_PFX e password in REPANEL_PFX_PASSWORD. In azienda usa solo certificati, dispositivi e connessioni approvati dall’IT. Se il certificato manca il server rifiuta l’avvio in rete. Il PIN non sostituisce il certificato. Ferma il server locale, seleziona la rete e premi Avvia. La modalità LAN include eventuali VPN.
 

@@ -1,0 +1,29 @@
+body[data-theme=cyber]{--a:#ff81eb;--base:#0d0a22;--tile:#211834;--edge:#583266;--sky:#65369d}
+body[data-theme=aqua]{--a:#7af4ec;--base:#001a28;--tile:#073045;--edge:#15576a;--sky:#008c9b}
+body[data-theme=oled]{--base:black;--tile:black;--edge:#333;--sky:black;--a:#eee}
+.studioMode .metrics,.studioMode .dashboard-grid,.studioMode .intro .eyebrow,.studioMode #platform{display:none}
+.studioMode .intro h1{font-size:18px}
+.studioTools,.widget header,.handles{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.widget header{justify-content:space-between;margin-bottom:12px;color:var(--a)}
+#deck{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin:12px 0}
+#deck .wide{grid-column:1/-1}
+.widget{padding:16px;text-align:center;overflow-wrap:anywhere}
+.widget .handles{display:none}.editing .handles{display:flex}
+#studio button,.picker,.mini,.copy button:not(.toggle){display:inline-block;border:1px solid var(--edge);background:var(--base);color:var(--a);border-radius:11px;min-height:40px;padding:8px 11px;margin:3px;font-size:14px;cursor:pointer}
+#studio .grab{cursor:grab;touch-action:none}
+#studio #buddy{display:block;width:100%;margin:0;padding:0;background:transparent;border:none}
+#sprite{width:100%;height:auto;max-width:330px;margin:auto}
+#clock,#countdown{font-size:clamp(34px,6vw,56px);font-weight:600;letter-spacing:-2px;font-variant-numeric:tabular-nums}
+#today,#mood,#song,#remote,#studioStatus{color:#bfd0de;margin:7px auto}
+#studio input{max-width:100%;accent-color:var(--a)}
+#studio input[type=range]{width:100%;display:block;margin:15px auto}
+#calendar{font:inherit;background:var(--base);color:white;border:1px solid var(--edge);border-radius:10px;padding:9px}
+.picker input{width:1px;opacity:0;position:absolute}.picker:focus-within{outline:2px solid white}
+#cover{width:105px;height:105px;margin:auto;border-radius:20px;background:linear-gradient(135deg,#4254aa,#673869);background-size:cover;background-position:center;font-size:54px;line-height:105px}
+#shade,#shield{position:fixed;inset:0;width:100%;height:100%;z-index:90;background:black;opacity:0;pointer-events:none}
+#shield{opacity:1;pointer-events:auto;background:#0006;color:white;font-size:19px;border:none;touch-action:none;z-index:91}
+.note-item{touch-action:pan-y}.groupLabel{color:var(--a);font-size:14px;margin:12px 0 0}
+@media(max-width:540px){#deck{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.widget{padding:10px}.widget header{font-size:13px}#studio button,.picker{padding:7px;font-size:13px}#studio select{max-width:100%}#studio #profile{max-width:41%}#studio #cover{width:80px;height:80px;line-height:80px}#studio #clock,#studio #countdown{font-size:32px}.copy .mini{font-size:12px;margin:2px;padding:6px}}
+
+#messenger{position:fixed;right:12px;bottom:15px;z-index:8;background:var(--tile);border:1px solid var(--a);border-radius:100px;padding:0;box-shadow:0 6px 16px #0005}
+#messenger canvas{width:98px;height:53px;display:block}

@@ -1,8 +1,8 @@
 # RePanel
 
-Turn a spare phone or tablet into a second screen for Windows. Follow CPU, memory, disk usage and notifications from a browser. Switch between five themes. The web client has no external dependencies.
+Turn a spare phone or tablet into a second screen for Windows. Follow CPU, memory, disk usage and notifications from a browser. Switch between eight themes. The web client has no external dependencies.
 
-**0.7.0-rc.1 • experimental • Windows x64**  
+**0.8.0-beta.1 • experimental • Windows x64**  
 Try [the offline demo](RePanel-Demo.html) by downloading the HTML and opening it in a browser. It uses synthetic data and makes no network requests. Choose a theme, tap + Avviso and open the banner. Use EN for English. The sample messages are in Italian.
 
 ## Quick start
@@ -25,7 +25,7 @@ Per la rete serve un certificato PFX attendibile per l’IP privato del PC, con 
 
 - [Bluetooth PAN](BLUETOOTH.md) and [Windows notification listener](NOTIFICHE.md) are experimental. The listener is optional, requires an authorized development setup and explicit Windows permission. Previews are off by default. All paired clients see the same feed. Only the last 30 entries are kept in memory.
 - Keep the dashboard visible. No background push. Dismissing an item only changes the current page.
-- Commands are disabled by default. On a personally controlled Windows machine only, the server option --controls enables the six predefined commands for every paired client. No per-user permissions.
+- Commands are disabled by default. On a personally controlled Windows machine only, the server option --controls enables the predefined commands for every paired client. No per-user permissions.
 - Windows GUI, native toast delivery, hardware metrics and a physical PAN link still require Windows validation. No enterprise certification or code signing.
 
 ## Build and test
@@ -44,3 +44,15 @@ Use .NET 11 SDK, Python 3.12 and Node.js. From the repository root run
 Set TEST_SIGNALR=1 to test the WebSocket handshake. Run tests/no_pan.py only without an active PAN. Build-Windows.cmd creates a console distribution. The GitHub workflow builds the launcher separately. The desktop launcher expects runtime/dotnet.exe in the portable ZIP.
 
 MIT. See LICENSE. Report security issues privately using GitHub security advisories if enabled. Never include a PIN, notification key, certificate or real notification content in a report.
+
+## Studio • 0.8 beta
+
+Open Studio to choose Work, Gaming or Media. Edit shows drag handles, move buttons and a full-width toggle. Each profile saves the widget order and width in browser storage when available. Swipe horizontally outside cards and controls to change pages. Hold the lock overlay for 1.1 seconds to unlock. The brightness control dims the page only. Wake lock, output selection and audio playback depend on browser support and permissions.
+
+In Notifications swipe a card left to hide it, hold it to pin it, or use the buttons. Priority apps sort first after pinned cards. Do not disturb suppresses new banners and sounds while keeping the feed. A pin cannot extend the server's 30-item history. Preferences for notifications reset on reload. Local audio stays on the client. Embedded cover support is limited to common MP3 ID3 APIC frames. The output picker controls the local player. On Windows, the output button opens Sound settings for manual selection.
+
+## Prova rapida
+
+Apri RePanel-Demo.html e scegli Studio. Tocca Modifica per riordinare i widget con la maniglia o le frecce e cambiare larghezza con ↔. Il calendario è un selettore di data locale. Il timer offre intervalli di lavoro e pausa selezionabili. Tocca il drago o genera un avviso. I temi animati sono visibili nella testata Notifiche. Tocca l’acquario per spostare i pesci. I file audio scelti restano sul dispositivo e vanno riselezionati se ricarichi la pagina.
+
+Le azioni Windows sono opzionali e sperimentali. Con --controls tutti i dispositivi associati possono inviare comandi multimediali, aprire impostazioni audio, Teams e Outlook tramite protocolli fissi, Calcolatrice ed Esplora file. L’apertura dipende dalle app registrate e non apre il singolo messaggio. Il tempo di inattività misura l’ultimo input della sessione Windows. Nessuna registrazione dei tasti. Il pet reagisce alla CPU alta e agli avvisi, e dorme dopo tre minuti senza input. Nella demo i valori del PC sono simulati. Questa beta è stata verificata nel browser, non su Windows.

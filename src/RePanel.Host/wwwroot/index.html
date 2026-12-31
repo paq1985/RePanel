@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="icon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="center.css"><script src="center.js" defer></script><script src="alerts.js" defer></script><script src="app.js" defer></script>
+  <link rel="stylesheet" href="center.css"><link rel="stylesheet" href="studio.css"><script src="studio.js" defer></script><script src="center.js" defer></script><script src="alerts.js" defer></script><script src="app.js" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -44,8 +44,8 @@
         <div class="intro-actions"><button class="button subtle" id="fullscreen" data-i18n="fullscreen">Full screen</button><button class="button subtle" id="disconnect" data-i18n="disconnect">Disconnect</button></div>
       </div>
       <p class="notice offline" id="offline" role="status" hidden data-i18n="offline">Connection lost. Values are from the last successful update. Reconnecting…</p>
-      <nav id="switcher"><button id="sys">PC</button><button id="feed">Notifications</button><select id="theme" aria-label="Tema / Theme"></select></nav>
-      <div class="metrics">
+      <nav id="switcher"><button id="sys">PC</button><button id="feed">Notifications</button><button id="studioTab">Studio</button><select id="theme" aria-label="Tema / Theme"></select></nav>
+      <section id="studio" hidden></section><div class="metrics">
         <section class="panel metric">
           <div class="metric-heading"><span class="glyph cpu-symbol" aria-hidden="true"></span><h2>CPU</h2><span class="metric-tag" data-i18n="load">LOAD</span></div>
           <div class="metric-value"><strong id="cpuValue">—</strong><span>%</span></div>
@@ -91,10 +91,10 @@
       </div>
       <section id="inbox" hidden>
         <div class="sky"><canvas id="art" aria-hidden="true"></canvas><div><h2 id="heading"></h2><p id="summary" aria-live="polite"></p></div></div>
-        <div class="tools"><button id="all"></button><button id="unread"></button><select id="apps" aria-label="App"></select><button id="readAll"></button><button id="clear"></button></div>
+        <div class="tools"><button id="all"></button><button id="unread"></button><select id="apps" aria-label="App"></select><button id="readAll"></button><button id="group"></button><button id="quiet"></button><button id="clear"></button></div>
         <div id="noteList"></div><p id="blank"></p><p id="hint"></p>
       </section>
-      <footer><span>RePanel <span class="muted">UI 0.7.0-rc.1</span></span><span id="updated" class="muted">—</span><span class="muted" data-i18n="local">Local connection</span></footer>
+      <footer><span>RePanel <span class="muted">UI 0.8.0-beta.1</span></span><span id="updated" class="muted">—</span><span class="muted" data-i18n="local">Local connection</span></footer>
     </section>
     <p id="loading" class="loading" data-i18n="connecting">Connecting to RePanel…</p>
   </main>

@@ -2,10 +2,13 @@ using Microsoft.AspNetCore.SignalR;
 using System.Runtime.InteropServices;
 
 public record MetricSnapshot(string Host, string Platform, double? Cpu, double? Memory, double? MemoryUsedGb,
-    double? MemoryTotalGb, double? Disk, double? DiskFreeGb, double? DiskTotalGb, long UptimeSeconds, DateTimeOffset At);
+    double? MemoryTotalGb, double? Disk, double? DiskFreeGb, double? DiskTotalGb, long UptimeSeconds, DateTimeOffset At) { public uint IdleSeconds => MetricsService.Idle(); }
 
 public sealed class MetricsService(NotificationStore notices, IHubContext<RefreshHub> hub) : BackgroundService
 {
+    [StructLayout(LayoutKind.Sequential)] struct LastInput { public uint Size, Tick; }
+    [DllImport("user32.dll")] static extern bool GetLastInputInfo(ref LastInput data);
+    public static uint Idle(){ var data=new LastInput{Size=8};return OperatingSystem.IsWindows() && GetLastInputInfo(ref data) ? unchecked((uint)Environment.TickCount-data.Tick)/1000 : 0; }
     private MetricSnapshot current = new(Environment.MachineName, RuntimeInformation.OSDescription,
         null, null, null, null, null, null, null, Environment.TickCount64 / 1000, DateTimeOffset.UtcNow);
     private (ulong Idle, ulong Total)? previous;

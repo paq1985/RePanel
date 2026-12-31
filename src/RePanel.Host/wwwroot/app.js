@@ -46,7 +46,7 @@
   function setPairFeedback(key) { pairFeedback = key; str('pairFeedback', key ? t(key) : ''); }
   function setCommandFeedback(key) { commandFeedback = key; str('commandFeedback', key ? t(key) : ''); }
   function localize() {
-    document.documentElement.lang = language; center.translate(language);
+    document.documentElement.lang = language; center.translate(language);studio.translate(language);
     var labels = document.querySelectorAll('[data-i18n]');
     for (var i = 0; i < labels.length; i++) labels[i].textContent = t(labels[i].getAttribute('data-i18n'));
     str('language', language === 'it' ? 'EN' : 'IT');
@@ -102,9 +102,13 @@
       setTimeout(function () { connectLive(g); }, 15000);
     };
   }
-  var center = new Center(drawChart);
+  var studio=new Studio(function(action,cb){
+    if(!paired||connection!=='online'){cb(false);return;}
+    request('POST','/api/command',{action:action},function(status){cb(status===200);});
+  });
+  var center = new Center(drawChart,studio);
   function setPaired(value) {
-    center.reset();
+    studio.reset(); center.reset();
     generation++; lastPush = 0;
     if (live) { live.close(); live = null; }
     paired = value;
@@ -167,6 +171,7 @@
       }
     }
     drawChart();
+    studio.sample(m,data.commands||[]);
     setControls(data.commands || [], connection !== 'online');
     if(addHistory || last)center.receive(data.notifications || []);
   }

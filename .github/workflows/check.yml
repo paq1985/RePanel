@@ -28,32 +28,75 @@ jobs:
       - run: .\Build-Windows.cmd
       - run: python tests/portable.py
       - run: |
-          Compress-Archive -Path portable/* -DestinationPath RePanel-1.0.0-rc.1-win-x64.zip
-          Get-FileHash RePanel-1.0.0-rc.1-win-x64.zip,RePanel-Demo.html -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } | Set-Content -Encoding ascii SHA256SUMS.txt
+          Compress-Archive -Path portable/* -DestinationPath RePanel-1.0.0-rc.2-win-x64.zip
+          Get-FileHash RePanel-1.0.0-rc.2-win-x64.zip,RePanel-Demo.html -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } | Set-Content -Encoding ascii SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
           name: RePanel-Windows-x64
           if-no-files-found: error
           path: |
-            RePanel-1.0.0-rc.1-win-x64.zip
+            RePanel-1.0.0-rc.2-win-x64.zip
             RePanel-Demo.html
             SHA256SUMS.txt
+  unix:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: macos-15, rid: osx-arm64}
+          - {os: macos-15-intel, rid: osx-x64}
+          - {os: ubuntu-24.04, rid: linux-x64}
+          - {os: ubuntu-24.04-arm, rid: linux-arm64}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 18
+    env:
+      RID: ${{ matrix.rid }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '11.0.x'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install websockets
+      - run: sh scripts/build-unix.sh "$RID"
+      - name: Test extracted archive, pairing, metrics and events
+        run: |
+          folder="RePanel-1.0.0-rc.2-$RID"
+          mkdir "test package"
+          tar -xzf "$folder.tar.gz" -C "test package"
+          export REPANEL_TEST_START="$PWD/test package/$folder/Start-RePanel.command"
+          TEST_SIGNALR=1 python tests/api.py
+          shasum -a 256 "$folder.tar.gz" > "$RID.sha256"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RePanel-${{ matrix.rid }}
+          if-no-files-found: error
+          path: |
+            *.tar.gz
+            *.sha256
   prerelease:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/release/1.0.0-rc.1' && github.repository == 'paq1985/RePanel'
-    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/release/1.0.0-rc.2' && github.repository == 'paq1985/RePanel'
+    needs: [verify, unix]
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: RePanel-Windows-x64
-      - run: sha256sum --check SHA256SUMS.txt
+          pattern: RePanel-*
+          merge-multiple: true
+      - run: |
+          test "$(ls *.tar.gz | wc -l)" = 4
+          test "$(ls *.sha256 | wc -l)" = 4
+          cat *.sha256 >> SHA256SUMS.txt
+          sha256sum --check SHA256SUMS.txt
       - name: Publish tested release candidate
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v1.0.0-rc.1 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
-            --title "RePanel 1.0 RC 1 · Windows x64" \
-            --notes "Download the Windows ZIP, extract all files and open RePanel.exe on an authorized PC. Unsigned preview. Remote clients require trusted HTTPS. The optional Windows listener is provided as developer source and requires explicit permission. Physical Wi-Fi, Bluetooth PAN and notification delivery still need device validation. RePanel-Demo.html runs separately with simulated PC data and optional online weather." \
-            RePanel-1.0.0-rc.1-win-x64.zip RePanel-Demo.html SHA256SUMS.txt
+          gh release create v1.0.0-rc.2 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "RePanel 1.0 RC 2 · macOS, Linux and Windows" \
+            --notes "Windows x64: extract and open RePanel.exe. macOS and Linux: choose your CPU architecture, extract the tar.gz and launch Start-RePanel.command in Terminal. See README for HTTPS, prerequisites and permissions. Unsigned preview, not notarized. Dashboard, metrics, local alerts and Studio are cross-platform. Automatic desktop notification capture and PC controls are Windows-only experiments. The demo uses simulated data." \
+            RePanel-1.0.0-rc.2-win-x64.zip *.tar.gz RePanel-Demo.html SHA256SUMS.txt

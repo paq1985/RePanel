@@ -62,6 +62,18 @@ public sealed class MetricsService(NotificationStore notices, IHubContext<Refres
                 memory = 100d * (1d - (double)status.AvailablePhysical / status.TotalPhysical);
             }
         }
+        else if (UnixMetrics.Read() is { } sample)
+        {
+            if (previous is { } prior && sample.Ticks > prior.Total && sample.Idle >= prior.Idle)
+                cpu = Math.Clamp(100d * (1d - (double)(sample.Idle - prior.Idle) / (sample.Ticks - prior.Total)), 0, 100);
+            previous = (sample.Idle, sample.Ticks);
+            if (sample.Physical > 0 && sample.Available <= sample.Physical)
+            {
+                total = Gb(sample.Physical);
+                used = Gb(sample.Physical - sample.Available);
+                memory = 100d * (1d - (double)sample.Available / sample.Physical);
+            }
+        }
         try
         {
             var root = Path.GetPathRoot(AppContext.BaseDirectory);

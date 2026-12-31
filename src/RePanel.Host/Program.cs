@@ -34,12 +34,12 @@ catch (NetworkInformationException) { Console.WriteLine("Network interfaces unav
 if (bluetooth && addresses.Length != 1)
 {
     Console.Error.WriteLine(addresses.Length == 0
-        ? "Nessuna rete Bluetooth PAN con IPv4 privato. Connetti Windows al tethering Bluetooth, poi riprova. Vedi BLUETOOTH.md."
+        ? "Nessuna rete Bluetooth PAN con IPv4 privato. Connetti il computer al tethering Bluetooth, poi riprova. Vedi BLUETOOTH.md."
         : "Piu indirizzi Bluetooth rilevati. Lascia attiva una sola connessione PAN e riprova.");
     Environment.ExitCode = 3;
     return;
 }
-var controls = args.Contains("--controls");
+var controls = OperatingSystem.IsWindows() && args.Contains("--controls");
 var cert = Environment.GetEnvironmentVariable("REPANEL_PFX");
 if (lan && (string.IsNullOrEmpty(cert) || !File.Exists(cert))) {
     Console.Error.WriteLine("HTTPS required: set REPANEL_PFX to a trusted server certificate file.");
@@ -118,7 +118,7 @@ app.Use(async (context, next) =>
 app.MapHub<RefreshHub>("/live");
 app.UseDefaultFiles();
 app.UseStaticFiles();
-app.MapGet("/api/session", (HttpContext ctx) => Results.Ok(new { paired = IsPaired(ctx), version = "1.0.0-rc.1" }));
+app.MapGet("/api/session", (HttpContext ctx) => Results.Ok(new { paired = IsPaired(ctx), version = "1.0.0-rc.2" }));
 app.MapPost("/api/pair", (PairRequest request, HttpContext ctx) =>
 {
     var result = pairing.TryPair(request.Code);
@@ -177,7 +177,7 @@ bool IsPaired(HttpContext context) => context.Request.Cookies.TryGetValue("repan
 static bool FixedEquals(string? actual, string expected) =>
     actual is not null && CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(actual), Encoding.UTF8.GetBytes(expected));
 
-Console.WriteLine("\n  RePanel 1.0.0-rc.1 — your second screen, reimagined\n");
+Console.WriteLine("\n  RePanel 1.0.0-rc.2 — your second screen, reimagined\n");
 Console.WriteLine($"  On this PC: http://127.0.0.1:{port}");
 if (lan)
 {
@@ -214,6 +214,7 @@ public static class NetworkPolicy
 {
     public static bool IsPan(string name,string description) =>
         description.Contains("Bluetooth",StringComparison.OrdinalIgnoreCase) ||
+        (OperatingSystem.IsLinux() && name.StartsWith("bnep",StringComparison.Ordinal)) ||
         description.Contains("BTHPAN",StringComparison.OrdinalIgnoreCase) ||
         (name.Contains("Bluetooth",StringComparison.OrdinalIgnoreCase) &&
          description.Contains("Personal Area Network",StringComparison.OrdinalIgnoreCase));

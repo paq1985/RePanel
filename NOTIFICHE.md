@@ -1,4 +1,4 @@
-# Avvisi live 1.0.0-rc.1
+# Avvisi live 1.0.0-rc.2
 
 Estrai in una cartella nuova. Avvia RePanel.exe e associa il tablet. Lascia aperta la pagina. Gli avvisi locali e di sistema appaiono entro il successivo aggiornamento (normalmente due secondi). Tocca il banner per aprire la lista. Il filtro per applicazione, la lettura e la cancellazione valgono solo sul pannello. Ricaricando si ripristinano le ultime 30 notifiche del server. Il conteggio è per pagina e riparte a ogni ricarica. Nessun push a schermo bloccato. Per provare un avviso locale vedi scripts/send-notification.ps1.
 

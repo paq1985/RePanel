@@ -3,7 +3,7 @@ with socket.socket() as sock:
     sock.bind(('127.0.0.1',0))
     port=sock.getsockname()[1]
 url='http://127.0.0.1:'+str(port)
-p=subprocess.Popen(['dotnet','app/RePanel.dll','--port',str(port)],stdout=subprocess.PIPE,text=True)
+p=subprocess.Popen(([os.environ['REPANEL_TEST_START']] if 'REPANEL_TEST_START' in os.environ else ['dotnet','app/RePanel.dll'])+['--port',str(port)],stdout=subprocess.PIPE,text=True)
 try:
     for line in p.stdout:
         if 'Pairing code' in line: code=re.search(r'\d{8}',line)[0]
@@ -40,6 +40,17 @@ try:
     check('/api/notify',403,note)
     check('/api/notify',200,note,{'X-RePanel-Request':'1','X-RePanel-Notify-Key':key})
     assert json.loads(check('/api/status',200))['notifications'][0]['message']=='hello'
+    if 'REPANEL_TEST_START' in os.environ:
+        for _ in range(20):
+            snapshot=json.loads(check('/api/status',200))
+            metrics=snapshot['metrics']
+            if metrics.get('cpu') is not None: break
+            time.sleep(.5)
+        for field in ('cpu','memory','disk'):
+            assert 0 <= metrics[field] <= 100, field
+        assert metrics['memoryTotalGb']>0 and metrics['diskTotalGb']>0
+        assert snapshot['commands']==[]
+        print('Native metrics PASS',metrics['platform'])
     check('/api/unpair',200,{})
     check('/api/status',401)
 finally:

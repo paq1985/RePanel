@@ -1,10 +1,10 @@
 # RePanel
 
-Turn a spare phone or tablet into a second screen for Windows. Follow CPU, memory, disk usage and notifications from a browser. Switch between eight themes. The dashboard works offline with optional online weather.
+Turn a spare phone or tablet into a second screen for macOS, Linux or Windows. Follow CPU, memory, disk usage and notifications from a browser. Switch between eight themes. The dashboard works offline with optional online weather.
 
-**Studio 1.0.0-rc.1 · experimental**
+**Studio 1.0.0-rc.2 · experimental**
 
-[Download the standalone demo](https://raw.githubusercontent.com/paq1985/RePanel/release/1.0.0-rc.1/RePanel-Demo.html) · [HTML source](RePanel-Demo.html)
+[Download the standalone demo](https://raw.githubusercontent.com/paq1985/RePanel/release/1.0.0-rc.2/RePanel-Demo.html) · [HTML source](RePanel-Demo.html)
 
 Save the HTML file and open it in a browser. The demo simulates notifications and PC metrics. Tap **+ Avviso** to test a notification. Use **EN** for English. Open **Studio** for the bedside clock, six-hour forecast, animated companion, focus timer, per-app alert tones and local music. The Windows host requires a separate build. The Windows package includes a desktop launcher, a self-contained x64 host and the optional notification listener as source.
 
@@ -14,7 +14,15 @@ Save the HTML file and open it in a browser. The demo simulates notifications an
 
 Weather is off by default. Tapping **Attiva meteo** requests the forecast for Salerno. City search sends your query to geocoding-api.open-meteo.com. Forecast requests send city coordinates to api.open-meteo.com. No GPS permission is needed. The browser stores your selection and the last forecast locally. While Studio is visible, it checks for updates every 30 minutes. Use **Disattiva** to remove the saved forecast and stop updates. Network restrictions may prevent weather updates. Weather data by [Open-Meteo](https://open-meteo.com/). Icons by [Lucide](https://lucide.dev/) with license included in studio.css.
 
-## Quick start
+## macOS and Linux · avvio rapido
+
+[Download RC 2](https://github.com/paq1985/RePanel/releases/tag/v1.0.0-rc.2). Choose osx-arm64 for Apple Silicon, osx-x64 for Intel Macs, linux-x64 for Intel or AMD, linux-arm64 for ARM64. Linux packages target glibc systems with the native .NET dependencies, including ICU and OpenSSL. The .NET runtime is bundled. Builds are unsigned and not notarized. Respect OS warnings and device policies.
+
+Estrai il file .tar.gz. Nel Terminale, dalla cartella estratta, avvia ./Start-RePanel.command e apri http://127.0.0.1:8765 sul computer. Inserisci il PIN monouso. Lascia il terminale aperto, usa Ctrl+C per arrestare il servizio. Per il telefono configura prima HTTPS come descritto sotto e riavvia con ./Start-RePanel.command --lan. Non inviare il PIN o la chiave degli avvisi a terzi.
+
+Metrics use /proc on Linux and Mach counters on macOS. Mac RAM usage estimates total minus free and inactive pages. Disk usage is for the root filesystem. High CPU and memory alerts work locally. For custom alerts, run python3 notify.py "Test" "Hello" in another terminal and enter the local notification key at the prompt. Python 3 is only needed for this optional helper. Desktop notification mirroring, remote actions, system idle detection and the GUI launcher are Windows-only. Bluetooth PAN has not been validated on Unix. To build on the target Mac or Linux machine, run sh scripts/build-unix.sh with the .NET 11 SDK.
+
+## Windows quick start
 
 On an authorized computer, extract the portable release and open RePanel.exe. The launcher uses .NET Framework 4.8. The server runtime is bundled. Start locally with Apri sul PC and enter the one-time PIN within five minutes. Sessions expire after 24 hours. Stop the host to revoke all sessions. The default configuration is read-only and loopback only. These binaries are unsigned. Respect OS warnings and workplace policy.
 

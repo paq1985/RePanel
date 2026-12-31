@@ -118,7 +118,7 @@ app.Use(async (context, next) =>
 app.MapHub<RefreshHub>("/live");
 app.UseDefaultFiles();
 app.UseStaticFiles();
-app.MapGet("/api/session", (HttpContext ctx) => Results.Ok(new { paired = IsPaired(ctx), version = "0.8.0-beta.5" }));
+app.MapGet("/api/session", (HttpContext ctx) => Results.Ok(new { paired = IsPaired(ctx), version = "1.0.0-rc.1" }));
 app.MapPost("/api/pair", (PairRequest request, HttpContext ctx) =>
 {
     var result = pairing.TryPair(request.Code);
@@ -177,7 +177,7 @@ bool IsPaired(HttpContext context) => context.Request.Cookies.TryGetValue("repan
 static bool FixedEquals(string? actual, string expected) =>
     actual is not null && CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(actual), Encoding.UTF8.GetBytes(expected));
 
-Console.WriteLine("\n  RePanel 0.8.0-beta.5 — your second screen, reimagined\n");
+Console.WriteLine("\n  RePanel 1.0.0-rc.1 — your second screen, reimagined\n");
 Console.WriteLine($"  On this PC: http://127.0.0.1:{port}");
 if (lan)
 {

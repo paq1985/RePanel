@@ -2,11 +2,11 @@
 
 Turn a spare phone or tablet into a second screen for Windows. Follow CPU, memory, disk usage and notifications from a browser. Switch between eight themes. The dashboard works offline with optional online weather.
 
-**Studio 0.8.0-beta.5 · experimental**
+**Studio 1.0.0-rc.1 · experimental**
 
-[Download the standalone demo](https://raw.githubusercontent.com/paq1985/RePanel/studio-0.8-beta/RePanel-Demo.html) · [HTML source](RePanel-Demo.html)
+[Download the standalone demo](https://raw.githubusercontent.com/paq1985/RePanel/release/1.0.0-rc.1/RePanel-Demo.html) · [HTML source](RePanel-Demo.html)
 
-Save the HTML file and open it in a browser. The demo simulates notifications and PC metrics. Tap **+ Avviso** to test a notification. Use **EN** for English. Open **Studio** for the bedside clock, six-hour forecast, animated companion, focus timer, per-app alert tones and local music. The Windows host requires a separate build. No new Windows binary accompanies this preview.
+Save the HTML file and open it in a browser. The demo simulates notifications and PC metrics. Tap **+ Avviso** to test a notification. Use **EN** for English. Open **Studio** for the bedside clock, six-hour forecast, animated companion, focus timer, per-app alert tones and local music. The Windows host requires a separate build. The Windows package includes a desktop launcher, a self-contained x64 host and the optional notification listener as source.
 
 <img src="docs/Studio.png" width="320" alt="RePanel Studio on a phone, showing the clock, timer, dragon and PC metrics">
 
@@ -50,18 +50,18 @@ Use .NET 11 SDK, Python 3.12 and Node.js. From the repository root run
     python tests/launcher.py
     python tests/smoke.py
 
-Set TEST_SIGNALR=1 to test the WebSocket handshake. Run tests/no_pan.py only without an active PAN. Build-Windows.cmd creates a console distribution. The GitHub workflow builds the launcher separately. The desktop launcher expects runtime/dotnet.exe in the portable ZIP.
+Set TEST_SIGNALR=1 to test the WebSocket handshake. Run tests/no_pan.py only without an active PAN. Run Build-Windows.cmd on Windows in a clean checkout, then python tests/portable.py. The launcher starts app/RePanel.exe. Keep the whole portable directory together.
 
 MIT. See LICENSE. Report security issues privately using GitHub security advisories if enabled. Never include a PIN, notification key, certificate or real notification content in a report.
 
-## Studio • 0.8 beta
+## Studio • release candidate
 
 Open Studio to choose Work, Gaming or Media. Edit shows drag handles, move buttons and a full-width toggle. Each profile saves the widget order and width in browser storage when available. Swipe horizontally outside cards and controls to change pages. Hold the lock overlay for 1.1 seconds to unlock. The brightness control dims the page only. Wake lock, output selection and audio playback depend on browser support and permissions.
 
-In Notifications swipe a card left to hide it, hold it to pin it, or use the buttons. Priority apps sort first after pinned cards. Do not disturb suppresses new banners and sounds while keeping the feed. A pin cannot extend the server's 30-item history. Preferences for notifications reset on reload. Local audio stays on the client. Embedded cover support is limited to common MP3 ID3 APIC frames. The output picker controls the local player. On Windows, the output button opens Sound settings for manual selection.
+In Notifications swipe a card left to hide it, hold it to pin it, or use the buttons. Priority apps sort first after pinned cards. Do not disturb suppresses new banners and sounds while keeping the feed. A pin cannot extend the server's 30-item history. Read and pinned states reset on reload. Built-in sound preferences persist when browser storage is available. Local audio stays on the client. Embedded cover support is limited to common MP3 ID3 APIC frames. The output picker controls the local player. On Windows, the output button opens Sound settings for manual selection.
 
 ## Prova rapida
 
 Apri RePanel-Demo.html e scegli Studio. Tocca Modifica per riordinare i widget con la maniglia o le frecce e cambiare larghezza con ↔. Il calendario è un selettore di data locale. Il timer offre intervalli di lavoro e pausa selezionabili. Tocca il drago o genera un avviso. I temi animati sono visibili nella testata Notifiche. Tocca l’acquario per spostare i pesci. I file audio scelti restano sul dispositivo e vanno riselezionati se ricarichi la pagina.
 
-Le azioni Windows sono opzionali e sperimentali. Con --controls tutti i dispositivi associati possono inviare comandi multimediali, aprire impostazioni audio, Teams e Outlook tramite protocolli fissi, Calcolatrice ed Esplora file. L’apertura dipende dalle app registrate e non apre il singolo messaggio. Il tempo di inattività misura l’ultimo input della sessione Windows. Nessuna registrazione dei tasti. Il pet reagisce alla CPU alta e agli avvisi, e dorme dopo tre minuti senza input. Nella demo i valori del PC sono simulati. Questa beta è stata verificata nel browser, non su Windows.
+Le azioni Windows sono opzionali e sperimentali. Con --controls tutti i dispositivi associati possono inviare comandi multimediali, aprire impostazioni audio, Teams e Outlook tramite protocolli fissi, Calcolatrice ed Esplora file. L’apertura dipende dalle app registrate e non apre il singolo messaggio. Il tempo di inattività misura l’ultimo input della sessione Windows. Nessuna registrazione dei tasti. Il pet reagisce alla CPU alta e agli avvisi, e dorme dopo tre minuti senza input. Nella demo i valori del PC sono simulati. Prima di usare dati reali verifica in locale gli avvisi, il collegamento HTTPS e i permessi di Windows.

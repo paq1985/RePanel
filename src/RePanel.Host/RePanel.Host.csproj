@@ -3,7 +3,7 @@
     <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>0.8.0-beta.5</Version>
+    <Version>1.0.0-rc.1</Version>
     <AssemblyName>RePanel</AssemblyName>
   </PropertyGroup>
   <ItemGroup>

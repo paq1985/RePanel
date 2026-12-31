@@ -26,7 +26,34 @@ jobs:
           TEST_SIGNALR: '1'
       - run: python tests/smoke.py
       - run: .\Build-Windows.cmd
+      - run: python tests/portable.py
+      - run: |
+          Compress-Archive -Path portable/* -DestinationPath RePanel-1.0.0-rc.1-win-x64.zip
+          Get-FileHash RePanel-1.0.0-rc.1-win-x64.zip,RePanel-Demo.html -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } | Set-Content -Encoding ascii SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: RePanel-Windows-console
-          path: portable/
+          name: RePanel-Windows-x64
+          if-no-files-found: error
+          path: |
+            RePanel-1.0.0-rc.1-win-x64.zip
+            RePanel-Demo.html
+            SHA256SUMS.txt
+  prerelease:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/release/1.0.0-rc.1' && github.repository == 'paq1985/RePanel'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: RePanel-Windows-x64
+      - run: sha256sum --check SHA256SUMS.txt
+      - name: Publish tested release candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v1.0.0-rc.1 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "RePanel 1.0 RC 1 · Windows x64" \
+            --notes "Download the Windows ZIP, extract all files and open RePanel.exe on an authorized PC. Unsigned preview. Remote clients require trusted HTTPS. The optional Windows listener is provided as developer source and requires explicit permission. Physical Wi-Fi, Bluetooth PAN and notification delivery still need device validation. RePanel-Demo.html runs separately with simulated PC data and optional online weather." \
+            RePanel-1.0.0-rc.1-win-x64.zip RePanel-Demo.html SHA256SUMS.txt

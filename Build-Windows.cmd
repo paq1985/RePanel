@@ -1,9 +1,22 @@
 @echo off
+setlocal
 cd /d "%~dp0"
-dotnet publish src\RePanel.Host -c Release -r win-x64 --self-contained true -o portable\app
-if errorlevel 1 exit /b 1
-copy /y Start-RePanel.cmd portable\
-copy /y Start-Bluetooth.cmd portable\
-copy /y BLUETOOTH.md portable\
-copy /y README.md portable\
-copy /y LICENSE portable\
+if exist portable (
+  echo Move the existing portable folder before creating a clean distribution.
+  exit /b 1
+)
+dotnet publish src\RePanel.Host -c Release -r win-x64 --self-contained true -p:DebugType=None -o portable\app || exit /b 1
+dotnet build launcher -c Release || exit /b 1
+copy /y launcher\bin\Release\net48\RePanel.exe portable\ || exit /b 1
+for %%F in (Start-RePanel.cmd Start-Bluetooth.cmd BLUETOOTH.md NOTIFICHE.md README.md LICENSE RePanel-Demo.html Install-Notifications.cmd) do (
+  copy /y %%F portable\ || exit /b 1
+)
+mkdir portable\listener || exit /b 1
+for %%F in (Listener.csproj Program.cs AppxManifest.xml Small.png Store.png Tile.png) do (
+  copy /y listener\%%F portable\listener\ || exit /b 1
+)
+mkdir portable\docs || exit /b 1
+copy /y docs\Studio.png portable\docs\ || exit /b 1
+mkdir portable\scripts || exit /b 1
+copy /y scripts\send-notification.ps1 portable\scripts\ || exit /b 1
+exit /b 0

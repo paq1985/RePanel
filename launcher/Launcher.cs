@@ -110,7 +110,8 @@ class Launcher : Form {
         if(mode.SelectedIndex!=2 && !File.Exists(Environment.GetEnvironmentVariable("REPANEL_PFX"))){state.Text="Rete esterna: certificato HTTPS richiesto. Vedi README.md.";return;}
         var args=new[]{"--lan","--bluetooth",""}[mode.SelectedIndex];
         var p=new Process();host=p;
-        p.StartInfo=new ProcessStartInfo(Path.Combine(root,@"runtime\dotnet.exe"),"app\\RePanel.dll --launcher "+args){
+        string app=Path.Combine(root,@"app\RePanel.exe");
+        p.StartInfo=new ProcessStartInfo(app,"--launcher "+args){
             WorkingDirectory=root,UseShellExecute=false,CreateNoWindow=true,RedirectStandardInput=true,RedirectStandardOutput=true,RedirectStandardError=true};
         p.OutputDataReceived+=(s,e)=>{try{BeginInvoke(new Action(()=>Line(p,e.Data)));}catch(InvalidOperationException){}};
         p.ErrorDataReceived+=(s,e)=>{if(e.Data!=null)try{BeginInvoke(new Action(()=>Line(p,e.Data)));}catch(InvalidOperationException){}};

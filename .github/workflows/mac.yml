@@ -1,0 +1,27 @@
+name: Mac Companion
+on:
+  push:
+    branches: [mac-companion]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '11.0.x'
+      - run: bash mac/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Companion-${{ matrix.os }}
+          path: |
+            *.zip
+            *.sha256

@@ -196,11 +196,26 @@ if (managed || !Console.IsInputRedirected)
     _ = Task.Run(() =>
     {
         while (Console.ReadLine() is { } line)
+        {
+            if (managed && OperatingSystem.IsMacOS() && args.Contains("--mac-companion")
+                && line.Length < 4096 && line.StartsWith("notice ", StringComparison.Ordinal))
+            {
+                try
+                {
+                    var n = System.Text.Json.JsonSerializer.Deserialize<NotifyRequest>(Convert.FromBase64String(line[7..]));
+                    if (n?.Source is ("Mac" or "Calendario" or "Teams" or "Outlook") &&
+                        n.Title is { Length: > 0 and <= 100 } title && n.Message == "")
+                        notifications.Add(n.Source, title, "");
+                }
+                catch (Exception ex) when (ex is FormatException or System.Text.Json.JsonException) { }
+                continue;
+            }
             switch (line.Trim().ToLowerInvariant())
             {
                 case "pair": PrintPairCode(); break;
                 case "revoke": pairing.RevokeAll(); PrintPairCode(); Console.WriteLine("All sessions revoked."); break;
             }
+        }
         if (managed) app.Lifetime.StopApplication();
     });
 void PrintPairCode() => Console.WriteLine($"  Pairing code (valid 5 minutes, single use): {pairing.NewCode()}");

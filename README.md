@@ -2,7 +2,7 @@
 
 Turn any mobile device with a compatible browser into a **real-time monitoring dashboard** for Windows, macOS or Linux. Use a smartphone, tablet or another mobile device to track CPU usage, RAM and disk space, or keep notifications visible while you work. RePanel runs on your computer without a cloud account.
 
-**[Download RePanel 1.0 RC 2](https://github.com/paq1985/RePanel/releases/tag/v1.0.0-rc.2)** · [Try the HTML demo](https://github.com/paq1985/RePanel/releases/download/v1.0.0-rc.2/RePanel-Demo.html) · [RC 2 source code](https://github.com/paq1985/RePanel/tree/v1.0.0-rc.2) · [Guida in italiano](#guida-in-italiano)
+**[Download RePanel 1.0 RC 2](https://github.com/paq1985/RePanel/releases/tag/v1.0.0-rc.2)** · [Try online](https://paq1985.github.io/RePanel/?lang=en) · [Download the HTML demo](https://github.com/paq1985/RePanel/releases/download/v1.0.0-rc.2/RePanel-Demo.html) · [RC 2 source code](https://github.com/paq1985/RePanel/tree/v1.0.0-rc.2) · [Guida in italiano](#guida-in-italiano)
 
 ## Guides · Guide
 
@@ -50,7 +50,7 @@ Start locally at `http://127.0.0.1:8765` on the host computer. To connect a mobi
 
 ## Guida in italiano
 
-Puoi monitorare il tuo computer Windows, macOS o Linux da **qualsiasi dispositivo mobile con un browser compatibile**, inclusi smartphone e tablet. Scarica la [demo interattiva](https://github.com/paq1985/RePanel/releases/download/v1.0.0-rc.2/RePanel-Demo.html), aprila nel browser e tocca **+ Avviso** per provare le notifiche simulate. In **Studio** trovi il timer, l’orologio e il meteo facoltativo.
+Puoi monitorare il tuo computer Windows, macOS o Linux da **qualsiasi dispositivo mobile con un browser compatibile**, inclusi smartphone e tablet. Apri la [demo online](https://paq1985.github.io/RePanel/?lang=it) oppure scarica la [demo interattiva](https://github.com/paq1985/RePanel/releases/download/v1.0.0-rc.2/RePanel-Demo.html), aprila nel browser e tocca **+ Avviso** per provare le notifiche simulate. In **Studio** trovi il timer, l’orologio e il meteo facoltativo.
 
 Per vedere i dati reali, avvia sul computer la versione adatta dalla tabella. Per collegare il dispositivo mobile serve un certificato HTTPS attendibile per l’indirizzo del computer. Segui la [guida alla connessione](https://github.com/paq1985/RePanel/tree/v1.0.0-rc.2#https-and-pairing--collegamento-da-telefono). Il PIN è monouso. Per gli avvisi del Centro notifiche di Windows serve il componente sperimentale dedicato.
 

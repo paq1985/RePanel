@@ -43,7 +43,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {os: macos-15, rid: osx-arm64}
+          - {os: macos-26, rid: osx-arm64}
           - {os: macos-15-intel, rid: osx-x64}
           - {os: ubuntu-24.04, rid: linux-x64}
           - {os: ubuntu-24.04-arm, rid: linux-arm64}
@@ -96,6 +96,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          if gh release view v1.0.0-rc.2 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "RC 2 already published. Preserving existing assets."
+            exit 0
+          fi
           gh release create v1.0.0-rc.2 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
             --title "RePanel 1.0 RC 2 · macOS, Linux and Windows" \
             --notes "Windows x64: extract and open RePanel.exe. macOS and Linux: choose your CPU architecture, extract the tar.gz and launch Start-RePanel.command in Terminal. See README for HTTPS, prerequisites and permissions. Unsigned preview, not notarized. Dashboard, metrics, local alerts and Studio are cross-platform. Automatic desktop notification capture and PC controls are Windows-only experiments. The demo uses simulated data." \

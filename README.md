@@ -1,9 +1,48 @@
-# RePanel
+# RePanel · A system monitor for your phone or tablet
 
-Turn a spare phone or tablet into a second screen for Windows. Follow CPU, memory, disk usage and notifications from a browser. Switch between five themes. The web client has no external dependencies.
+Turn an old smartphone or tablet into a **real-time PC monitoring dashboard** for Windows, macOS or Linux. Open the dashboard in a browser to track CPU usage, RAM and disk space, or keep notifications visible while you work. RePanel runs on your computer without a cloud account.
 
-**0.7.0-rc.1 • experimental • Windows x64**  
-Try [the offline demo](RePanel-Demo.html) by downloading the HTML and opening it in a browser. It uses synthetic data and makes no network requests. Choose a theme, tap + Avviso and open the banner. Use EN for English. The sample messages are in Italian.
+**[Download RePanel 1.0 RC 2](https://github.com/paq1985/RePanel/releases/tag/v1.0.0-rc.2)** · [Try the HTML demo](https://github.com/paq1985/RePanel/releases/download/v1.0.0-rc.2/RePanel-Demo.html) · [RC 2 source code](https://github.com/paq1985/RePanel/tree/v1.0.0-rc.2) · [Guida in italiano](#guida-in-italiano)
+
+<img align="right" width="215" src="https://raw.githubusercontent.com/paq1985/RePanel/v1.0.0-rc.2/docs/Studio.png" alt="RePanel Studio on a phone with CPU and RAM meters, a Pomodoro timer, weather and an animated dragon">
+
+## What can I do with an old tablet?
+
+- **Build a desk display.** Watch live system metrics and get alerts when CPU or memory usage stays high.
+- **Keep an eye on notifications.** Filter alerts by app, pin important messages and assign different sounds. The optional Windows notification listener can forward supported desktop alerts with permission.
+- **Set up a focus timer.** Arrange the clock, Pomodoro timer and music player in Studio. Choose from eight themes, including Fantasy and Space.
+- **Use bedside mode.** Dim the display and check the next six hours of weather. Optional forecasts use Open-Meteo.
+
+The dashboard is a dedicated second screen for system information. It does not mirror your desktop or extend your operating system’s display.
+
+<br clear="right">
+
+## Download and setup
+
+**Release candidate 1.0 RC 2** is the cross-platform preview. The files on `main` still contain the earlier Windows 0.7 RC 1 implementation. For the features above, use the downloads below or [build from the RC 2 tag](https://github.com/paq1985/RePanel/tree/v1.0.0-rc.2#build-and-test).
+
+| Computer | Download | Start after extracting |
+| --- | --- | --- |
+| Windows | [x64 ZIP](https://github.com/paq1985/RePanel/releases/download/v1.0.0-rc.2/RePanel-1.0.0-rc.2-win-x64.zip) | Open `RePanel.exe` |
+| macOS | [Apple Silicon](https://github.com/paq1985/RePanel/releases/download/v1.0.0-rc.2/RePanel-1.0.0-rc.2-osx-arm64.tar.gz) · [Intel](https://github.com/paq1985/RePanel/releases/download/v1.0.0-rc.2/RePanel-1.0.0-rc.2-osx-x64.tar.gz) | Run `./Start-RePanel.command` in Terminal |
+| Linux | [x64](https://github.com/paq1985/RePanel/releases/download/v1.0.0-rc.2/RePanel-1.0.0-rc.2-linux-x64.tar.gz) · [ARM64](https://github.com/paq1985/RePanel/releases/download/v1.0.0-rc.2/RePanel-1.0.0-rc.2-linux-arm64.tar.gz) | Run `./Start-RePanel.command` in a terminal |
+
+[SHA-256 checksums](https://github.com/paq1985/RePanel/releases/download/v1.0.0-rc.2/SHA256SUMS.txt) · [Build and test results](https://github.com/paq1985/RePanel/actions/runs/52972727385) · [MIT license](LICENSE)
+
+Start locally at `http://127.0.0.1:8765` on the host computer. To connect a phone or tablet, configure [trusted HTTPS and pairing](https://github.com/paq1985/RePanel/tree/v1.0.0-rc.2#https-and-pairing--collegamento-da-telefono) and enter the one-time PIN in the mobile browser. The preview builds are unsigned. The macOS packages are not notarized. Respect device policies and security warnings.
+
+**Will I see Teams and Outlook alerts?** On Windows, the [experimental listener](https://github.com/paq1985/RePanel/blob/v1.0.0-rc.2/NOTIFICHE.md) requires a developer setup and explicit permission. Only alerts exposed by Windows can appear. On macOS and Linux, RePanel supports system usage alerts and messages submitted through the local API. Keep the dashboard open to see banners.
+
+## Guida in italiano
+
+Puoi **riutilizzare un vecchio smartphone o tablet** come pannello per monitorare il PC o il Mac. Scarica la [demo interattiva](https://github.com/paq1985/RePanel/releases/download/v1.0.0-rc.2/RePanel-Demo.html), aprila nel browser e tocca **+ Avviso** per provare le notifiche simulate. In **Studio** trovi il timer, l’orologio e il meteo facoltativo.
+
+Per vedere i dati reali, avvia sul computer la versione adatta dalla tabella. Per collegare il telefono serve un certificato HTTPS attendibile per l’indirizzo del computer. Segui la [guida alla connessione](https://github.com/paq1985/RePanel/tree/v1.0.0-rc.2#https-and-pairing--collegamento-da-telefono). Il PIN è monouso. Le notifiche automatiche delle app desktop richiedono il componente sperimentale per Windows.
+
+## Developer notes for main · Windows 0.7 RC 1
+
+<details>
+<summary>Setup, security and build instructions for the older Windows branch</summary>
 
 ## Quick start
 
@@ -44,3 +83,5 @@ Use .NET 11 SDK, Python 3.12 and Node.js. From the repository root run
 Set TEST_SIGNALR=1 to test the WebSocket handshake. Run tests/no_pan.py only without an active PAN. Build-Windows.cmd creates a console distribution. The GitHub workflow builds the launcher separately. The desktop launcher expects runtime/dotnet.exe in the portable ZIP.
 
 MIT. See LICENSE. Report security issues privately using GitHub security advisories if enabled. Never include a PIN, notification key, certificate or real notification content in a report.
+
+</details>

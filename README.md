@@ -1,4 +1,6 @@
 # RePanel
+
+[Passaggio di sviluppo ad Antigravity · stato, build e collaudo](HANDOFF-ANTIGRAVITY.md)
 **Windows · Apri RePanel.cmd → Avvisi IA → Attiva / AI alerts → Turn on**
 
 

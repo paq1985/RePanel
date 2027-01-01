@@ -19,7 +19,7 @@ internal static class BrowserWatch {
         if(field==null || field.Current.HasKeyboardFocus || !field.TryGetCurrentPattern(ValuePattern.Pattern,out pattern))return "";
         return BrowserState.Site(((ValuePattern)pattern).Current.Value);
     }
-    internal static Tuple<string,bool> Read(bool chat,bool claude){
+    internal static Tuple<string,bool> Read(bool chat,bool claude,bool gemini){
         var hwnd=GetForegroundWindow();
         uint pid;
         if(hwnd==IntPtr.Zero || GetWindowThreadProcessId(hwnd,out pid)==0)return null;
@@ -29,7 +29,7 @@ internal static class BrowserWatch {
         }
         var root=AutomationElement.FromHandle(hwnd);
         var site=Origin(root);
-        if(!((chat&&site=="ChatGPT")||(claude&&site=="Claude")))return null;
+        if(!((chat&&site=="ChatGPT")||(claude&&site=="Claude")||(gemini&&site=="Gemini")))return null;
         var doc=root.FindFirst(TreeScope.Descendants,new AndCondition(
             new PropertyCondition(AutomationElement.ControlTypeProperty,ControlType.Document),
             new PropertyCondition(AutomationElement.IsOffscreenProperty,false)));
@@ -37,7 +37,7 @@ internal static class BrowserWatch {
         var button=doc.FindFirst(TreeScope.Descendants,new AndCondition(
             new PropertyCondition(AutomationElement.ControlTypeProperty,ControlType.Button),
             new PropertyCondition(AutomationElement.IsOffscreenProperty,false),
-            AnyName("Stop generating","Stop streaming","Stop response","Stop generating response","Interrompi generazione","Interrompi la generazione","Interrompi risposta","Interrompi la risposta","Interrompi streaming","Stop","Interrompi")));
+            AnyName("Stop generating","Stop streaming","Stop response","Stop generating response","Interrompi generazione","Interrompi la generazione","Interrompi risposta","Interrompi la risposta","Interrompi streaming","Ferma risposta","Ferma","Stop","Interrompi")));
         if(GetForegroundWindow()!=hwnd || Origin(root)!=site)return null;
         return Tuple.Create(site,button!=null);
     }

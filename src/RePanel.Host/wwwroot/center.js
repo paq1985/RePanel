@@ -64,7 +64,7 @@ function Center(chart,studio){
   };
   function title(n){
     var match=/^RP:(running|done|lost|error):[a-f0-9]{12}$/.exec(n.title);
-    if(!match||!['Codex','Claude','AgenteV6','ChatGPT','Antigravity'].includes(n.source))return n.title;
+    if(!match||!['Codex','Claude','AgenteV6','ChatGPT','Gemini','Antigravity'].includes(n.source))return n.title;
     return {running:tr('In esecuzione','Running'),done:tr('Terminata','Ended'),lost:tr('Scheda non visibile','Tab not visible'),error:tr('Errore','Error')}[match[1]];
   }
   var batchTimer;

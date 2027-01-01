@@ -9,7 +9,7 @@ Turn a spare smartphone, tablet, or second browser into a **local real-time moni
 ## Highlights
 
 - **Live system monitoring:** CPU, RAM, disk usage, uptime, and high-load alerts.
-- **Notifications & AI activity alerts:** Filterable feed with per-app tones, pinning, Do Not Disturb, and privacy-preserving start/end alerts for **ChatGPT, Claude Web, Codex, Claude Code, and Antigravity** (no chat text is ever read or stored). See [GUIDA-IA.txt](GUIDA-IA.txt).
+- **Notifications & AI activity alerts:** Filterable feed with per-app tones, pinning, Do Not Disturb, and privacy-preserving start/end alerts for **ChatGPT, Claude Web, Gemini, Codex, Claude Code, and Antigravity** (no chat text is ever read or stored). See [GUIDA-IA.txt](GUIDA-IA.txt).
 - **Studio & bedside mode:** Digital clock, stopwatch, Pomodoro timer, 8 themes (including Fantasy & Space), optional weather via Open-Meteo, local agenda, and PC music/volume controls.
 - **Lite mode (`/lite.html`):** Lightweight layout with arrow-key navigation for older devices and Smart TVs.
 - **Local-only security:** Remote access requires **HTTPS** and explicit pairing via a one-time **90-second QR** or **5-minute 8-digit PIN**.

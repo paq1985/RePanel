@@ -6,7 +6,7 @@
  }
  function check(){
    if(stopped)return;
-   const busy=!!document.querySelector('button[data-testid="stop-button"],button[data-testid="stop-response"],button[aria-label="Stop generating"],button[aria-label="Stop response"],button[aria-label="Interrompi generazione"],button[aria-label="Interrompi risposta"]');
+   const busy=!!document.querySelector('button[data-testid="stop-button"],button[data-testid="stop-response"],button[aria-label="Stop generating"],button[aria-label="Stop response"],button[aria-label="Interrompi generazione"],button[aria-label="Interrompi risposta"],button[aria-label="Interrompi la risposta"],button[aria-label="Ferma risposta"]');
    if(busy){
      clearTimeout(pending);pending=null;
      if(!id){id=crypto.randomUUID().replaceAll('-','').slice(0,12);send('running');}

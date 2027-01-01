@@ -898,7 +898,7 @@ body.customPaper{background-size:cover;background-position:center;background-att
    const latest=new Map();
    for(const row of jobRows){
      const match=/^RP:(running|done|lost|error):([a-f0-9]{12})$/.exec(row.title);
-     if(!match||!['Claude','Codex','AgenteV6','ChatGPT','Antigravity'].includes(row.source)||latest.has(match[2]))continue;
+     if(!match||!['Claude','Codex','AgenteV6','ChatGPT','Gemini','Antigravity'].includes(row.source)||latest.has(match[2]))continue;
      latest.set(match[2],row);
      const state=match[1], item=document.createElement('div');
      item.dataset.state=state;
@@ -1238,7 +1238,7 @@ function Center(chart,studio){
   };
   function title(n){
     var match=/^RP:(running|done|lost|error):[a-f0-9]{12}$/.exec(n.title);
-    if(!match||!['Codex','Claude','AgenteV6','ChatGPT','Antigravity'].includes(n.source))return n.title;
+    if(!match||!['Codex','Claude','AgenteV6','ChatGPT','Gemini','Antigravity'].includes(n.source))return n.title;
     return {running:tr('In esecuzione','Running'),done:tr('Terminata','Ended'),lost:tr('Scheda non visibile','Tab not visible'),error:tr('Errore','Error')}[match[1]];
   }
   var batchTimer;

@@ -45,19 +45,21 @@ using var issuer = X509CertificateLoader.LoadCertificate(caBytes);
 Check(!issuer.HasPrivateKey);
 Console.WriteLine("Home TLS tests passed");
 var notices=new NotificationStore();
-foreach(var source in new[]{"Codex","Claude","ChatGPT","Antigravity"}){
+foreach(var source in new[]{"Codex","Claude","ChatGPT","Gemini","Antigravity"}){
     var evt=new AiEvent(source,"123abc456def","running");
     Check(evt.Valid());
     evt.Post(notices);evt.Post(notices);
     var complete=evt with {State="done"};
     complete.Post(notices);complete.Post(notices);
 }
-Check(notices.Snapshot().Length==8);
+Check(notices.Snapshot().Length==10);
 Check(!new AiEvent("unknown","123abc456def","running").Valid());
 Console.WriteLine("AI start, deduplication and end passed");
 Check(BrowserState.Site("chatgpt.com/c/abc")=="ChatGPT");
 Check(BrowserState.Site("https://claude.ai/chat/1")=="Claude");
+Check(BrowserState.Site("https://gemini.google.com/app/123")=="Gemini");
 Check(BrowserState.Site("https://chatgpt.com.example.org/")=="");
+Check(BrowserState.Site("https://gemini.google.com.example.org/")=="");
 Check(BrowserState.Site("http://claude.ai/")=="");
 var watch=new BrowserState();
 string startSignal=watch.Observe("ChatGPT",true,0)!;

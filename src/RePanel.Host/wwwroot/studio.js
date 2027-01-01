@@ -272,7 +272,7 @@ function Studio(send,readWeather){
    const latest=new Map();
    for(const row of jobRows){
      const match=/^RP:(running|done|lost|error):([a-f0-9]{12})$/.exec(row.title);
-     if(!match||!['Claude','Codex','AgenteV6','ChatGPT','Antigravity'].includes(row.source)||latest.has(match[2]))continue;
+     if(!match||!['Claude','Codex','AgenteV6','ChatGPT','Gemini','Antigravity'].includes(row.source)||latest.has(match[2]))continue;
      latest.set(match[2],row);
      const state=match[1], item=document.createElement('div');
      item.dataset.state=state;

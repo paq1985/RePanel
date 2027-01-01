@@ -8,7 +8,7 @@ using System.Text.RegularExpressions;
 internal sealed record AiEvent(string Source,string Id,string State)
 {
     const string Pipe="RePanel.AI.Status.v1";
-    public bool Valid() => Source is ("ChatGPT" or "Codex" or "Claude" or "Antigravity")
+    public bool Valid() => Source is ("ChatGPT" or "Codex" or "Claude" or "Gemini" or "Antigravity")
         && State is ("running" or "done" or "error") && Id!=null && Regex.IsMatch(Id,@"\A[a-f0-9]{12}\z");
     public void Post(NotificationStore notices) => notices.Activity(Source,Id,State);
     public static async Task Bridge(NotificationStore notices,CancellationToken cancel)

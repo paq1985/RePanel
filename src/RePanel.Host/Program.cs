@@ -319,7 +319,7 @@ if (managed || !Console.IsInputRedirected)
             }
             if(managed && OperatingSystem.IsWindows() && line.StartsWith("browser ")){
                 var bits=line.Split(' ');
-                if(bits.Length==4 && bits[1] is ("ChatGPT" or "Claude")){
+                if(bits.Length==4 && bits[1] is ("ChatGPT" or "Claude" or "Gemini")){
                     var evt=new AiEvent(bits[1],bits[2],bits[3]);
                     if(evt.Valid() || (evt.State=="lost" && (evt with {State="done"}).Valid()))evt.Post(notifications);
                 }

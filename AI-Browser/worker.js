@@ -1,5 +1,5 @@
 chrome.runtime.onMessage.addListener((msg,sender,respond)=>{
- const source=({'https://chatgpt.com':'ChatGPT','https://claude.ai':'Claude'})[sender.origin];
+ const source=({'https://chatgpt.com':'ChatGPT','https://claude.ai':'Claude','https://gemini.google.com':'Gemini'})[sender.origin];
  if(!source||sender.id!==chrome.runtime.id||sender.frameId!==0||!/^[0-9a-f]{12}$/.test(msg.id)||!['running','done'].includes(msg.state))return;
  (async()=>{
   const {key}=await chrome.storage.session.get('key');

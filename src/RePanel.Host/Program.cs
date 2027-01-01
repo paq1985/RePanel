@@ -281,7 +281,7 @@ bool IsPaired(HttpContext context) => context.Request.Cookies.TryGetValue("repan
 static bool FixedEquals(string? actual, string expected) =>
     actual is not null && CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(actual), Encoding.UTF8.GetBytes(expected));
 
-Console.WriteLine("\n  RePanel 1.0.0 — your second screen, reimagined\n");
+Console.WriteLine("\n  RePanel 1.0.0 — Your PC. Any device. One dashboard.\n");
 Console.WriteLine($"  On this PC: http://127.0.0.1:{port}");
 if (lan)
 {

@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RePanel 1.0 · Live system monitor & AI activity dashboard on any mobile device</title>
-<meta name="description" content="Monitor CPU, memory, disk, notifications and AI activity (ChatGPT, Claude, Gemini, Codex, Antigravity) from a mobile browser. Free, local-first and open source for Windows, macOS and Linux.">
-<meta property="og:title" content="RePanel 1.0 · Your second screen, on any device">
+<title>RePanel — Your PC. Any device. One dashboard.</title>
+<meta name="description" content="Your PC. Any device. One dashboard. Monitor CPU, memory, disk, notifications and AI activity (ChatGPT, Claude, Gemini, Codex, Antigravity) locally on Windows, macOS and Linux.">
+<meta property="og:title" content="RePanel — Your PC. Any device. One dashboard.">
 <meta property="og:description" content="Turn any smartphone or tablet into a live dashboard for Windows, macOS or Linux with system metrics, Studio and AI alerts.">
 <meta property="og:image" content="https://paq1985.github.io/RePanel/banner.jpg"><meta name="twitter:card" content="summary_large_image">
 <style>
@@ -14,7 +14,7 @@ header{height:88px;justify-content:space-between}nav{gap:24px;font-size:14px;fon
 i{width:4px;height:14px;background:#181328;border-radius:4px}i+i{height:23px}i+i+i{height:18px}
 b{color:#dcbcff}main{overflow:hidden;background:radial-gradient(ellipse at 82% 33%,#452e6980,transparent 44%),radial-gradient(ellipse at 10% 12%,#143b4140,transparent 36%)}
 .hero{display:grid;grid-template-columns:55% 45%;align-items:center;padding:34px 0 64px;gap:12px}
-h1,h2,h3,p{margin:0}h1{font-size:clamp(46px,5vw,72px);line-height:1.05;letter-spacing:-.055em;margin:18px 0 22px;font-weight:760;text-wrap:balance}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(42px,4.6vw,66px);line-height:1.06;letter-spacing:-.05em;margin:18px 0 22px;font-weight:760;text-wrap:balance}
 p{color:#c3bfd5;font-size:18px;max-width:49ch}.row{flex-wrap:wrap;margin:26px 0 14px}
 .action,button{padding:14px 20px;border-radius:15px;border:1px solid #ffffff35;background:#ffffff08;font-weight:650;font-size:15px;transition:transform .16s,border-color .18s,filter .18s}
 .primary{background:#dcbcff;color:#1b1129;border-color:transparent}.action:hover,button:hover{filter:brightness(1.1);text-decoration:none;border-color:#dbc1ff;transform:translateY(-1px)}
@@ -31,16 +31,16 @@ section.info{padding:60px 0;display:grid;grid-template-columns:1fr 1fr;gap:52px}
 .info p{font-size:16px;margin-bottom:18px}.info a,footer a{color:#dfc5ff;font-weight:600}
 .downloads{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:10px;font-size:14px}
 footer{padding:23px 0 34px;border-top:1px solid #ffffff18;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(max-width:800px){.hero,.features,section.info{grid-template-columns:1fr}.hero{padding:22px 0;gap:26px}header{height:72px}nav{gap:12px}nav a:first-child{display:none}.visual{height:565px}.phone{transform:translate(-50%,-50%) scale(.665)}h1{font-size:clamp(39px,10.6vw,63px)}p{font-size:16px}.row{gap:9px}.action{font-size:14px;padding:13px 15px}.features{gap:24px}.logo{font-size:22px}section.info{gap:26px;padding:35px 0}}
+@media(max-width:800px){.hero,.features,section.info{grid-template-columns:1fr}.hero{padding:22px 0;gap:26px}header{height:72px}nav{gap:12px}nav a:first-child{display:none}.visual{height:565px}.phone{transform:translate(-50%,-50%) scale(.665)}h1{font-size:clamp(36px,9.6vw,58px)}p{font-size:16px}.row{gap:9px}.action{font-size:14px;padding:13px 15px}.features{gap:24px}.logo{font-size:22px}section.info{gap:26px;padding:35px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.action,button{transition:none}}
 body.banner .wrap{max-width:none;padding:0 76px}body.banner header{height:90px}body.banner nav,body.banner .row,body.banner small,body.banner .features,body.banner .info,body.banner footer{display:none}
-body.banner .hero{padding:0;height:540px;grid-template-columns:63% 37%}body.banner h1{font-size:74px}
+body.banner .hero{padding:0;height:540px;grid-template-columns:63% 37%}body.banner h1{font-size:70px}
 body.banner .visual{height:590px;top:-47px}body.banner .phone{transform:translate(-50%,-50%) rotate(5deg) scale(.625)}
 body.banner .hero>div:first-child{transform:translateY(-28px)}body.banner .hero p{font-size:22px}
 </style></head>
 <body><main><div class="wrap"><header><a class="logo" href="./"><span class="glyph"><i></i><i></i><i></i></span><span>Re<b>Panel</b></span></a><nav><a href="https://github.com/paq1985/RePanel/releases/tag/v1.0.0" data-it="Scarica v1.0">Download v1.0</a><a href="#support" data-it="Sostieni">Support</a><a href="https://github.com/paq1985/RePanel">GitHub ↗</a><button id="lang">IT</button></nav></header>
 <section class="hero"><div><div class="kicker" data-it="v1.0.0 · Open source · Windows, macOS e Linux">v1.0.0 · Open source · Windows, macOS & Linux</div>
-<h1 data-it="Il tuo secondo schermo.<br><b>Su ogni dispositivo.</b>">Your second screen.<br><b>On any device.</b></h1>
+<h1 data-it="Il tuo PC.<br>Qualsiasi dispositivo.<br><b>Un’unica dashboard.</b>">Your PC.<br>Any device.<br><b>One dashboard.</b></h1>
 <p data-it="Controlla CPU, RAM, spazio su disco, notifiche e attività IA dal browser di qualsiasi smartphone o tablet, vecchio o nuovo — senza cloud né app mobile.">Turn any smartphone or tablet with a compatible browser into a live dashboard for CPU, RAM, disk space, notifications and AI activity — local-only, no cloud or mobile app.</p>
 <div class="row"><a class="action primary" href="https://github.com/paq1985/RePanel/releases/download/v1.0.0/RePanel-Setup.exe" data-it="Scarica per Windows (v1.0) ↓">Download for Windows (v1.0) ↓</a><a id="demo" class="action" href="demo.html" data-it="Prova la demo ↗">Try the demo ↗</a></div>
 <small data-it="Installer guidato senza SDK · Demo interattiva qui accanto: tocca + Avviso per provarla.">Guided installer, no SDK required · Interactive preview on the right: tap + Alert to try it.</small></div>

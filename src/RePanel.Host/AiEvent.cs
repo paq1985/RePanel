@@ -37,11 +37,19 @@ internal sealed record AiEvent(string Source,string Id,string State)
     {
         // Never forward hook input, transcript, file paths or original session IDs.
         try{
-            using var json=await JsonDocument.ParseAsync(Console.OpenStandardInput());
-            var root=json.RootElement;
-            if(!root.TryGetProperty(source=="Antigravity"?"conversationId":"session_id",out var field))return;
-            var session=field.GetString();
-            if(string.IsNullOrEmpty(session))return;
+            string session="local";
+            try{
+                using var json=await JsonDocument.ParseAsync(Console.OpenStandardInput());
+                var root=json.RootElement;
+                if(root.ValueKind==JsonValueKind.Object){
+                    foreach(var key in new[]{"conversationId","conversation_id","session_id","sessionId","thread_id","thread-id"}){
+                        if(root.TryGetProperty(key,out var field)&&field.ValueKind==JsonValueKind.String){
+                            var candidate=field.GetString();
+                            if(!string.IsNullOrEmpty(candidate)){session=candidate;break;}
+                        }
+                    }
+                }
+            }catch(Exception e) when(e is JsonException or IOException or InvalidOperationException){}
             var id=Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(source+"|"+session)))[..12].ToLowerInvariant();
             if(!new AiEvent(source,id,state).Valid())return;
             using var pipe=new NamedPipeClientStream(".",Pipe,PipeDirection.InOut,PipeOptions.Asynchronous,TokenImpersonationLevel.Identification);
@@ -55,7 +63,7 @@ internal sealed record AiEvent(string Source,string Id,string State)
     }
     public static void Templates()
     {
-        var path=Environment.ProcessPath!.Replace('\\','/');
+        var path=OperatingSystem.IsWindows()?Environment.ProcessPath!:Environment.ProcessPath!.Replace('\\','/');
         if(path.IndexOfAny(new[]{'$',(char)96,'%','!','"'})>=0)throw new IOException("Choose a simple folder path for RePanel.");
         var dir=Path.Combine(Environment.CurrentDirectory,"AI-Setup");
         Directory.CreateDirectory(dir);

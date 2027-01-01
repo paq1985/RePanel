@@ -17,7 +17,8 @@ internal static class AgentSetup
     internal static int Change(string source,string action,string file,string exe)
     {
         if(action is not ("status" or "enable" or "disable") || !Path.IsPathFullyQualified(file))return 2;
-        var path=exe.Replace('\\','/');
+        var path=OperatingSystem.IsWindows()?exe:exe.Replace('\\','/');
+        var legacyPath=exe.Replace('\\','/');
         if(path.IndexOfAny(new[]{'$',(char)96,'%','!','"','\n','\r'})>=0)return 2;
         bool exists=File.Exists(file);
         if(exists && (File.GetAttributes(file).HasFlag(FileAttributes.ReparsePoint)||new FileInfo(file).Length>2097152))return 2;
@@ -31,9 +32,10 @@ internal static class AgentSetup
         foreach(var pair in new[]{(ag?"PreInvocation":"UserPromptSubmit","running"),("Stop","done")}){
             var name=pair.Item1;
             var command=$"\"{path}\" --ai-hook {source} {pair.Item2}";
+            var legacyCommand=$"\"{legacyPath}\" --ai-hook {source} {pair.Item2}";
             if(hooks.ContainsKey(name)&&hooks[name] is not JsonArray)return 2;
             var events=hooks[name]?.AsArray()??new JsonArray();
-            bool present=false;
+            bool present=false,upgraded=false;
             for(int i=events.Count-1;i>=0;i--){
                 var entry=events[i]?.AsObject()??throw new JsonException();
                 var commands=ag?null:entry["hooks"]?.AsArray();
@@ -41,20 +43,27 @@ internal static class AgentSetup
                 for(int j=(ag?1:commands!.Count)-1;j>=0;j--){
                     var item=ag?entry:commands![j]!.AsObject();
                     var line=item["command"]?.ToString();
-                    if(line!=command){
+                    bool isCurrent=line==command;
+                    bool isLegacy=!isCurrent && line==legacyCommand;
+                    if(!isCurrent && !isLegacy){
                         if(line?.Contains(" --ai-hook "+source+" ",StringComparison.Ordinal)==true)return 2;
                         continue;
                     }
-                    present=true;
                     if(action=="disable"){
+                        present=true;
                         if(ag)events.RemoveAt(i);
                         else {commands!.RemoveAt(j);if(commands.Count==0)events.RemoveAt(i);}
+                    }else if(isLegacy && action=="enable"){
+                        item["command"]=command;
+                        present=true;upgraded=true;
+                    }else if(isCurrent){
+                        present=true;
                     }
                 }
             }
-            if(present)found++;
+            if(present&&!upgraded)found++;
             if(action=="enable"&&!present){
-                if(ag&&root.ContainsKey(group))return 2;
+                if(ag&&root.ContainsKey(group)&&!hooks.ContainsKey(name))return 2;
                 var entry=new JsonObject{["type"]="command",["command"]=command,["timeout"]=5};
                 if(ag)events.Add(entry);
                 else events.Add(new JsonObject{["hooks"]=new JsonArray(entry)});

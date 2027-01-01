@@ -26,7 +26,7 @@ internal static class BrowserWatch {
         string proc;
         using(var process=Process.GetProcessById((int)pid))proc=process.ProcessName.ToLowerInvariant();
         bool browser=proc=="chrome" || proc=="msedge";
-        string desktopSite=proc=="claude"&&claude?"Claude":proc=="codex"&&codex?"Codex":proc=="antigravity"&&antigravity?"Antigravity":"";
+        string desktopSite=proc.Contains("claude")&&claude?"Claude":proc.Contains("codex")&&codex?"Codex":proc.Contains("antigravity")&&antigravity?"Antigravity":"";
         if(!browser && desktopSite.Length==0)return null;
         var root=AutomationElement.FromHandle(hwnd);
         var site=browser?Origin(root):desktopSite;
@@ -36,10 +36,13 @@ internal static class BrowserWatch {
             new PropertyCondition(AutomationElement.IsOffscreenProperty,false)));
         var scope=doc??(browser?null:root);
         if(scope==null)return null;
+        var labels=browser
+            ? new[]{"Stop generating","Stop streaming","Stop response","Stop generating response","Stop agent","Stop task","Interrompi generazione","Interrompi la generazione","Interrompi risposta","Interrompi la risposta","Interrompi streaming","Ferma risposta","Ferma","Stop","Interrompi"}
+            : new[]{"Stop generating","Stop streaming","Stop response","Stop generating response","Stop agent","Stop task","Cancel","Cancel generation","Cancel response","Interrupt","Interrompi generazione","Interrompi la generazione","Interrompi risposta","Interrompi la risposta","Interrompi streaming","Ferma risposta","Ferma","Annulla","Stop","Interrompi"};
         var button=scope.FindFirst(TreeScope.Descendants,new AndCondition(
             new PropertyCondition(AutomationElement.ControlTypeProperty,ControlType.Button),
             new PropertyCondition(AutomationElement.IsOffscreenProperty,false),
-            AnyName("Stop generating","Stop streaming","Stop response","Stop generating response","Stop agent","Stop task","Interrompi generazione","Interrompi la generazione","Interrompi risposta","Interrompi la risposta","Interrompi streaming","Ferma risposta","Ferma","Stop","Interrompi")));
+            AnyName(labels)));
         if(GetForegroundWindow()!=hwnd || (browser && Origin(root)!=site))return null;
         return Tuple.Create(site,button!=null);
     }

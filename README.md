@@ -1,6 +1,6 @@
 # RePanel · Real-time second-screen dashboard for any mobile device
 
-Turn a spare smartphone, tablet, or second browser into a **local real-time monitoring dashboard** for **Windows, macOS, and Linux** — no mobile app, no cloud account, and no external pairing server.
+Turn any smartphone, tablet, or mobile browser into a **local real-time monitoring dashboard** for **Windows, macOS, and Linux** — no mobile app, no cloud account, and no external pairing server.
 
 [Try online (EN)](https://paq1985.github.io/RePanel/?lang=en) · [Prova online (IT)](https://paq1985.github.io/RePanel/?lang=it) · [Offline Demo (`RePanel-Demo.html`)](RePanel-Demo.html) · [Italiano](#guida-rapida-in-italiano) · [Development Handoff](HANDOFF-ANTIGRAVITY.md)
 

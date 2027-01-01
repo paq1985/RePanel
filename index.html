@@ -58,7 +58,7 @@ body.banner .hero>div:first-child{transform:translateY(-28px)}body.banner .hero 
 <script>
 const params=new URLSearchParams(location.search),it=(params.get('lang')||navigator.language).startsWith('it');
 document.documentElement.lang=it?'it':'en';
-if(it){document.querySelectorAll('[data-it]').forEach(x=>x.innerHTML=x.dataset.it);document.title='RePanel 1.0 · Monitora il computer e le attività IA da mobile'}
+if(it){document.querySelectorAll('[data-it]').forEach(x=>x.innerHTML=x.dataset.it);document.title="RePanel — Il tuo PC. Qualsiasi dispositivo. Un'unica dashboard."}
 const toggle=document.querySelector('#lang');toggle.textContent=it?'EN':'IT';toggle.onclick=()=>location.search='?lang='+(it?'en':'it');
 const url='demo.html?lang='+(it?'it':'en');document.querySelector('#demo').href=url;document.querySelector('#preview').src=url;
 </script></body></html>

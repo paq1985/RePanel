@@ -116,27 +116,30 @@ jobs:
             echo "v1.0.0 already published. Preserving existing assets."
             exit 0
           fi
+          cat <<'EOF' > release-notes.md
+          ### English
+          **RePanel 1.0.0** turns any smartphone, tablet, or browser into a local real-time second-screen dashboard for Windows, macOS, and Linux — with no mobile app, no cloud account, and no external pairing server.
+
+          - **Windows (recommended):** `RePanel-Setup.exe` — guided per-user installer (no administrator privileges or .NET SDK required)
+          - **Windows (portable):** `RePanel-1.0.0-win-x64.zip` — extract and open `RePanel.exe`
+          - **macOS:** `RePanel-1.0.0-osx-arm64.tar.gz` (Apple Silicon) or `RePanel-1.0.0-osx-x64.tar.gz` (Intel) — extract and run `./Start-RePanel.command`
+          - **Linux:** `RePanel-1.0.0-linux-x64.tar.gz` or `RePanel-1.0.0-linux-arm64.tar.gz` — extract and run `./Start-RePanel.command`
+          - **Offline Demo:** `RePanel-Demo.html` (simulated data, no installation required)
+          - **Checksums:** `SHA256SUMS.txt`
+
+          Highlights: real-time CPU/RAM/disk/uptime metrics, Studio & bedside mode with 8 themes, optional Open-Meteo weather, PC media controls, Lite mode (`/lite.html`), HTTPS + 90s QR / 5-minute PIN pairing, and privacy-preserving AI activity alerts for ChatGPT, Claude (Web/App), Gemini, Antigravity (Web/App/Hook), Codex (App/Hook), and Claude Code (Hook).
+
+          ### Italiano
+          **RePanel 1.0.0** trasforma qualsiasi smartphone, tablet o browser in un secondo schermo locale in tempo reale per Windows, macOS e Linux — senza app mobile, senza account cloud e senza server esterni.
+
+          - **Windows (consigliato):** `RePanel-Setup.exe` (installer guidato per utente, senza privilegi di amministratore né .NET SDK)
+          - **Windows (portatile):** `RePanel-1.0.0-win-x64.zip` (estrai e apri `RePanel.exe`)
+          - **macOS / Linux:** estrai il `.tar.gz` per la tua architettura ed esegui `./Start-RePanel.command`
+          - **Demo offline:** `RePanel-Demo.html` · **Checksums:** `SHA256SUMS.txt`
+
+          > Builds are unsigned and not notarized. Respect OS warnings and workplace policies.
+          EOF
           gh release create v1.0.0 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest \
             --title "RePanel 1.0.0 · Windows, macOS and Linux" \
-            --notes "### English
-**RePanel 1.0.0** turns any smartphone, tablet, or browser into a local real-time second-screen dashboard for Windows, macOS, and Linux — with no mobile app, no cloud account, and no external pairing server.
-
-- **Windows (recommended):** \`RePanel-Setup.exe\` — guided per-user installer (no administrator privileges or .NET SDK required)
-- **Windows (portable):** \`RePanel-1.0.0-win-x64.zip\` — extract and open \`RePanel.exe\`
-- **macOS:** \`RePanel-1.0.0-osx-arm64.tar.gz\` (Apple Silicon) or \`RePanel-1.0.0-osx-x64.tar.gz\` (Intel) — extract and run \`./Start-RePanel.command\`
-- **Linux:** \`RePanel-1.0.0-linux-x64.tar.gz\` or \`RePanel-1.0.0-linux-arm64.tar.gz\` — extract and run \`./Start-RePanel.command\`
-- **Offline Demo:** \`RePanel-Demo.html\` (simulated data, no installation required)
-- **Checksums:** \`SHA256SUMS.txt\`
-
-Highlights: real-time CPU/RAM/disk/uptime metrics, Studio & bedside mode with 8 themes, optional Open-Meteo weather, PC media controls, Lite mode (\`/lite.html\`), HTTPS + 90s QR / 5-minute PIN pairing, and privacy-preserving AI activity alerts for ChatGPT, Claude (Web/App), Gemini, Antigravity (Web/App/Hook), Codex (App/Hook), and Claude Code (Hook).
-
-### Italiano
-**RePanel 1.0.0** trasforma qualsiasi smartphone, tablet o browser in un secondo schermo locale in tempo reale per Windows, macOS e Linux — senza app mobile, senza account cloud e senza server esterni.
-
-- **Windows (consigliato):** \`RePanel-Setup.exe\` (installer guidato per utente, senza privilegi di amministratore né .NET SDK)
-- **Windows (portatile):** \`RePanel-1.0.0-win-x64.zip\` (estrai e apri \`RePanel.exe\`)
-- **macOS / Linux:** estrai il \`.tar.gz\` per la tua architettura ed esegui \`./Start-RePanel.command\`
-- **Demo offline:** \`RePanel-Demo.html\` · **Checksums:** \`SHA256SUMS.txt\`
-
-> Builds are unsigned and not notarized. Respect OS warnings and workplace policies." \
+            --notes-file release-notes.md \
             RePanel-Setup.exe RePanel-1.0.0-win-x64.zip *.tar.gz RePanel-Demo.html SHA256SUMS.txt

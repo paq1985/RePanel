@@ -6,13 +6,13 @@ Turn any smartphone, tablet, or mobile browser into a **local real-time monitori
 
 [Try online (EN)](https://paq1985.github.io/RePanel/?lang=en) · [Prova online (IT)](https://paq1985.github.io/RePanel/?lang=it) · [Offline Demo (`RePanel-Demo.html`)](RePanel-Demo.html) · [Italiano](#guida-rapida-in-italiano) · [Development Handoff](HANDOFF-ANTIGRAVITY.md)
 
-<img align="right" width="240" src="docs/Studio.png" alt="RePanel Studio on a phone with CPU and RAM meters, Pomodoro timer, weather and animated dragon">
+<img align="right" width="240" src="docs/Studio.png" alt="RePanel Studio on a phone with CPU and RAM meters, stopwatch, weather and animated dragon">
 
 ## Highlights
 
 - **Live system monitoring:** CPU, RAM, disk usage, uptime, and high-load alerts.
 - **Notifications & AI activity alerts:** Filterable feed with per-app tones, pinning, Do Not Disturb, and privacy-preserving start/end alerts for **ChatGPT, Claude Web, Gemini, Codex, Claude Code, and Antigravity** (no chat text is ever read or stored). See [GUIDA-IA.txt](GUIDA-IA.txt).
-- **Studio & bedside mode:** Digital clock, stopwatch, Pomodoro timer, 8 themes (including Fantasy & Space), optional weather via Open-Meteo, local agenda, and PC music/volume controls.
+- **Studio & bedside mode:** Digital clock, stopwatch & timer, 8 themes (including Fantasy & Space), optional weather via Open-Meteo, local agenda, and PC music/volume controls.
 - **Lite mode (`/lite.html`):** Lightweight layout with arrow-key navigation for older devices and Smart TVs.
 - **Local-only security:** Remote access requires **HTTPS** and explicit pairing via a one-time **90-second QR** or **5-minute 8-digit PIN**.
 

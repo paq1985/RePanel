@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RePanel · Bluetooth BLE</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0c0c19;--tile:#181a2c;--edge:#2e334d;--ink:#f5f7ff;--muted:#a8b0c8;--a:#51dfc5;--lav:#dcbcff;--warn:#ffc49c}
+    *{box-sizing:border-box}
+    [hidden]{display:none!important}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 75% 0%,#35265c55,transparent 55%),var(--bg);color:var(--ink);font:15px/1.5 Inter,"Segoe UI Variable","SF Pro Display",system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:18px 16px 36px}
+    .wrap{max-width:760px;margin:0 auto}
+    header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:760;font-size:21px;letter-spacing:-.03em}
+    .logo{width:36px;height:36px;border-radius:11px;background:var(--a);display:flex;align-items:flex-end;justify-content:center;gap:3px;padding-bottom:8px}
+    .logo i{width:4px;height:11px;background:#102226;border-radius:3px}
+    .logo i:nth-child(2){height:19px}.logo i:nth-child(3){height:14px}
+    .brand span{color:var(--a)}
+    .pill{font-size:12px;font-weight:650;padding:7px 12px;border-radius:999px;border:1px solid var(--edge);background:var(--tile);color:var(--muted)}
+    .pill.ok{color:var(--a);border-color:color-mix(in srgb,var(--a) 45%,var(--edge))}
+    .card{background:linear-gradient(145deg,#ffffff06,transparent),var(--tile);border:1px solid var(--edge);border-radius:20px;padding:20px;margin-bottom:14px;box-shadow:0 12px 30px -14px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.06)}
+    h1{margin:0 0 6px;font-size:24px;letter-spacing:-.03em}
+    h2{margin:0 0 12px;font-size:16px;font-weight:650}
+    p{margin:0;color:var(--muted)}
+    button,input{font:inherit;color:inherit}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid var(--edge);background:#20253c;font-weight:650;cursor:pointer;transition:transform .14s,border-color .18s,filter .18s}
+    .btn:hover:not(:disabled){border-color:var(--a)}
+    .btn:active:not(:disabled){transform:scale(.97)}
+    .btn:disabled{opacity:.45;cursor:default}
+    .btn.primary{background:var(--a);color:#0f2020;border-color:transparent;width:100%}
+    .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    input[type=text]{width:100%;height:50px;border-radius:12px;border:1px solid var(--edge);background:var(--bg);color:var(--ink);font-size:22px;font-weight:650;letter-spacing:6px;text-align:center;font-variant-numeric:tabular-nums;margin:12px 0}
+    input[type=text]:focus{outline:none;border-color:var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 22%,transparent)}
+    .metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .metric{background:var(--bg);border:1px solid var(--edge);border-radius:16px;padding:14px}
+    .metric small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
+    .metric strong{display:block;font-size:32px;font-weight:680;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--ink)}
+    .metric .sub{font-size:12px;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
+    .track{height:6px;border-radius:99px;background:#262c44;overflow:hidden;margin-top:8px}
+    .fill{height:100%;width:0;background:var(--a);transition:width .25s ease}
+    .fill.ram{background:var(--lav)}.fill.disk{background:#7cc4ff}
+    .media{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .media button{min-height:44px}
+    .alerts{display:grid;gap:8px}
+    .alert-item{padding:12px 14px;border-radius:14px;background:var(--bg);border:1px solid var(--edge);border-left:3px solid var(--a)}
+    .alert-item .meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:3px}
+    .alert-item strong{display:block;font-size:15px}
+    .notice{padding:12px 14px;border-radius:12px;border:1px solid #6b4e3d;background:#2e221f;color:var(--warn);font-size:13px;margin-bottom:14px}
+    #toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);width:min(92%,460px);padding:14px 16px;border-radius:14px;border:1px solid var(--a);background:rgba(24,26,44,.94);backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(0,0,0,.5);font-weight:650;z-index:20}
+    @media(min-width:600px){.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  </style>
+</head>
+<body>
+  <div id="toast" hidden></div>
+  <div class="wrap">
+    <header>
+      <div class="brand"><div class="logo"><i></i><i></i><i></i></div><div>Re<span>Panel</span> <small style="font-size:12px;color:var(--muted);font-weight:600">BLE</small></div></div>
+      <div class="row">
+        <span id="statusPill" class="pill">Disconnesso</span>
+        <button id="langBtn" class="btn" style="min-height:36px;padding:6px 12px;font-size:13px">EN</button>
+      </div>
+    </header>
+
+    <div id="unsupported" class="notice" hidden></div>
+
+    <section id="connectCard" class="card">
+      <h1 id="title">Bluetooth diretto (BLE)</h1>
+      <p id="subtitle">Collega lo smartphone direttamente al PC via Bluetooth Low Energy — senza Wi-Fi, senza certificati e senza app.</p>
+      <div style="margin-top:16px">
+        <button id="connectBtn" class="btn primary">Connetti via Bluetooth</button>
+      </div>
+    </section>
+
+    <section id="pinCard" class="card" hidden>
+      <h2 id="pinTitle">Inserisci il PIN a 8 cifre mostrato sul PC</h2>
+      <p id="pinHint">Il PIN è monouso e protegge metriche e notifiche sul canale Bluetooth locale.</p>
+      <input id="pinInput" type="text" inputmode="numeric" maxlength="8" autocomplete="one-time-code" placeholder="00000000">
+      <div id="pinError" class="notice" hidden></div>
+      <button id="unlockBtn" class="btn primary">Sblocca dashboard</button>
+    </section>
+
+    <section id="dash" hidden>
+      <div class="card">
+        <div class="row" style="justify-content:space-between;margin-bottom:14px">
+          <div><h2 id="hostName" style="margin:0">PC</h2><p id="updated" style="font-size:12px">—</p></div>
+          <button id="disconnectBtn" class="btn" style="min-height:38px;padding:6px 12px;font-size:13px">Disconnetti</button>
+        </div>
+        <div class="metrics">
+          <div class="metric"><small>CPU</small><strong id="cpuVal">—</strong><div class="track"><div id="cpuBar" class="fill"></div></div></div>
+          <div class="metric"><small>RAM</small><strong id="ramVal">—</strong><div id="ramSub" class="sub">—</div><div class="track"><div id="ramBar" class="fill ram"></div></div></div>
+          <div class="metric"><small id="diskLbl">Disco</small><strong id="diskVal">—</strong><div class="track"><div id="diskBar" class="fill disk"></div></div></div>
+          <div class="metric"><small>Uptime</small><strong id="upVal" style="font-size:22px;margin-top:6px">—</strong></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 id="mediaLbl">Controlli musica PC</h2>
+        <div class="media">
+          <button class="btn" data-cmd="previous">⏮</button>
+          <button class="btn" data-cmd="playPause">⏯</button>
+          <button class="btn" data-cmd="next">⏭</button>
+          <button class="btn" data-cmd="volumeDown">🔉</button>
+          <button class="btn" data-cmd="mute">🔇</button>
+          <button class="btn" data-cmd="volumeUp">🔊</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 id="alertsLbl">Notifiche e attività IA</h2>
+        <div id="alertList" class="alerts"><p id="emptyAlerts">Nessun avviso ricevuto in questa sessione.</p></div>
+      </div>
+    </section>
+  </div>
+  <script src="ble.js"></script>
+</body>
+</html>

@@ -12,7 +12,7 @@ using System.Reflection;
 
 partial class Launcher : Form {
     static readonly string root=AppDomain.CurrentDomain.BaseDirectory;
-    static readonly Color mint=Color.FromArgb(85,226,196), dark=Color.FromArgb(16,24,32);
+    static readonly Color mint=Color.FromArgb(85,226,196), dark=Color.FromArgb(14,22,30), card=Color.FromArgb(30,45,58);
     readonly ComboBox addresses=new ComboBox(), mode=new ComboBox();
     readonly NotifyIcon tray=new NotifyIcon();
     Label state,code,caption;
@@ -42,8 +42,8 @@ partial class Launcher : Form {
         l.SetBounds(25,y,480,height); Controls.Add(l);return l;
     }
     Button ActionAt(string title,int x,int y,int width,Action run,bool primary=false){
-        var b=new Button{Text=title,FlatStyle=FlatStyle.Flat,BackColor=primary?mint:Color.FromArgb(36,53,66),ForeColor=primary?dark:Color.White};
-        b.FlatAppearance.BorderSize=0;b.SetBounds(x,y,width,40);
+        var b=new Button{Text=title,FlatStyle=FlatStyle.Flat,BackColor=primary?mint:card,ForeColor=primary?dark:Color.White,Cursor=Cursors.Hand};
+        b.FlatAppearance.BorderSize=0;b.FlatAppearance.MouseOverBackColor=primary?Color.FromArgb(110,236,210):Color.FromArgb(42,62,78);b.SetBounds(x,y,width,40);
         b.Click+=(s,e)=>{try{run();}catch(Exception ex){MessageBox.Show(ex.Message,"RePanel");}};
         Controls.Add(b);return b;
     }

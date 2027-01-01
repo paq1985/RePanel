@@ -19,26 +19,28 @@ internal static class BrowserWatch {
         if(field==null || field.Current.HasKeyboardFocus || !field.TryGetCurrentPattern(ValuePattern.Pattern,out pattern))return "";
         return BrowserState.Site(((ValuePattern)pattern).Current.Value);
     }
-    internal static Tuple<string,bool> Read(bool chat,bool claude,bool gemini){
+    internal static Tuple<string,bool> Read(bool chat,bool claude,bool gemini,bool antigravity,bool codex){
         var hwnd=GetForegroundWindow();
         uint pid;
         if(hwnd==IntPtr.Zero || GetWindowThreadProcessId(hwnd,out pid)==0)return null;
-        using(var process=Process.GetProcessById((int)pid)){
-            var name=process.ProcessName.ToLowerInvariant();
-            if(name!="chrome" && name!="msedge")return null;
-        }
+        string proc;
+        using(var process=Process.GetProcessById((int)pid))proc=process.ProcessName.ToLowerInvariant();
+        bool browser=proc=="chrome" || proc=="msedge";
+        string desktopSite=proc=="claude"&&claude?"Claude":proc=="codex"&&codex?"Codex":proc=="antigravity"&&antigravity?"Antigravity":"";
+        if(!browser && desktopSite.Length==0)return null;
         var root=AutomationElement.FromHandle(hwnd);
-        var site=Origin(root);
-        if(!((chat&&site=="ChatGPT")||(claude&&site=="Claude")||(gemini&&site=="Gemini")))return null;
+        var site=browser?Origin(root):desktopSite;
+        if(!((chat&&site=="ChatGPT")||(claude&&site=="Claude")||(gemini&&site=="Gemini")||(antigravity&&site=="Antigravity")||(codex&&site=="Codex")))return null;
         var doc=root.FindFirst(TreeScope.Descendants,new AndCondition(
             new PropertyCondition(AutomationElement.ControlTypeProperty,ControlType.Document),
             new PropertyCondition(AutomationElement.IsOffscreenProperty,false)));
-        if(doc==null)return null;
-        var button=doc.FindFirst(TreeScope.Descendants,new AndCondition(
+        var scope=doc??(browser?null:root);
+        if(scope==null)return null;
+        var button=scope.FindFirst(TreeScope.Descendants,new AndCondition(
             new PropertyCondition(AutomationElement.ControlTypeProperty,ControlType.Button),
             new PropertyCondition(AutomationElement.IsOffscreenProperty,false),
-            AnyName("Stop generating","Stop streaming","Stop response","Stop generating response","Interrompi generazione","Interrompi la generazione","Interrompi risposta","Interrompi la risposta","Interrompi streaming","Ferma risposta","Ferma","Stop","Interrompi")));
-        if(GetForegroundWindow()!=hwnd || Origin(root)!=site)return null;
+            AnyName("Stop generating","Stop streaming","Stop response","Stop generating response","Stop agent","Stop task","Interrompi generazione","Interrompi la generazione","Interrompi risposta","Interrompi la risposta","Interrompi streaming","Ferma risposta","Ferma","Stop","Interrompi")));
+        if(GetForegroundWindow()!=hwnd || (browser && Origin(root)!=site))return null;
         return Tuple.Create(site,button!=null);
     }
 }

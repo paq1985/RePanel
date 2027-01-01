@@ -348,3 +348,21 @@ body.customPaper{background-size:cover;background-position:center;background-att
 #mediaPad button{min-height:44px;font-size:1.04rem;margin:0}
 #widget-focus #minutes[hidden]{display:none}
 #timeMode{max-width:100%}
+
+/* UI/UX Polish: surface depth, distinct AI source badges, crisp interaction states */
+.panel,.widget{box-shadow:0 12px 30px -14px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.06)}
+body[data-theme=oled] .panel,body[data-theme=oled] .widget{box-shadow:none}
+#noteList .note-item{box-shadow:0 8px 22px -14px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05)}
+#noteList .note-item:hover{border-color:color-mix(in srgb,var(--a) 45%,var(--edge))}
+.note-item[data-app=ChatGPT] .mon,.note-item[data-app=Codex] .mon{background:linear-gradient(140deg,#34d399,#0f766e)!important}
+.note-item[data-app=Claude] .mon{background:linear-gradient(140deg,#f59e6c,#b4532a)!important}
+.note-item[data-app=Gemini] .mon{background:linear-gradient(140deg,#60a5fa,#2563eb)!important}
+.note-item[data-app=Antigravity] .mon{background:linear-gradient(140deg,#38bdf8,#4f46e5)!important}
+#jobs>div{border-bottom:0;border-radius:11px;background:color-mix(in srgb,var(--base) 58%,transparent);padding:8px 12px;margin-bottom:6px}
+#jobs [data-state=running]{background:color-mix(in srgb,var(--a) 10%,var(--base))}
+#studio button:hover:not(:disabled),.tools button:hover:not(:disabled),.picker:hover{border-color:color-mix(in srgb,var(--a) 55%,var(--edge))}
+.launchTile{box-shadow:0 8px 20px -14px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05)}
+.launchTile:hover{transform:translateY(-2px);box-shadow:0 12px 24px -12px rgba(0,0,0,.55)}
+#dock{box-shadow:0 8px 24px -12px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06)}
+#temp,#pcLoad,.meta time{font-variant-numeric:tabular-nums}
+

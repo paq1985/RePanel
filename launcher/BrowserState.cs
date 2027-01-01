@@ -7,7 +7,8 @@ internal sealed class BrowserState
         Uri uri;
         if(!Uri.TryCreate(address.Contains("://")?address:"https://"+address,UriKind.Absolute,out uri)
            || uri.Scheme!="https" || uri.UserInfo.Length!=0 || !uri.IsDefaultPort)return "";
-        return uri.Host=="chatgpt.com"?"ChatGPT":uri.Host=="claude.ai"?"Claude":uri.Host=="gemini.google.com"?"Gemini":"";
+        return uri.Host=="chatgpt.com"?"ChatGPT":uri.Host=="claude.ai"?"Claude":uri.Host=="gemini.google.com"?"Gemini":
+            (uri.Host=="antigravity.google"||uri.Host.EndsWith(".antigravity.google",StringComparison.OrdinalIgnoreCase))?"Antigravity":"";
     }
     internal string Reset(){
         var signal=key.Length==0?null:"browser "+source+" "+key+" lost";

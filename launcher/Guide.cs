@@ -46,7 +46,7 @@ partial class Launcher {
             }catch{MessageBox.Show(T("File assente o modificato. Riavvia RePanel.","Missing or changed file. Restart RePanel."));}};
             confirm.SetBounds(22,316,475,60);confirm.Text=T("Ho verificato e autorizzato il certificato sul dispositivo.","I verified and trusted the certificate on my device.");
             back.SetBounds(22,390,150,42);next.SetBounds(290,390,207,42);
-            foreach(var b in new[]{back,folder,next}){b.FlatStyle=FlatStyle.Flat;b.BackColor=b==next?mint:Color.FromArgb(36,53,66);b.ForeColor=b==next?dark:Color.White;}
+            foreach(var b in new[]{back,folder,next}){b.FlatStyle=FlatStyle.Flat;b.FlatAppearance.BorderSize=0;b.Cursor=Cursors.Hand;b.BackColor=b==next?mint:card;b.ForeColor=b==next?dark:Color.White;}
             Controls.AddRange(new Control[]{title,device,body,folder,confirm,back,next});
             device.SelectedIndexChanged+=(s,e)=>{confirm.Checked=false;Render();};
             confirm.CheckedChanged+=(s,e)=>next.Enabled=step!=2||confirm.Checked;

@@ -76,7 +76,8 @@ Per le prove complete seguire l'ordine in check.yml, incluse dipendenze Playwrig
 ## Aggiornamento avanzamento (Antigravity · 1 gennaio 2027)
 
 ### Verifiche realmente eseguite
-- **GitHub Actions CI (`RePanel checks`, run `53135094456` e `53135426530` su `handoff/antigravity-2027-01-01`):** esito **verde su tutte e 5 le piattaforme**, inclusa la generazione e firma SHA-256 di **`RePanel-Setup.exe`**:
+- **Collaudo reale su Windows + Smartphone (1 gennaio 2027):** installazione/avvio, collegamento HTTPS/QR, dashboard, metriche e **avvisi IA dal vivo per ChatGPT Web e Claude Web** verificati con esito positivo.
+- **GitHub Actions CI (`RePanel checks`, run `53135094456`, `53135426530`, `53135890570` e `53137780506` su `handoff/antigravity-2027-01-01`):** esito **verde**, inclusa la generazione e firma SHA-256 di **`RePanel-Setup.exe`**:
   - `verify` (`windows-latest`): compilazione `RePanel.Host`, `launcher`, `listener`, tutti i test JS, `tests/Pairing` (inclusi `HomeTls`, `BrowserHttps`, `AiEvent`, `BrowserState` e `AgentSetup` per Codex/Claude/Antigravity), `task_bridge.py`, `demo.py`, `launcher.py`, `api.py` (`TEST_SIGNALR=1`), `smoke.py`, `Build-Windows.cmd`, `portable.py` e **`RePanel-Setup.exe`** (Inno Setup 6).
   - `unix`: `ubuntu-24.04` (`linux-x64`), `ubuntu-24.04-arm` (`linux-arm64`), `macos-26` (`osx-arm64`), `macos-15-intel` (`osx-x64`), inclusa verifica archivio estratto e `api.py` con SignalR.
 - **Test eseguiti localmente (Linux Ubuntu 24.04):** tutti i 9 test JavaScript (`tests/*.js`), `tests/task_bridge.py` e rigenerazione demo (`scripts/demo.py`) superati senza errori.
@@ -84,10 +85,14 @@ Per le prove complete seguire l'ordine in check.yml, incluse dipendenze Playwrig
 ### Modifiche aggiunte sul ramo
 - **Installer guidato Windows (`installer/RePanel.iss`):** aggiunto script Inno Setup 6 bilingue (Italiano / Inglese), installazione per-utente in `%LocalAppData%\Programs\RePanel` (senza privilegi di amministratore), collegamento nel Menu Start, opzione icona sul Desktop e disinstallazione pulita.
 - **CI aggiornata (`.github/workflows/check.yml`):** il job `verify` compila `RePanel-Setup.exe` con Inno Setup, lo include in `SHA256SUMS.txt` e lo carica negli artefatti `RePanel-Windows-x64` insieme allo ZIP portatile `RePanel-1.0.0-rc.2-win-x64.zip` e `RePanel-Demo.html`.
-- **Miglioramenti UX e stabilità nel launcher (`launcher/Launcher.cs`, `launcher/Guide.cs`):**
-  - Impronta SHA-256 formattata a coppie separate da `:` (`AA:BB:CC:...`) nella guida certificato, allineata al formato di Android e iOS per facilitarne la verifica visiva.
-  - Tradotta in inglese la finestra di conferma in `ChooseApps()`.
-  - Aggiunto messaggio dedicato quando la porta `8765` è già occupata (`AddressInUseException` / `Failed to bind`) e protette le scritture verso `host.StandardInput` se l'host è in chiusura.
+- **Avvisi IA estesi (Browser + App Desktop + Hook):**
+  - Aggiunto **Gemini** (`gemini.google.com`) e **Antigravity Web** (`antigravity.google` / `*.antigravity.google`) nel launcher, host, dashboard e estensione `AI-Browser`.
+  - Esteso `BrowserWatch.cs` per rilevare anche le finestre desktop di **Claude Desktop**, **Codex Desktop** e **Antigravity Desktop** quando sono in primo piano, oltre agli hook locali (con promemoria `/hooks` / `Settings > Hooks` per Codex).
+- **Revisione generale UI & UX (`style.css`, `studio.css`, `lite.css`, `Launcher.cs`, `Guide.cs`, `AiPanel.cs`):**
+  - Tipografia migliorata con antialiasing e cifre tabellari (`tabular-nums`) su metriche, uptime, meteo, orologio e PIN.
+  - Profondità ed elevazione coerente su card, widget, dock, notifiche e schermata di pairing (rispettando il tema OLED puro).
+  - Badge dedicati con gradienti distintivi per **ChatGPT/Codex**, **Claude**, **Gemini** e **Antigravity** nel centro notifiche, e pillole di stato più leggibili nel widget attività IA.
+  - Launcher Windows rifinito (palette più contrastata, cursore mano e hover sui pulsanti, impronta SHA-256 a coppie `AA:BB:...`, traduzione inglese `ChooseApps`, messaggio esplicito porta `8765` occupata).
 - **Correzioni di affidabilità nell'host (`HomeTls.cs`, `BrowserHttps.cs`, `Weather.cs`, `UnixMetrics.cs`):**
   - `HomeTls.cs`: rilascio corretto (`Dispose`) dei certificati non selezionati e rinnovo automatico se il certificato scade entro 12 ore.
   - `BrowserHttps.cs`: rilascio corretto dei certificati sostituiti durante la scansione dello store utente.
@@ -95,9 +100,7 @@ Per le prove complete seguire l'ordine in check.yml, incluse dipendenze Playwrig
   - `UnixMetrics.cs`: parsing `InvariantCulture` e uscita anticipata dalla lettura di `/proc/meminfo`.
 - **Documentazione (`README.md`):** riorganizzato in modo chiaro e bilingue (EN/IT) separando Demo immediata, Windows (`RePanel-Setup.exe` e ZIP portatile senza SDK), macOS/Linux e compilazione da sorgenti.
 
-### Verifiche ancora necessarie su hardware reale (non eseguibili in CI/Linux)
-- Prova di installazione ed esecuzione di `RePanel-Setup.exe` e dello ZIP portatile su un **PC Windows senza .NET SDK**.
-- Primo collegamento Wi-Fi reale con **smartphone Android e iOS** (installazione `RePanel.crt`, QR, PIN, revoca, cambio IP).
-- Test dal vivo di **notifiche Windows**, **tasti multimediali** (Spotify/browser), **meteo reale** e **hook IA live** (ChatGPT, Claude Web, Codex, Claude Code, Antigravity) su sessioni reali.
-- Collaudo fisico su **macOS, Linux desktop, Bluetooth PAN e Smart TV**.
+### Verifiche ancora necessarie su hardware reale
+- Test dal vivo di **Gemini**, **Antigravity Web/App**, **Claude Desktop** e **Codex** (dopo approvazione in `/hooks` o `Settings > Hooks`).
+- Collaudo fisico su **macOS, Linux desktop, iOS, Bluetooth PAN e Smart TV**.
 

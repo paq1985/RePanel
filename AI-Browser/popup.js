@@ -8,7 +8,8 @@ $('start').onclick=async()=>{
  try{
   const [tab]=await chrome.tabs.query({active:true,currentWindow:true});
   const host=new URL(tab.url).hostname,key=$('key').value.trim();
-  if(!['chatgpt.com','claude.ai','gemini.google.com'].includes(host)||!tab.url.startsWith('https://')||!/^[a-f0-9]{64}$/i.test(key))throw Error();
+  const okHost=['chatgpt.com','claude.ai','gemini.google.com','antigravity.google'].includes(host)||host.endsWith('.antigravity.google');
+  if(!okHost||!tab.url.startsWith('https://')||!/^[a-f0-9]{64}$/i.test(key))throw Error();
   await chrome.storage.session.set({key});
   const result=await chrome.scripting.executeScript({target:{tabId:tab.id},files:['observe.js']});
   $('key').value='';$('state').textContent=result.length?tr('Attivo fino al ricaricamento.','Active until reload.'):'!';

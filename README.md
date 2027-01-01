@@ -1,4 +1,6 @@
-# RePanel · Real-time second-screen dashboard for any mobile device
+# RePanel — Your PC. Any device. One dashboard.
+
+*Il tuo PC. Qualsiasi dispositivo. Un'unica dashboard.*
 
 Turn any smartphone, tablet, or mobile browser into a **local real-time monitoring dashboard** for **Windows, macOS, and Linux** — no mobile app, no cloud account, and no external pairing server.
 

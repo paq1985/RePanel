@@ -12,19 +12,19 @@
   
   
   
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://api.open-meteo.com https://geocoding-api.open-meteo.com; media-src blob:; img-src blob: data:"><style>:root{color-scheme:dark;--bg:#101820;--panel:#17232e;--border:#2a3a47;--ink:#f2f7fa;--muted:#a3b2be;--accent:#51dfc5;--purple:#a9a0ff}
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; media-src blob:; img-src blob: data:"><style>:root{color-scheme:dark;--bg:#101820;--panel:#17232e;--border:#2a3a47;--ink:#f2f7fa;--muted:#a3b2be;--accent:#51dfc5;--purple:#a9a0ff}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:#101820;color:#f2f7fa;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+body{margin:0;background:#101820;color:#f2f7fa;font:15px/1.5 Inter,"Segoe UI Variable","SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 button,input{font:inherit}
 button{cursor:pointer}
 button:disabled{opacity:.42;cursor:default}
-button:focus-visible,input:focus-visible{outline:2px solid #51dfc5;outline-offset:3px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--a,#51dfc5);outline-offset:3px}
 .topbar{height:82px;padding:0 36px;background:#111c26;border-bottom:1px solid #2a3a47;display:flex;align-items:center;justify-content:space-between}
 .brand{font-size:23px;font-weight:750;line-height:1;letter-spacing:-.7px;display:flex;align-items:center}
 .brand span{color:#51dfc5}
 .brand small{display:block;color:#a3b2be;font-size:9px;letter-spacing:1.55px;margin-top:8px;font-weight:650}
-.logo{margin-right:12px;width:40px;height:40px;border-radius:12px;background:#51dfc5;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px}
+.logo{margin-right:12px;width:40px;height:40px;border-radius:12px;background:#51dfc5;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;box-shadow:0 4px 14px rgba(81,223,197,.25)}
 .logo i{display:block;width:4px;background:#142b31;border-radius:3px;margin:0 2px;height:12px}
 .logo i:nth-child(2){height:21px}.logo i:nth-child(3){height:16px}
 .header-right,.intro-actions{display:flex;align-items:center}
@@ -42,10 +42,11 @@ h2{font-size:16px;font-weight:650;letter-spacing:-.2px}
 .intro .muted{margin-top:7px;overflow-wrap:anywhere}
 .muted{color:#a3b2be;font-size:12px}
 .panel{background:#17232e;border:1px solid #2a3a47;border-radius:15px;padding:21px;min-width:0}
-.button{border:1px solid #394b59;border-radius:9px;min-height:42px;padding:8px 14px;font-weight:650;white-space:nowrap}
+.button{border:1px solid #394b59;border-radius:11px;min-height:42px;padding:8px 14px;font-weight:650;white-space:nowrap}
 .subtle{background:#1b2935;color:#e5edf1}
-.subtle:hover,.control-button:hover{background:#243845;border-color:#51dfc5}
-.primary{border:1px solid #51dfc5;background:#51dfc5;color:#102624;width:100%}
+.subtle:hover,.control-button:hover{background:#243845;border-color:var(--a,#51dfc5)}
+.primary{border:1px solid var(--a,#51dfc5);background:var(--a,#51dfc5);color:var(--base,#102624);width:100%}
+.primary:hover{filter:brightness(1.06)}
 .metrics{display:flex;flex-wrap:wrap;margin:-6px}
 .metrics>section{flex:1 1 190px;margin:6px;min-width:0}
 .metric-heading{display:flex;align-items:center;min-height:27px}
@@ -61,11 +62,11 @@ h2{font-size:16px;font-weight:650;letter-spacing:-.2px}
 .metric-value{display:flex;align-items:baseline;margin:14px 0 8px;line-height:1}
 .metric-value strong{font-size:46px;font-weight:650;letter-spacing:-2px;font-variant-numeric:tabular-nums}
 .metric-value span{margin-left:4px;color:#a3b2be;font-size:18px}
-.track{height:6px;background:#2c3c49;border-radius:20px;overflow:hidden}
+.track{height:7px;background:#2c3c49;border-radius:20px;overflow:hidden}
 .fill{height:100%;width:0;background:#51dfc5;border-radius:20px;transition:width .25s ease}
 .fill.ram{background:#a9a0ff}.fill.disk{background:#83caff}
-.metric-sub{margin-top:10px}
-.uptime-value{font-size:29px;font-weight:650;letter-spacing:-1px;margin:18px 0 14px;line-height:1}
+.metric-sub{margin-top:10px;font-variant-numeric:tabular-nums}
+.uptime-value{font-size:29px;font-weight:650;letter-spacing:-1px;margin:18px 0 14px;line-height:1;font-variant-numeric:tabular-nums}
 .dashboard-grid{display:flex;flex-wrap:wrap;margin:15px -6px 0}
 .dashboard-grid>div{margin:6px}
 .chart-panel{flex:1 1 500px}
@@ -80,10 +81,10 @@ h2{font-size:16px;font-weight:650;letter-spacing:-.2px}
 canvas{width:100%;height:190px;display:block}
 .chart-empty{text-align:center;margin-top:5px}
 .control-grid{display:flex;flex-wrap:wrap;margin:-4px}
-.control-button{flex:1 1 29%;display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:78px;background:#1c2b38;border:1px solid #324552;border-radius:10px;margin:4px;padding:8px;color:#e8eff3;font-size:12px;font-weight:600;text-align:center}
+.control-button{flex:1 1 29%;display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:78px;background:#1c2b38;border:1px solid #324552;border-radius:12px;margin:4px;padding:8px;color:#e8eff3;font-size:12px;font-weight:600;text-align:center}
 .control-button span:first-child{color:#51dfc5;font-size:24px;line-height:1.3}
 .feedback{color:#f4c787;font-size:12px;min-height:18px;margin-top:10px;overflow-wrap:anywhere}
-.count{background:#243c44;color:#81ead7;border-radius:99px;min-width:28px;padding:4px 10px;text-align:center;font-size:12px}
+.count{background:#243c44;color:#81ead7;border-radius:99px;min-width:28px;padding:4px 10px;text-align:center;font-size:12px;font-variant-numeric:tabular-nums}
 .empty{text-align:center;padding:10px 0 22px}
 .empty-symbol{width:37px;height:37px;background:#223b3e;color:#51dfc5;border-radius:50%;margin:0 auto 8px;line-height:37px;font-size:19px}
 .empty p:first-of-type{font-weight:650;margin-bottom:3px}
@@ -93,15 +94,16 @@ canvas{width:100%;height:190px;display:block}
 .note-item strong{display:block;color:#f1f7fa}
 .note-item p{font-size:13px;color:#c9d6df}
 .note-list{max-height:300px;overflow:auto}
-.notice{padding:10px 14px;border:1px solid #745642;border-radius:9px;background:#342b29;color:#ffc49c;margin-bottom:14px;font-size:13px}
+.notice{padding:10px 14px;border:1px solid #745642;border-radius:11px;background:#342b29;color:#ffc49c;margin-bottom:14px;font-size:13px}
 footer{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:12px;color:#d4e4eb}
 .pairing{display:flex;justify-content:center;align-items:center;min-height:75vh}
-.pair-card{width:100%;max-width:440px;padding:35px}
+.pair-card{width:100%;max-width:440px;padding:35px;box-shadow:0 20px 50px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.06)}
 .pair-card h1{font-size:32px;margin:5px 0 13px}
 .pair-card>.muted{font-size:14px}
 .pair-card form{margin-top:22px}
 .pair-card label{display:block;font-size:13px;margin-bottom:6px;font-weight:600}
-.pair-card input{width:100%;height:54px;background:#101820;border:1px solid #425462;color:#f2f7fa;border-radius:10px;padding:12px 14px;font-size:23px;font-weight:600;letter-spacing:7px;margin-bottom:12px}
+.pair-card input{width:100%;height:54px;background:var(--base,#101820);border:1px solid #425462;color:#f2f7fa;border-radius:12px;padding:12px 14px;font-size:24px;font-weight:650;letter-spacing:7px;text-align:center;font-variant-numeric:tabular-nums;margin-bottom:12px;transition:border-color .2s,box-shadow .2s}
+.pair-card input:focus{border-color:var(--a,#51dfc5);box-shadow:0 0 0 3px color-mix(in srgb,var(--a,#51dfc5) 22%,transparent);outline:none}
 .pair-note{font-size:12px;color:#a3b2be;border-top:1px solid #2a3a47;padding-top:14px;margin-top:8px}
 .pair-symbol{width:66px;height:57px;position:relative;margin:0 0 16px}
 .device-outline{position:absolute;width:58px;height:36px;border:3px solid #51dfc5;border-radius:7px;left:0;top:4px}
@@ -112,8 +114,23 @@ footer{display:flex;justify-content:space-between;align-items:center;margin-top:
 @media(max-width:700px){.topbar{height:68px;padding:0 17px}.page{padding:21px 14px 14px}.brand{font-size:21px}.brand small{font-size:8px;letter-spacing:.9px}.logo{height:35px;width:35px;margin-right:8px}.intro{align-items:flex-start;flex-wrap:wrap}.intro-actions{margin-top:12px}h1{font-size:27px}.metrics>section{flex:1 1 42%;padding:14px}.metric-tag{display:none}.metric-value strong{font-size:36px}.metric-value span{font-size:14px}.uptime-value{font-size:23px}.dashboard-grid>div{flex:1 1 100%;padding:16px}.section-heading h2{font-size:16px}.pair-card{padding:24px}.pair-card h1{font-size:28px}.pairing{min-height:65vh}.connection{padding:7px 10px}.header-right>*+*{margin-left:6px}.header-right .button{padding:7px 10px;min-height:35px}}
 @media(max-width:365px){.brand small{display:none}.connection{font-size:11px;padding:6px 8px}.metric-heading h2{font-size:14px;margin-left:5px}.metric-sub{font-size:11px}.section-heading{flex-wrap:wrap}.legend{margin:8px 0 0}.metrics>section{padding:12px}.uptime-value{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.fill{transition:none}}
-#toast{position:fixed;z-index:10;top:14px;left:50%;transform:translateX(-50%);width:90%;max-width:470px;padding:17px;border-radius:14px;border:1px solid #51dfc5;background:#193c40;color:#efffff;font-weight:650;box-shadow:0 6px 25px #0007;overflow-wrap:anywhere}
+#toast{position:fixed;z-index:10;top:14px;left:50%;transform:translateX(-50%);width:90%;max-width:470px;padding:16px 18px;border-radius:16px;border:1px solid var(--a,#51dfc5);background:color-mix(in srgb,var(--tile,#193c40) 92%,transparent);backdrop-filter:blur(16px);color:#efffff;font-weight:650;box-shadow:0 12px 32px rgba(0,0,0,.45);overflow-wrap:anywhere}
 #readAll{margin-bottom:12px;color:#51dfc5}
+
+#editDeck{margin:0 0 14px}
+#controls button[aria-pressed]{position:relative}
+#controls button[aria-pressed=true]{border-color:#51dfc5}
+#controls button[aria-pressed=true]::after{content:'✓';position:absolute;right:6px;top:3px;color:#51dfc5}
+#controls button[aria-pressed=false]{opacity:.58;border-style:dashed}
+#pairLinks canvas{display:block;margin:10px auto;width:min(100%,222px);image-rendering:pixelated}
+#desktopActions{margin:18px 0}
+#desktopActions summary{cursor:pointer;padding:8px 0}
+#desktopActions button{margin:4px 0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+
+#guideExit{display:block;text-align:center;padding:12px;color:var(--a)}
+
+.liteLink{display:block;margin:4px auto;padding:7px;width:fit-content;color:var(--a,#51dfc5);font-size:14px}
+#switcher button:focus-visible,.launchTile:focus-visible{outline:3px solid var(--a);outline-offset:2px}
 body{--a:#65ead5;--base:#101820;--tile:#192935;--edge:#334654;--sky:#145760;background:var(--base)}
 body[data-theme=space]{--a:#c2b1ff;--base:#090d22;--tile:#191e3b;--edge:#39365d;--sky:#533285}
 body[data-theme=fantasy]{--a:#f7d396;--base:#171324;--tile:#292237;--edge:#55425a;--sky:#985979}
@@ -434,7 +451,95 @@ SOFTWARE.
 #rainBig,#bedNote{color:var(--a);font-size:14px}
 @media(max-width:365px){#studio #bedBtn{padding:4px}#studio #weather{right:6px}}
 #studio #exitBed{z-index:5}
-.intro,#hint,#disconnect,.controls-panel,footer span:last-child{display:none!important}</style></head>
+
+/* Keep the dashboard usable on a stand, including phones with a cutout. */
+@media (orientation:landscape){
+ body #dashboard,.topbar{
+   padding-left:max(14px,env(safe-area-inset-left));
+   padding-right:max(14px,env(safe-area-inset-right));
+ }
+ #studio dialog{max-height:94vh;max-height:94dvh;overflow-y:auto}
+ #studio #bed{max-height:none;padding-inline:max(12px,env(safe-area-inset-left),env(safe-area-inset-right))}
+}
+@media (orientation:landscape) and (min-width:640px) and (max-width:849px){
+ #studio #deck{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ #studio #deck .wide{grid-column:span 2}
+ #studio #deck .widget{padding:10px}
+}
+@media (orientation:landscape) and (max-height:540px){
+ body #dashboard{padding-top:4px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+ body .topbar{height:48px}
+ .brand small,.intro .eyebrow{display:none}
+ #dashboard .intro{margin:0 0 6px;gap:6px;flex-direction:row;flex-wrap:wrap}
+ #dashboard .intro h1{font-size:18px}
+ #dashboard #switcher{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+ #switcher #dock{position:static;box-shadow:none;padding:2px;gap:2px;flex:1}
+ #switcher #dock button{flex:1;flex-direction:row;font-size:12px;padding:6px;min-height:36px;gap:4px}
+ #switcher #theme,#switcher #simulate{width:auto;margin:0;padding:6px;font-size:12px;min-height:38px}
+ #inbox .sky{height:106px}
+ #inbox .sky #heading{font-size:24px}
+ #studio #widget-time{min-height:154px}
+ #bed main{gap:4px;padding:18px 0 8px}
+ #bed #bigTime{font-size:min(18vw,22vh)}
+ #bed .hours{margin:2px auto}
+ #bed .hours>div{padding:3px 0}
+ #bed .hours span:nth-child(2){margin:1px 0}
+}
+body.customPaper{background-size:cover;background-position:center;background-attachment:fixed}
+.eventInput{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:6px}
+.eventInput input{min-width:0;width:100%;background:var(--base);color:white;color-scheme:dark;padding:9px 5px;border:1px solid var(--edge);border-radius:11px;font:inherit;font-size:14px}
+#events,#jobs,#sensors,#traffic{margin-top:10px;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+#events>div,#jobs>div{display:flex;align-items:center;justify-content:space-between;padding:6px;border-bottom:1px solid var(--edge);gap:6px}
+#jobs>div{border-left:3px solid var(--a);padding-left:12px}
+#jobs [data-state=done]{border-left-color:#56e6bd}
+#jobs [data-state=error]{border-left-color:#ff8c90}
+#traffic{font-size:clamp(15px,5cqw,22px);color:var(--a);font-variant-numeric:tabular-nums;white-space:pre-wrap}
+#widget-agenda:not(.wide) .eventInput{grid-template-columns:minmax(0,1fr)}
+
+.programMode .metrics,.programMode .dashboard-grid{display:none}
+#switcher #dock #programTab:before{mask:none;background:linear-gradient(currentColor 0 0) 0 0/44% 44%,linear-gradient(currentColor 0 0) 100% 0/44% 44%,linear-gradient(currentColor 0 0) 0 100%/44% 44%,linear-gradient(currentColor 0 0) 100% 100%/44% 44%;background-repeat:no-repeat;border-radius:4px}
+#findProgram{display:block;width:100%;margin:16px 0;padding:13px;border-radius:14px;border:1px solid var(--edge);background:var(--base);color:white;font-size:16px}
+#programList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));gap:10px}
+#launchStatus{color:var(--a);min-height:1.4em}
+.launchTile{display:flex;flex-direction:column;align-items:center;gap:12px;background:var(--base);border:1px solid var(--edge);border-radius:18px;padding:18px 8px;cursor:pointer;color:white;overflow-wrap:anywhere;min-width:0}
+.launchTile:hover,.launchTile:focus-visible{border-color:var(--a)}
+.launchTile:active{transform:scale(.97)}
+@media(max-width:390px){#switcher #dock button{font-size:10px;min-width:0;padding-inline:0}}
+@media(orientation:landscape) and (max-height:540px){#switcher #dock{flex-basis:355px}}
+@media(max-width:760px) and (orientation:portrait){
+ #switcher #dock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;left:8px;right:8px}
+ #switcher #dock button{min-width:0;padding-inline:0}
+}
+.launchTile img{width:48px;height:48px;object-fit:contain;filter:drop-shadow(0 4px 7px #0003)}
+
+#studio #lookup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+#studio #lookup>*{width:100%;margin:0;min-width:0}
+#studio #degrees{background:var(--base);color:white;border:1px solid var(--edge);border-radius:11px;padding:10px}
+#studio #wxInfo{line-height:1.55}
+
+#mediaPad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px auto;max-width:380px}
+#mediaPad button{min-height:44px;font-size:1.04rem;margin:0}
+#widget-focus #minutes[hidden]{display:none}
+#timeMode{max-width:100%}
+
+/* UI/UX Polish: surface depth, distinct AI source badges, crisp interaction states */
+.panel,.widget{box-shadow:0 12px 30px -14px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.06)}
+body[data-theme=oled] .panel,body[data-theme=oled] .widget{box-shadow:none}
+#noteList .note-item{box-shadow:0 8px 22px -14px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05)}
+#noteList .note-item:hover{border-color:color-mix(in srgb,var(--a) 45%,var(--edge))}
+.note-item[data-app=ChatGPT] .mon,.note-item[data-app=Codex] .mon{background:linear-gradient(140deg,#34d399,#0f766e)!important}
+.note-item[data-app=Claude] .mon{background:linear-gradient(140deg,#f59e6c,#b4532a)!important}
+.note-item[data-app=Gemini] .mon{background:linear-gradient(140deg,#60a5fa,#2563eb)!important}
+.note-item[data-app=Antigravity] .mon{background:linear-gradient(140deg,#38bdf8,#4f46e5)!important}
+#jobs>div{border-bottom:0;border-radius:11px;background:color-mix(in srgb,var(--base) 58%,transparent);padding:8px 12px;margin-bottom:6px}
+#jobs [data-state=running]{background:color-mix(in srgb,var(--a) 10%,var(--base))}
+#studio button:hover:not(:disabled),.tools button:hover:not(:disabled),.picker:hover{border-color:color-mix(in srgb,var(--a) 55%,var(--edge))}
+.launchTile{box-shadow:0 8px 20px -14px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05)}
+.launchTile:hover{transform:translateY(-2px);box-shadow:0 12px 24px -12px rgba(0,0,0,.55)}
+#dock{box-shadow:0 8px 24px -12px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06)}
+#temp,#pcLoad,.meta time{font-variant-numeric:tabular-nums}
+
+.intro,#hint,#disconnect,footer span:last-child{display:none!important}</style></head>
 <body>
   <header class="topbar">
     <div class="brand"><div class="logo" aria-hidden="true"><i></i><i></i><i></i></div><div>Re<span>Panel</span><small>PERSONAL CONTROL HUB</small></div></div>
@@ -448,9 +553,9 @@ SOFTWARE.
       <div class="pair-card panel">
         <div class="pair-symbol"><div class="device-outline"></div><div class="device-small"></div></div>
         <p class="eyebrow" data-i18n="setup">DEVICE SETUP</p>
-        <h1 data-i18n="pairTitle">Give your screen a new purpose.</h1>
-        <p class="muted" data-i18n="pairHelp">Enter the 8-digit pairing code shown in RePanel on your PC. Your tablet stays exactly as it is.</p>
-        <form id="pairForm">
+        <h1 id="pairHeading" data-i18n="pairTitle">Give your screen a new purpose.</h1>
+        <p id="pairHelp" class="muted" data-i18n="pairHelp">Enter the 8-digit pairing code shown in RePanel on your PC. Your tablet stays exactly as it is.</p>
+        <div id="pairLinks"></div><a id="guideExit" href="./" hidden data-i18n="guideExit">Open on this PC</a><form id="pairForm">
           <label for="pairCode" data-i18n="pairLabel">Pairing code</label>
           <input id="pairCode" type="text" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="off" placeholder="00000000" required>
           <button type="submit" class="button primary" id="pairButton" data-i18n="connect">Connect device</button>
@@ -466,7 +571,13 @@ SOFTWARE.
         <div class="intro-actions"><button class="button subtle" id="fullscreen" data-i18n="fullscreen">Full screen</button><button class="button subtle" id="disconnect" data-i18n="disconnect">Disconnect</button></div>
       </div>
       <p class="notice offline" id="offline" role="status" hidden data-i18n="offline">Connection lost. Values are from the last successful update. Reconnecting…</p>
-      <nav id="switcher"><button id="simulate">＋ Avviso</button><div id="dock"><button id="sys">PC</button><button id="feed">Notifications</button><button id="studioTab">Studio</button></div><select id="theme" aria-label="Tema / Theme"></select></nav>
+      <nav id="switcher"><button id="simulate">＋ Avviso</button><div id="dock"><button id="sys">PC</button><button id="feed">Notifications</button><button id="studioTab">Studio</button><button id="programTab" data-i18n="appTab">Apps</button></div><select id="theme" aria-label="Tema / Theme"></select></nav>
+      <section id="programs" class="panel" hidden>
+        <h2 data-i18n="programs">Applications</h2>
+        <input id="findProgram" type="search" autocomplete="off" aria-label="Cerca applicazione / Search applications">
+        <p id="programInfo" class="muted"></p><p id="launchStatus" role="status"></p>
+        <div id="programList"></div>
+      </section>
       <section id="studio" hidden></section><div class="metrics">
         <section class="panel metric">
           <div class="metric-heading"><span class="glyph cpu-symbol" aria-hidden="true"></span><h2>CPU</h2><span class="metric-tag" data-i18n="load">LOAD</span></div>
@@ -500,45 +611,63 @@ SOFTWARE.
         </div>
         <div class="panel controls-panel">
           <div class="section-heading"><div><h2 data-i18n="controls">Quick controls</h2><p class="muted" data-i18n="controlsHelp">Control your Windows PC</p></div></div>
+          <button class="subtle" id="editDeck"></button>
           <div class="control-grid" id="controls">
             <button class="control-button" data-command="volumeDown"><span aria-hidden="true">−</span><span data-i18n="volumeDown">Volume down</span></button>
             <button class="control-button" data-command="volumeUp"><span aria-hidden="true">+</span><span data-i18n="volumeUp">Volume up</span></button>
             <button class="control-button" data-command="mute"><span aria-hidden="true">◉</span><span data-i18n="mute">Mute</span></button>
+            <button class="control-button" data-command="previous"><span aria-hidden="true">|◀</span><span data-i18n="previous"></span></button>
             <button class="control-button" data-command="playPause"><span aria-hidden="true">▶</span><span data-i18n="playPause">Play / pause</span></button>
+            <button class="control-button" data-command="next"><span aria-hidden="true">▶|</span><span data-i18n="next"></span></button>
             <button class="control-button" data-command="calculator"><span aria-hidden="true">⊞</span><span data-i18n="calculator">Calculator</span></button>
             <button class="control-button" data-command="explorer"><span aria-hidden="true">▰</span><span data-i18n="explorer">File Explorer</span></button>
+            <button class="control-button" data-command="soundSettings"><span aria-hidden="true">♫</span><span data-i18n="soundSettings"></span></button>
+            <button class="control-button" data-command="teams"><span aria-hidden="true">T</span><span data-i18n="teams"></span></button>
+            <button class="control-button" data-command="outlook"><span aria-hidden="true">✉</span><span data-i18n="outlook"></span></button>
           </div>
+          <details id="desktopActions" hidden><summary data-i18n="desktopTitle"></summary>
+            <button class="button subtle" data-desktop="lock" data-i18n="pcLock"></button>
+            <button class="button subtle" data-desktop="sleep" data-i18n="pcSleep"></button>
+            <button class="button subtle" data-desktop="shutdown" data-i18n="pcOff"></button>
+            <button class="button subtle" id="listWindows" data-i18n="pcApps"></button>
+            <div id="windows"></div></details>
           <p id="commandFeedback" class="feedback" role="status"></p>
         </div>
       </div>
       <section id="inbox" hidden>
         <div class="sky"><canvas id="art" aria-hidden="true"></canvas><div><h2 id="heading"></h2><p id="summary" aria-live="polite"></p></div></div>
-        <div class="tools"><button id="all"></button><button id="unread"></button><select id="apps" aria-label="App"></select><button id="options" aria-expanded="false" aria-label="Opzioni / Options"></button></div><div class="tools" id="extras" hidden><button id="readAll"></button><button id="group"></button><button id="quiet"></button><button id="clear"></button></div>
+        <div class="tools"><button id="all"></button><button id="unread"></button><select id="apps" aria-label="App"></select><button id="options" aria-expanded="false" aria-label="Opzioni / Options"></button></div><div class="tools" id="extras" hidden><button id="readAll"></button><button id="group"></button><button id="vibrate" hidden></button><button id="quiet"></button><button id="clear"></button></div>
         <div id="noteList"></div><p id="blank"></p><p id="hint"></p>
       </section>
-      <footer><span>RePanel <span class="muted">UI 1.0.0-rc.2</span></span><span id="updated" class="muted">—</span><span class="muted" data-i18n="local">Local connection</span></footer>
+      <footer><span>RePanel <span class="muted">UI 1.0.0</span></span><span id="updated" class="muted">—</span><span class="muted" data-i18n="local">Local connection</span></footer>
     </section>
     <p id="loading" class="loading" data-i18n="connecting">Connecting to RePanel…</p>
   </main>
   <noscript>RePanel requires JavaScript. / RePanel richiede JavaScript.</noscript>
-<script>function Studio(send){
+<script>function Studio(send,readWeather){
  const $=id=>document.getElementById(id),root=$('studio');
  let it=true,cmd=[],cpu=0,activity=Date.now(),mailUntil=0,petUntil=0,wait=false;
  const tr=(a,b)=>it?a:b;
  function storage(k,v){try{if(v===undefined)return localStorage.getItem('studio.'+k);localStorage.setItem('studio.'+k,v);}catch(e){}}
  root.innerHTML=`
  <div class="studioTools"><select id="profile" aria-label="Profile"></select><button id="edit"></button><button id="lock">🔒</button></div>
- <dialog id="bed"><button id="exitBed" aria-label="Close">×</button><main><div id="bigDay"></div><div id="bigTime"></div><button id="bedWx"></button><div id="rainBig"></div><div class="hours" id="hoursBig"></div><div id="bedNote"></div><div><button id="secondBtn"></button><button id="lowBtn"></button><button id="expandBed"></button></div></main></dialog><div id="deck"></div><dialog id="weatherBox"><button class="closeBox" aria-label="Close">×</button><b>Open-Meteo</b><p id="wxInfo"></p><div id="stamp"></div><small id="rainHint"></small><div class="hours" id="hours"></div><button id="refresh"></button><button id="disableWx"></button><form id="lookup"><input id="city" maxlength="70" minlength="2" required><button id="searchCity"></button></form><div id="wxError" role="status"></div><div id="results"></div><a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Weather data by Open-Meteo</a></dialog>
+ <dialog id="bed"><button id="exitBed" aria-label="Close">×</button><main><div id="bigDay"></div><div id="bigTime"></div><button id="bedWx"></button><div id="rainBig"></div><div class="hours" id="hoursBig"></div><div id="bedNote"></div><div><button id="secondBtn"></button><button id="lowBtn"></button><button id="expandBed"></button></div></main></dialog><div id="deck"></div><dialog id="weatherBox"><button class="closeBox" aria-label="Close">×</button><b id="wxHead"></b><p id="wxInfo"></p><div id="stamp"></div><small id="rainHint"></small><div class="hours" id="hours"></div><button id="autoWx"></button><form id="lookup"><input id="city" maxlength="60" required aria-label="Luogo / Place"><button id="saveWx" type="submit"></button></form><button id="disableWx"></button><div id="wxError" role="status"></div></dialog>
  <p id="studioStatus" role="status"></p>`;
  const blocks={
+ agenda:['Agenda locale','Local agenda','<div class="eventInput"><input type="date" id="eventDay" aria-label="Data / Date"><input type="time" id="eventTime" aria-label="Ora / Time"><input id="eventTitle" maxlength="80" aria-label="Titolo / Title"><button id="addEvent"></button></div><small role="status" id="eventError"></small><div id="events"></div>'],
+ tasks:['Attività IA','AI tasks','<div id="jobs"></div>'],
+ network:['Rete e sensori','Network and sensors','<div id="traffic"></div><div id="sensors"></div>'],
  buddy:['Compagno','Companion','<button id="buddy" aria-label="Pet"><canvas id="sprite" width="430" height="210"></canvas></button><div id="mood"></div>'],
  time:['Orologio','Clock','<canvas id="horizon" width="800" height="340"></canvas><div id="clock"></div><div id="today"></div><button id="weather"><span id="place"></span><strong id="temp"></strong><small id="condition"></small></button><div class="clockRow"><label id="dateBtn">▦<input id="calendar" type="date" aria-label="Calendar"></label><button id="bedBtn"></button></div>'],
- focus:['Pomodoro','Pomodoro','<div id="countdown"></div><select id="minutes" aria-label="Timer"><option>25 min</option><option>5 min</option><option>15 min</option><option>1 min</option></select><button id="run">▶</button><button id="restart">↺</button>'],
- audio:['Musica locale','Local music','<div id="cover">♫</div><div id="song"></div><label class="picker"><span id="choose"></span><input id="tracks" type="file" accept="audio/*" multiple></label><div><button id="prev">◀◀</button><button id="play">▶</button><button id="next">▶▶</button></div><input id="volume" aria-label="Volume" type="range" min="0" max="100" value="60"><button id="output"></button>'],
+ focus:['Cronometro','Stopwatch','<select id="timeMode"><option value="watch"></option><option value="timer">Timer</option></select><div id="countdown"></div><select hidden id="minutes" aria-label="Timer"><option>25 min</option><option>5 min</option><option>15 min</option><option>1 min</option></select><button id="run">▶</button><button id="restart">↺</button>'],
+ audio:['Musica sul PC','PC music','<div id="cover">♫</div><div id="song"></div><div id="mediaPad"></div>'],
  pc:['Computer','Computer','<div id="pcLoad"></div><div id="meters"><i></i><i></i></div><div id="remote"></div>'],
- prefs:['Schermo e suoni','Display and sound','<button id="prefsOpen" aria-label="Settings">☷</button><dialog id="settings"><button class="closeBox" aria-label="Close">×</button><label id="dimLabel" for="dim"></label><input id="dim" type="range" min="30" max="100" value="100"><button id="wake"></button><button id="motion"></button><div class="tones"><label id="alertLabel" for="level"></label><input id="level" type="range" min="0" max="100"><select id="origin" aria-label="App"></select><select id="tone" aria-label="Suono / Sound"></select><button id="previewTone"></button></div><label class="picker"><span id="soundName"></span><input id="sound" type="file" accept="audio/*"></label></dialog>']
+ prefs:['Schermo e suoni','Display and sound','<button id="prefsOpen" aria-label="Settings">☷</button><dialog id="settings"><button class="closeBox" aria-label="Close">×</button><label id="dimLabel" for="dim"></label><input id="dim" type="range" min="30" max="100" value="100"><button id="wake"></button><button id="motion"></button><button id="landscape"></button><div id="rotationHint" role="status"></div><label class="picker"><span id="paperLabel"></span><input id="paper" type="file" accept="image/jpeg,image/png,image/webp"></label><button id="clearPaper"></button><div class="tones"><label id="alertLabel" for="level"></label><input id="level" type="range" min="0" max="100"><select id="origin" aria-label="App"></select><select id="tone" aria-label="Suono / Sound"></select><button id="previewTone"></button></div><label class="picker"><span id="soundName"></span><input id="sound" type="file" accept="audio/*"></label></dialog>']
  };
- const layouts={work:['time','focus','buddy','pc','prefs','audio'],gaming:['buddy','pc','time','audio','focus','prefs'],media:['audio','pc','buddy','time','prefs','focus']};
+ const layouts={work:['time','focus','tasks','buddy','pc','prefs','audio'],gaming:['buddy','pc','time','audio','focus','prefs'],media:['audio','pc','buddy','time','prefs','focus']};
+ layouts.dev=['pc','tasks','network','time','focus','agenda','buddy','prefs','audio'];
+ layouts.relax=['time','audio','buddy','focus','agenda','prefs','pc','network','tasks'];
+ for(const order of Object.values(layouts))for(const id of Object.keys(blocks))if(!order.includes(id))order.push(id);
  let profile=storage('profile')||'work',editing=false,layout,widths,drag;
  if(!Object.keys(layouts).includes(profile))profile='work';
  Object.keys(blocks).forEach(k=>{
@@ -563,12 +692,26 @@ SOFTWARE.
    storage(profile,JSON.stringify([layout,widths]));
  }
  function load(){
-   layout=layouts[profile].slice();widths={time:true,audio:true,pc:true,prefs:true};
-   try{let old=JSON.parse(storage(profile));if(old&&old[0].slice().sort().join()===layout.slice().sort().join()){layout=old[0];widths=old[1]||{};}}catch(e){}
+   layout=layouts[profile].slice();widths={time:true,audio:true,pc:true,prefs:true,agenda:true,tasks:true,network:true};
+   try{
+     const [order,sizes]=JSON.parse(storage(profile)||'[]');
+     if(Array.isArray(order)&&order.every(k=>layout.includes(k))&&new Set(order).size===order.length){
+       layout=order.concat(layout.filter(k=>!order.includes(k)));
+       Object.assign(widths,sizes);
+     }
+   }catch{}
    arrange();storage('profile',profile);
  }
  load();$('profile').onchange=()=>{profile=$('profile').value;load();};
  $('edit').onclick=()=>{editing=!editing;root.classList.toggle('editing',editing);labels();};
+ $('dock').addEventListener('keydown',e=>{
+   const order=['sys','feed','studioTab','programTab'];
+   let index=order.indexOf(e.target.id);
+   if(index<0||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+   e.preventDefault();
+   const target=$(order[e.key==='Home'?0:e.key==='End'?3:(index+(e.key==='ArrowRight'?1:3))%4]);
+   target.focus();target.click();
+ });
  let startX,startY;
  document.addEventListener('touchstart',e=>{
    startX=null;if(e.target.closest('button,input,select,.note-item,.sky,.picker')||e.touches.length!==1)return;
@@ -578,8 +721,8 @@ SOFTWARE.
    if(startX==null||$('dashboard').hidden)return;
    let dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;startX=null;
    if(Math.abs(dx)<85||Math.abs(dy)>52)return;
-   let ids=['sys','feed','studioTab'],idx=ids.findIndex(k=>$(k).getAttribute('aria-pressed')==='true');
-   $(ids[(idx+(dx<0?1:2))%3]).click();
+   let ids=['sys','feed','studioTab','programTab'],idx=ids.findIndex(k=>$(k).getAttribute('aria-pressed')==='true');
+   $(ids[(idx+(dx<0?1:ids.length-1))%ids.length]).click();
  });
  const companion=document.createElement('button');companion.id='messenger';companion.hidden=true;companion.setAttribute('aria-label','Studio');
  const portrait=document.createElement('canvas');portrait.width=215;portrait.height=105;companion.appendChild(portrait);
@@ -593,40 +736,94 @@ SOFTWARE.
  lock.onpointerup=lock.onpointercancel=()=>clearTimeout(hold);
  lock.onkeydown=e=>{if(e.key==='Escape'||e.key==='Enter')lock.hidden=true;};
  const status=s=>$('studioStatus').textContent=s;
- let wake=null,keep=false,moving=storage('motion')!=='off'&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const lowPower=navigator.hardwareConcurrency<=2||navigator.deviceMemory<=2||navigator.connection?.saveData;
+ let wake=null,keep=false,moving=(storage('motion')==='on'||(!lowPower&&storage('motion')!=='off'))&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
  async function wakeUp(){
    try{wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>{wake=null;labels();});}
    catch(e){keep=false;status(tr('Schermo sempre acceso non disponibile.','Wake lock unavailable.'));}labels();
  }
  $('wake').onclick=async()=>{keep=!keep;if(keep)await wakeUp();else if(wake)await wake.release();labels();};
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&keep&&!wake)wakeUp();});
+ const rotate=$('landscape'), orientation=window.screen.orientation;
+ let locked=false, enteredFull=false;
+ function rotationLabel(){
+   rotate.textContent=locked?tr('Rotazione automatica','Auto-rotate'):tr('Orizzontale','Landscape');
+   rotate.setAttribute('aria-pressed',String(locked));
+ }
+ function releaseRotation(){
+   if(locked)orientation.unlock();
+   locked=false;
+   rotationLabel();
+ }
+ document.addEventListener('fullscreenchange',()=>{
+   if(!document.fullscreenElement){enteredFull=false;releaseRotation();}
+ });
+ rotate.onclick=async()=>{
+   rotate.disabled=true;
+   $('rotationHint').textContent='';
+   try{
+     if(locked){
+       releaseRotation();
+       if(enteredFull&&document.fullscreenElement)await document.exitFullscreen();
+       return;
+     }
+     if(!orientation||!orientation.lock||!orientation.unlock)throw new Error();
+     if(!document.fullscreenElement&&document.fullscreenEnabled){
+       await document.documentElement.requestFullscreen();
+       enteredFull=true;
+     }
+     await orientation.lock('landscape');
+     locked=true;
+   }catch{
+     $('rotationHint').textContent=tr('Attiva la rotazione automatica del dispositivo e giralo di lato.','Enable auto-rotate on your device and turn it sideways.');
+     if(enteredFull&&document.fullscreenElement)await document.exitFullscreen().catch(()=>{});
+   }finally{
+     rotate.disabled=false;
+     rotationLabel();
+   }
+ };
+ window.addEventListener('resize',()=>requestAnimationFrame(paint));
  $('motion').onclick=()=>{moving=!moving;storage('motion',moving?'on':'off');labels();paint();};
- let city={name:'Salerno',latitude:40.68,longitude:14.76},weather=null,busy=false,failed=false;
- try{const c=JSON.parse(storage('wx'));if(c&&Number.isFinite(c.latitude)&&Number.isFinite(c.longitude)){city=c;weather=c.last}}catch{}
+ const kinds=[[0,'Sereno','Clear'],[2,'Poco nuvoloso','Partly cloudy'],[3,'Nuvoloso','Cloudy'],[45,'Nebbia','Fog'],[61,'Pioggia','Rain'],[71,'Neve','Snow'],[95,'Temporale','Storm']];
+ let weather=null,wxMode=storage('weatherMode')||'',wxEpoch=0,wxNext=0,wxBusy=false,wxFailed=false;
+ function kindFor(code){
+   return code===0?0:code<=2?2:code===3?3:code<=48?45:code>=95?95:
+     ((code>=71&&code<=77)||code===85||code===86)?71:61;
+ }
+ function refreshWeather(mode){
+   const epoch=++wxEpoch;
+   wxBusy=true;wxFailed=false;wxNext=Date.now()+300000;
+   $('wxError').textContent=tr('Aggiornamento…','Updating…');weatherLabel();
+   function fail(reason){
+     if(epoch!==wxEpoch)return;
+     wxBusy=false;wxFailed=true;
+     $('wxError').textContent=reason;weatherLabel();
+   }
+   function fetchReading(query){
+     if(epoch!==wxEpoch)return;
+     readWeather(query,(status,data)=>{
+       if(epoch!==wxEpoch)return;
+       if(status!==200||!Number.isFinite(data?.temperature_2m)||!Number.isFinite(data?.weather_code))
+         return fail(status===404?tr('Località non trovata','Place not found'):tr('Meteo non disponibile. Riprova.','Weather unavailable. Try again.'));
+       weather={...data,weather_code:kindFor(data.weather_code)};
+       wxMode=mode;storage('weatherMode',mode);wxNext=Date.now()+1200000;wxBusy=false;
+       $('wxError').textContent='';weatherLabel();if($('weatherBox').open)$('weatherBox').close();
+     });
+   }
+   if(mode==='auto'){
+     const denied=()=>fail(tr('Posizione non disponibile. Scegli una città.','Location unavailable. Choose a city.'));
+     if(!navigator.geolocation||location.protocol==='file:')return denied();
+     navigator.geolocation.getCurrentPosition(p=>fetchReading({lat:+p.coords.latitude.toFixed(2),lon:+p.coords.longitude.toFixed(2)}),denied,{timeout:10000,maximumAge:600000});
+   }else fetchReading({city:mode.slice(5)});
+ }
  let seconds=storage('seconds')==='yes',nightMode=storage('dimNight')==='yes';
  function forecast(){
-   let h=weather?.hourly,now=Date.now()/1000,items=[];
-   if(h)h.time.forEach((v,i)=>{if(v>now&&items.length<6)items.push([v,h.temperature_2m[i],h.precipitation_probability[i]])});
-   for(const id of ['hours','hoursBig']){
-     const box=$(id);box.replaceChildren();
-     for(const [ts,temp,prob] of items){
-       const cell=document.createElement('div');
-       for(const value of [new Date(ts*1000).toLocaleTimeString(it?'it-IT':'en-GB',{hour:'2-digit',minute:'2-digit'}),temp==null?'—':Math.round(temp)+'°',prob==null?'—':prob+'%']){
-         const line=document.createElement('span');line.textContent=value;cell.append(line);
-       }
-       box.append(cell);
-     }
-   }
-   const rain=items.find(a=>a[2]>=60);
-   $('rainHint').textContent=items.length?tr('Prossime ore · probabilità di pioggia','Next hours · rain probability'):'';
-   $('rainBig').textContent=rain?tr('Porta l’ombrello · ','Take an umbrella · ')+rain[2]+'% '+tr('alle ','at ')+new Date(rain[0]*1000).toLocaleTimeString(it?'it-IT':'en-GB',{hour:'2-digit',minute:'2-digit'}):'';
-   $('rainHint').textContent+=' '+$('rainBig').textContent;
    $('bed').classList.toggle('low',nightMode);
    $('secondBtn').textContent=(seconds?'✓ ':'')+tr('Secondi','Seconds');
    $('lowBtn').textContent=(nightMode?'✓ ':'')+tr('Luce bassa','Dim');
    $('bedBtn').textContent=tr('Comodino','Bedside');
    $('expandBed').textContent=tr('Schermo intero','Full screen');
-   $('bedWx').textContent=weather?city.name+' · '+$('temp').textContent+' · '+$('condition').textContent:tr('Attiva meteo','Enable weather');
+   $('bedWx').textContent=weather?$('place').textContent+' · '+$('temp').textContent+' · '+$('condition').textContent:tr('Meteo locale','Local weather');
  }
  $('bedBtn').onclick=()=>{forecast();$('bed').showModal();update()};
  let bedFull=false;$('bed').onclose=()=>{if(bedFull&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})};
@@ -638,63 +835,142 @@ SOFTWARE.
  $('expandBed').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else {await document.documentElement.requestFullscreen();bedFull=true}}catch{$('expandBed').hidden=true}};
  setInterval(forecast,60000);
  function weatherLabel(){
-   const w=weather,k=w?.weather_code;
-   const [icon,italian,english]=k===0?(w.is_day?['☀','Sereno','Clear']:['☾','Sereno','Clear']):k<=2?['⛅','Poco nuvoloso','Partly cloudy']:k===3?['☁','Nuvoloso','Cloudy']:k<=48?['≋','Nebbia','Fog']:k>=95?['ϟ','Temporale','Storm']:k>=71&&k<=77||k>=85?['❄','Neve','Snow']:['☂','Pioggia','Rain'];
-   $('place').textContent=city.name;
-   $('temp').textContent=w?icon+' '+Math.round(w.temperature_2m)+'°C':busy?'…':'☁';
-   $('condition').textContent=failed?(w?tr('Dato salvato','Cached'):tr('Riprova','Retry')):w?tr(italian,english):tr('Attiva meteo','Enable weather');
+   const w=weather,i=kinds.findIndex(k=>k[0]===w?.weather_code);
+   if(w&&!w.name)w.name=tr('Qui','Here');
+   $('place').textContent=w?(wxMode==='auto'?tr('Qui','Here'):w.name):tr('Meteo','Weather');
+   $('temp').textContent=w?['☀','⛅','☁','≋','☂','❄','ϟ'][i]+' '+Math.round(w.temperature_2m)+'°C':'☁';
+   $('condition').textContent=wxBusy?tr('Aggiornamento…','Updating…'):wxFailed?tr('Non aggiornato','Not updated'):w?tr(kinds[i][1],kinds[i][2])+' · Open-Meteo':tr('Attiva meteo','Enable weather');
    $('stamp').textContent=w?tr('Aggiornato ','Updated ')+new Date(w.ts).toLocaleString(it?'it-IT':'en-GB'):'';
-   $('wxInfo').textContent=tr('Il meteo usa Open-Meteo. Invia la città cercata e le coordinate della località scelta. Aggiornamento ogni 30 minuti.','Open-Meteo receives your search and selected city coordinates. Updates every 30 minutes.');
-   $('refresh').textContent=busy?'…':tr('Aggiorna','Refresh');
-   $('searchCity').textContent=tr('Cerca','Find');$('city').placeholder=tr('Cambia città','Change city');
-   $('disableWx').textContent=tr('Disattiva','Disable');forecast();
+   $('wxHead').textContent=tr('Meteo automatico','Automatic weather');
+   $('wxInfo').textContent=location.protocol==='file:'?tr('Demo simulata. Digita una città.','Simulation. Enter a city.'):tr('Ogni 20 min il PC invia a Open-Meteo la città o le coordinate approssimate del dispositivo. Richiede Internet.','Every 20 min the PC sends Open-Meteo the city or approximate device coordinates. Internet required.');
+   $('autoWx').textContent=tr('Usa la mia posizione','Use my location');$('autoWx').hidden=location.protocol==='file:';
+   $('city').placeholder=tr('Oppure cerca città','Or search city');
+   $('saveWx').textContent=tr('Cerca','Search');
+   $('disableWx').textContent=tr('Disattiva','Disable');$('disableWx').hidden=!wxMode&&!wxBusy;
+   forecast();
  }
- async function getJSON(url){
-   const abort=new AbortController(),timeout=setTimeout(()=>abort.abort(),9000);
-   try{const r=await fetch(url,{signal:abort.signal,credentials:'omit',referrerPolicy:'no-referrer'});if(!r.ok)throw Error();return await r.json()}finally{clearTimeout(timeout)}
- }
- async function refresh(c=city){
-   if(busy)return;busy=true;weatherLabel();$('wxError').textContent='';
-   try{
-    let {current,hourly}=await getJSON('https://api.open-meteo.com/v1/forecast?'+new URLSearchParams({latitude:c.latitude,longitude:c.longitude,current:'temperature_2m,weather_code,is_day',hourly:'temperature_2m,precipitation_probability',timeformat:'unixtime',forecast_days:2}));
-    if(!Number.isFinite(current?.temperature_2m)||!Number.isFinite(current.weather_code))throw Error();
-    weather={...current,hourly,ts:Date.now()};city={...c,last:weather};storage('wx',JSON.stringify(city));failed=false;$('results').replaceChildren();
-   }catch{failed=true;$('wxError').textContent=tr('Meteo non disponibile. Riprova più tardi.','Weather unavailable. Try again later.')}
-   finally{busy=false;weatherLabel()}
- }
- $('weather').onclick=()=>{$('weatherBox').showModal();if(!weather||failed)refresh()};
- $('refresh').onclick=()=>refresh();
- $('disableWx').onclick=()=>{if(busy){$('wxError').textContent=tr('Attendi la fine della richiesta','Wait for the request to finish');return;}weather=null;failed=false;storage('wx','');$('wxError').textContent='';weatherLabel();$('weatherBox').close()};
- $('lookup').onsubmit=async e=>{
-   e.preventDefault();let name=$('city').value.trim();if(name.length<2||busy)return;
-   busy=true;$('results').replaceChildren();$('wxError').textContent='…';
-   try{let d=await getJSON('https://geocoding-api.open-meteo.com/v1/search?'+new URLSearchParams({name,count:5,language:it?'it':'en'}));
-    $('wxError').textContent=d.results?.length?'':tr('Nessuna città trovata','No results');
-    for(let {name,latitude,longitude,admin1,country} of d.results||[]){let b=document.createElement('button');b.textContent=[name,admin1,country].filter(Boolean).join(', ');b.onclick=()=>refresh({name,latitude,longitude});$('results').append(b)}
-   }catch{$('wxError').textContent=tr('Ricerca non disponibile','Search unavailable')}finally{busy=false;weatherLabel()}
+ $('weather').onclick=()=>{
+   $('city').value=wxMode.startsWith('city:')?wxMode.slice(5):'';
+   weatherLabel();$('weatherBox').showModal();
  };
- setInterval(()=>{if(!failed&&weather&&!document.hidden&&!root.hidden&&Date.now()-weather.ts>=1800000)refresh()},60000);
+ $('autoWx').onclick=()=>refreshWeather('auto');
+ $('lookup').onsubmit=e=>{e.preventDefault();const city=$('city').value.trim();if(city)refreshWeather('city:'+city);};
+ $('disableWx').onclick=()=>{wxEpoch++;wxMode='';weather=null;wxFailed=wxBusy=false;storage('weatherMode','');$('wxError').textContent='';weatherLabel();$('weatherBox').close();};
  $('prefsOpen').onclick=()=>$('settings').showModal();
  for(let box of [$('settings'),$('weatherBox')])box.querySelector('.closeBox').onclick=()=>box.close();
- let end=0,left=1500;
- $('run').onclick=()=>{if(end){left=Math.max(0,Math.ceil((end-Date.now())/1000));end=0;}else{if(!left)left=parseInt($('minutes').value)*60;end=Date.now()+left*1000;}update();};
- $('restart').onclick=$('minutes').onchange=()=>{end=0;left=parseInt($('minutes').value)*60;update();};
+ let end=0,left=1500,elapsed=0,started=null;
+ const watch=()=>$('timeMode').value==='watch';
+ function watchSeconds(){return Math.floor((elapsed+(started===null?0:performance.now()-started))/1000);}
+ $('run').onclick=()=>{
+   if(watch()){
+     if(started===null)started=performance.now();
+     else{elapsed+=performance.now()-started;started=null;}
+   }else if(end){left=Math.max(0,Math.ceil((end-Date.now())/1000));end=0;}
+   else{if(!left)left=parseInt($('minutes').value)*60;end=Date.now()+left*1000;}
+   update();
+ };
+ $('restart').onclick=$('minutes').onchange=()=>{
+   if(watch()){elapsed=0;started=null;}else{end=0;left=parseInt($('minutes').value)*60;}
+   update();
+ };
+ $('timeMode').onchange=()=>{$('minutes').hidden=watch();update();};
+ // Local appointments use the device's wall clock, including after a timezone change.
+ const dayKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+ let appointments=[], jobRows=[], lastDay='', lastMetrics={};
+ try{
+   const saved=JSON.parse(storage('appointments'));
+   if(Array.isArray(saved))appointments=saved.filter(e=>e&&typeof e.title==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(e.when));
+ }catch{}
+ function agenda(){
+   const day=$('calendar').value||dayKey(new Date());
+   $('eventDay').value=day;
+   const list=$('events');list.textContent='';
+   for(const e of appointments.filter(e=>e.when.startsWith(day+'T'))){
+     const row=document.createElement('div'), label=document.createElement('span'),del=document.createElement('button');
+     label.textContent=e.when.slice(11)+' · '+e.title;
+     del.textContent='×';del.setAttribute('aria-label',tr('Elimina ','Delete ')+e.title);
+     del.onclick=()=>{
+       if(!confirm(tr('Eliminare ','Delete ')+e.title+'?'))return;
+       appointments=appointments.filter(item=>item!==e);saveAgenda();
+     };
+     row.append(label,del);list.append(row);
+   }
+   if(!list.children.length)list.textContent=tr('Nessun appuntamento','No appointments');
+ }
+ function saveAgenda(){
+   appointments.sort((a,b)=>a.when.localeCompare(b.when));
+   const json=JSON.stringify(appointments);
+   storage('appointments',json);agenda();
+   $('eventError').textContent=storage('appointments')===json?'':tr('Salvato solo in questa sessione','Saved for this session only');
+ }
+ $('calendar').onchange=agenda;
+ $('eventDay').onchange=()=>{$('calendar').value=$('eventDay').value;agenda();};
+ $('addEvent').onclick=()=>{
+   const title=$('eventTitle').value.trim(), time=$('eventTime').value;
+   if(!title||!time||!$('eventDay').value){
+     $('eventError').textContent=tr('Inserisci data, ora e titolo','Enter date, time and title');return;
+   }
+   appointments.push({when:$('eventDay').value+'T'+time,title});
+   $('eventTitle').value='';saveAgenda();
+ };
+ function jobs(){
+   const list=$('jobs');list.textContent='';
+   const latest=new Map();
+   for(const row of jobRows){
+     const match=/^RP:(running|done|lost|error):([a-f0-9]{12})$/.exec(row.title);
+     if(!match||!['Claude','Codex','AgenteV6','ChatGPT','Gemini','Antigravity'].includes(row.source)||latest.has(match[2]))continue;
+     latest.set(match[2],row);
+     const state=match[1], item=document.createElement('div');
+     item.dataset.state=state;
+     const text={running:tr('In esecuzione','Running'),done:tr('Terminata','Ended'),lost:tr('Scheda non visibile','Tab not visible'),error:tr('Errore','Error')};
+     item.textContent=row.source+' · '+text[state]+(row.message?' · '+row.message:'')+(row.at?' · '+new Date(row.at).toLocaleTimeString():'');
+     list.append(item);
+     if(latest.size===5)break;
+   }
+   if(!latest.size)list.textContent=tr('In attesa · collega un agente o attiva RePanel nella scheda della chat','Waiting · connect an agent or enable RePanel in the chat tab');
+ }
+ function telemetry(){
+   const m=lastMetrics;
+   const speed=n=>n==null?'—':n>=1000000?(n/1000000).toFixed(1)+' MB/s':Math.round(n/1000)+' kB/s';
+   $('traffic').textContent='↓ '+speed(m.downloadBps)+'   ↑ '+speed(m.uploadBps);
+   $('sensors').textContent=['GPU '+(m.gpuLoad==null?'—':m.gpuLoad+'%'),tr('CPU ','CPU ')+(m.cpuCelsius==null?'—':m.cpuCelsius+' °C')].join(' · ');
+ }
+ let wallpaper='';
+ function setWallpaper(file){
+   if(wallpaper)URL.revokeObjectURL(wallpaper);
+   wallpaper=file?URL.createObjectURL(file):'';
+   document.body.style.backgroundImage=wallpaper?'linear-gradient(#090c18aa,#090c18dd),url("'+wallpaper+'")':'';
+   document.body.classList.toggle('customPaper',!!wallpaper);
+   $('paper').value='';
+ }
+ $('paper').onchange=()=>{
+   const file=$('paper').files[0];
+   if(!file)return;
+   if(file.size>8000000||!/^image\/(png|jpeg|webp)$/.test(file.type)){
+     status(tr('Scegli JPG, PNG o WebP fino a 8 MB','Choose JPG, PNG or WebP up to 8 MB'));return;
+   }
+   setWallpaper(file);
+ };
+ $('clearPaper').onclick=()=>setWallpaper(null);
  function update(){
    let now=new Date(),locale=it?'it-IT':'en-GB';
+   if(lastDay!==dayKey(now)){lastDay=dayKey(now);agenda();}
    if($('bed').open){
      $('bigTime').textContent=now.toLocaleTimeString(locale,{hour:'2-digit',minute:'2-digit',second:seconds?'2-digit':undefined});
      $('bigDay').textContent=now.toLocaleDateString(locale,{weekday:'long',day:'numeric',month:'long'});
-     $('bedNote').textContent=mailUntil>Date.now()?tr('✉ Nuova notifica','✉ New notification'):end?'◷ '+$('countdown').textContent:'';
+     $('bedNote').textContent=mailUntil>Date.now()?tr('✉ Nuova notifica','✉ New notification'):(watch()?started!==null:end)?'◷ '+$('countdown').textContent:'';
    }
    $('clock').textContent=now.toLocaleTimeString(locale,{hour:'2-digit',minute:'2-digit'});
    $('today').textContent=($('calendar').value?new Date($('calendar').value+'T12:00'):now).toLocaleDateString(locale,{weekday:'long',day:'numeric',month:'long'});
    if(end){left=Math.max(0,Math.ceil((end-Date.now())/1000));if(!left){end=0;ring();status(tr('Timer terminato','Timer finished'));$('studioTab').textContent='Studio ✓';}}
-   $('widget-focus').style.setProperty('--progress',left/(parseInt($('minutes').value)*60)*100+'%');
-   $('run').textContent=end?'Ⅱ':'▶';$('countdown').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
+   const value=watch()?watchSeconds():left;
+   $('widget-focus').querySelector('b').textContent=watch()?tr('Cronometro','Stopwatch'):'Timer';
+   $('widget-focus').style.setProperty('--progress',watch()?value%60/60*100+'%':left/(parseInt($('minutes').value)*60)*100+'%');
+   $('run').textContent=(watch()?started!==null:end)?'Ⅱ':'▶';
+   $('countdown').textContent=String(Math.floor(value/60)).padStart(2,'0')+':'+String(value%60).padStart(2,'0');
    if(!$('dashboard').hidden)pet();
  }
- let player=new Audio(),chime=new Audio(),songs=[],index=0,trackURL='',coverURL='';
- player.volume=.6;
+ let chime=new Audio();
  const melodies={ping:[880,1320],mail:[784,523],meeting:[523,659,784],system:[440,660,440],drop:[1047]};
  const names={ping:['Cristallo','Crystal'],mail:['Posta','Mail'],meeting:['Arpa','Harp'],system:['Radar','Radar'],drop:['Goccia','Drop'],off:['Silenzioso','Silent']};
  const sources=new Map([['*','ping'],['Teams','ping'],['Outlook','mail'],['Calendario','meeting'],['Sistema','system']]);
@@ -757,37 +1033,8 @@ SOFTWARE.
    if(files.has(k))URL.revokeObjectURL(files.get(k));
    files.set(k,URL.createObjectURL(f));assigned.set(k,'file');e.target.value='';audioLabels();ring(k);
  };
- this.register=rows=>{for(const n of rows){let k=category(n.source);if(!sources.has(k)){sources.set(k,'default');audioLabels();}}};
+ this.register=rows=>{jobRows=rows;jobs();for(const n of rows){let k=category(n.source);if(!sources.has(k)){sources.set(k,'default');audioLabels();}}};
 
- function play(){player.play().catch(()=>status(tr('Formato audio non supportato.','Unsupported audio format.')));}
- function switchSong(step){
-   if(!songs.length){$('tracks').click();return;}
-   index=(index+step+songs.length)%songs.length;let f=songs[index];
-   URL.revokeObjectURL(trackURL);trackURL=URL.createObjectURL(f);player.src=trackURL;
-   $('song').textContent=f.name;play();cover(f);
- }
- async function cover(f){
-   let box=$('cover');box.style.backgroundImage='';box.textContent='♫';URL.revokeObjectURL(coverURL);
-   if(!f.slice(0,1).arrayBuffer)return;
-   let bytes=new Uint8Array(await f.slice(0,4000000).arrayBuffer());
-   if(f!==songs[index]||String.fromCharCode(...bytes.slice(0,3))!=='ID3')return;
-   let v=bytes[3],pos=10;
-   while(pos+10<bytes.length){
-     let name=String.fromCharCode(...bytes.slice(pos,pos+4)),len=0;
-     for(let j=4;j<8;j++)len=len*(v===4?128:256)+bytes[pos+j];
-     pos+=10;if(!len||pos+len>bytes.length)break;
-     if(name==='APIC'){
-       let a=pos;while(a<pos+len-3&&!(bytes[a]===255&&bytes[a+1]===216&&bytes[a+2]===255)&&!(bytes[a]===137&&bytes[a+1]===80&&bytes[a+2]===78))a++;
-       if(a<pos+len-3){coverURL=URL.createObjectURL(new Blob([bytes.slice(a,pos+len)],{type:bytes[a]===255?'image/jpeg':'image/png'}));box.style.backgroundImage='url('+coverURL+')';box.textContent='';}break;
-     }pos+=len;
-   }
- }
- $('tracks').onchange=e=>{if(e.target.files.length){songs=Array.from(e.target.files);index=0;switchSong(0);}};
- $('prev').onclick=()=>switchSong(-1);$('next').onclick=player.onended=()=>switchSong(1);
- $('play').onclick=()=>!songs.length?$('tracks').click():player.paused?play():player.pause();
- player.onplay=()=>$('play').textContent='Ⅱ';player.onpause=()=>$('play').textContent='▶';
- $('volume').oninput=()=>player.volume=$('volume').value/100;
- $('output').onclick=async()=>{try{let device=await navigator.mediaDevices.selectAudioOutput();await player.setSinkId(device.deviceId);status(device.label);}catch(e){status(tr('Scegli l’uscita dalle impostazioni audio del dispositivo.','Select the output in device audio settings.'));}};
  function command(action,button){
    if(!cmd.includes(action)||wait)return;wait=true;
    send(action,ok=>{wait=false;button.textContent=ok?'✓':'!';setTimeout(()=>{if(button.isConnected)button.textContent=button.title;},1100);});
@@ -796,28 +1043,39 @@ SOFTWARE.
    let b=document.createElement('button');b.title=b.textContent=name;b.onclick=()=>command(key,b);parent.appendChild(b);
  }
  function remote(){
-   let el=$('remote');el.textContent='';
-   if(!cmd.length){el.textContent=tr('Sola lettura','Read only');return;}
-   for(let [k,n] of Object.entries({previous:'◀◀',playPause:'▶ / Ⅱ',next:'▶▶',volumeDown:'−',volumeUp:'+',mute:'Mute',soundSettings:tr('Uscita audio sul PC','Output on PC')}))if(cmd.includes(k))control(el,n,k);
+   const pad=$('mediaPad'),el=$('remote');pad.textContent=el.textContent='';
+   const actions={previous:'⏮',playPause:'▶ / Ⅱ',next:'⏭',volumeDown:'−',mute:tr('Muto','Mute'),volumeUp:'+'};
+   for(const [key,name] of Object.entries(actions))if(cmd.includes(key))control(pad,name,key);
+   $('song').textContent=pad.children.length?tr('Lettore attivo sul PC','Active PC player'):tr('Controlli multimediali non disponibili','Media controls unavailable');
+   if(cmd.includes('soundSettings'))control(el,tr('Uscita audio sul PC','PC audio output'),'soundSettings');
+   else el.textContent=pad.children.length?tr('Controlli in Musica sul PC','See PC music'):tr('Sola lettura','Read only');
  }
  this.offer=(parent,source)=>{
    let k=/^(microsoft )?teams( |$)/i.test(source)?'teams':/^(microsoft )?outlook( |$)/i.test(source)?'outlook':'';
    if(k&&cmd.includes(k))control(parent,tr('Apri sul PC','Open on PC'),k);
  };
  this.sample=(m,commands)=>{
+   if(m.host&&wxMode&&!wxBusy&&Date.now()>=wxNext&&!document.hidden)refreshWeather(wxMode);
+   lastMetrics=m;telemetry();
    if(cmd.join()!==commands.join()){cmd=commands;remote();}
    cpu=m.cpu||0;activity=Date.now()-(m.idleSeconds||0)*1000;
    $('meters').style.setProperty('--cpu',cpu+'%');$('meters').style.setProperty('--ram',(m.memory||0)+'%');$('pcLoad').textContent='CPU '+(m.cpu==null?'—':Math.round(cpu)+'%')+'  ·  RAM '+(m.memory==null?'—':Math.round(m.memory)+'%');
  };
  this.notify=n=>{mailUntil=Date.now()+6000;ring(category(n.source));pet();};
- this.reset=()=>{cmd=[];remote();mailUntil=0;lock.hidden=true;player.pause();chime.pause();if(wake)wake.release();keep=false;};
+ this.reset=()=>{wxEpoch++;wxBusy=false;wxNext=0;weather=null;weatherLabel();jobRows=[];jobs();cmd=[];remote();mailUntil=0;lock.hidden=true;chime.pause();if(wake)wake.release();keep=false;};
  function labels(){document.body.classList.toggle('still',!moving);
-   $('profile').textContent='';Object.keys(layouts).forEach((k,i)=>$('profile').add(new Option((it?['Lavoro','Gaming','Multimedia']:['Work','Gaming','Media'])[i],k)));$('profile').value=profile;
+   $('profile').textContent='';Object.keys(layouts).forEach((k,i)=>$('profile').add(new Option((it?['Lavoro','Gaming','Multimedia','Sviluppo','Relax']:['Work','Gaming','Media','Development','Relax'])[i],k)));$('profile').value=profile;
    for(let k in blocks)$('widget-'+k).querySelector('b').textContent=blocks[k][it?0:1];
    $('edit').textContent=editing?tr('Fine','Done'):tr('Modifica','Edit');
    $('lock').textContent=tr('Blocca','Lock');lock.textContent=tr('Tieni premuto per sbloccare','Hold to unlock');
-   $('dimLabel').textContent=tr('Luminosità pannello','Panel brightness');$('choose').textContent=tr('Scegli brani','Choose tracks');
-   $('output').textContent=tr('Uscita audio','Audio output');$('wake').textContent=(wake?'✓ ':'')+tr('Schermo acceso','Stay awake');
+   $('dimLabel').textContent=tr('Luminosità pannello','Panel brightness');$('timeMode').options[0].textContent=tr('Cronometro','Stopwatch');
+   $('wake').textContent=(wake?'✓ ':'')+tr('Schermo acceso','Stay awake');
+   $('paperLabel').textContent=tr('Sfondo per questa sessione','Session background');
+   $('clearPaper').textContent=tr('Rimuovi sfondo','Remove background');
+   $('eventTitle').placeholder=tr('Appuntamento','Appointment');
+   $('addEvent').textContent=tr('Aggiungi','Add');
+   agenda();jobs();telemetry();
+   rotationLabel();
    $('motion').textContent=(moving?'✓ ':'')+tr('Animazioni','Motion');audioLabels();weatherLabel();update();remote();
  }
  this.translate=lang=>{it=lang==='it';labels();};
@@ -849,7 +1107,7 @@ SOFTWARE.
  function pet(){
    let g=$('sprite').getContext('2d'),now=Date.now(),t=moving?now/1000:0,happy=petUntil>now,mail=mailUntil>now,hot=cpu>=90,sleep=!happy&&!mail&&!hot&&now-activity>180000;
    g.clearRect(0,0,430,210);
-   const wet=weather&&!failed&&Date.now()-weather.ts<5400000&&weather.weather_code>=51&&!(weather.weather_code>=71&&weather.weather_code<80)&&weather.weather_code!==85&&weather.weather_code!==86;
+   const wet=weather&&Date.now()-weather.ts<5400000&&weather.weather_code>=51&&!(weather.weather_code>=71&&weather.weather_code<80)&&weather.weather_code!==85&&weather.weather_code!==86;
    if(wet){g.strokeStyle='#97daff';g.lineWidth=2;for(let i=0;i<38;i++){let x=i*109%430,y=(i*37+t*135)%210;g.beginPath();g.moveTo(x,y);g.lineTo(x-3,y+10);g.stroke()}}ellipse(g,215,188,77,8,'#0004');dragon(g,215,108+Math.sin(t*3)*5-(happy?15:0),1,t,sleep,hot);
    g.fillStyle='#ffe0b0';g.font='bold 34px sans-serif';g.fillText(happy?'♥':mail?'✉':hot?'!':wet?'☂':sleep?'Zz':'✦',300,56);
    companion.hidden=!root.hidden||(!mail&&!hot);if(!companion.hidden){let pg=portrait.getContext('2d');pg.clearRect(0,0,215,105);pg.drawImage($('sprite'),0,0,215,105);}
@@ -945,7 +1203,16 @@ function Center(chart,studio){
     $('extras').hidden=!$('extras').hidden;
     this.setAttribute('aria-expanded',!$('extras').hidden);
   };
+  function programs(open){
+    document.body.classList.toggle('programMode',open);
+    $('programs').hidden=!open;$('programTab').setAttribute('aria-pressed',open);
+  }
+  $('programTab').onclick=function(){
+    tab(false);$('sys').setAttribute('aria-pressed',false);
+    programs(true);pref('view','programs');
+  };
   function showStudio(){
+    programs(false);document.body.classList.remove('feedMode');
     document.body.classList.add('studioMode');$('studio').hidden=false;
     $('inbox').hidden=true;active=false;
     ['sys','feed','studioTab'].forEach(function(k){$(k).setAttribute('aria-pressed',k==='studioTab');});
@@ -953,8 +1220,17 @@ function Center(chart,studio){
   }
   $('studioTab').onclick=showStudio;
   $('group').onclick=function(){grouped=!grouped;render();};
-  $('quiet').onclick=function(){quiet=!quiet;$('toast').hidden=true;render();};
+  var vibration=pref('vibration')==='1';
+  $('vibrate').hidden=typeof navigator.vibrate!=='function';
+  $('vibrate').onclick=function(){
+    vibration=!vibration;
+    pref('vibration',vibration?'1':'0');
+    render();
+    if(vibration&&!quiet) navigator.vibrate(45);
+  };
+  $('quiet').onclick=function(){clearTimeout(batchTimer);quiet=!quiet;$('toast').hidden=true;render();};
   function tab(v){
+    programs(false);
     document.body.classList.remove('studioMode');$('studio').hidden=true;$('studioTab').setAttribute('aria-pressed','false');
     active=v;document.body.classList.toggle('feedMode',v);$('inbox').hidden=!v;
     $('sys').setAttribute('aria-pressed',!v);$('feed').setAttribute('aria-pressed',v);
@@ -977,19 +1253,34 @@ function Center(chart,studio){
     render();
   };
   this.reset=function(){
-    last=null;notes=[];hidden={};seen={};only=false;clearTimeout(timer);$('toast').hidden=true;$('toast').textContent='';
-    pins={};priority=Object.create(null);if(pref('view')==='studio')showStudio();else tab(pref('view')!=='sys');render();
+    clearTimeout(batchTimer);last=null;notes=[];hidden={};seen={};only=false;clearTimeout(timer);$('toast').hidden=true;$('toast').textContent='';
+    pins={};priority=Object.create(null);if(pref('view')==='programs')$('programTab').onclick();else if(pref('view')==='studio')showStudio();else tab(pref('view')!=='sys');render();
   };
+  function title(n){
+    var match=/^RP:(running|done|lost|error):[a-f0-9]{12}$/.exec(n.title);
+    if(!match||!['Codex','Claude','AgenteV6','ChatGPT','Gemini','Antigravity'].includes(n.source))return n.title;
+    return {running:tr('In esecuzione','Running'),done:tr('Terminata','Ended'),lost:tr('Scheda non visibile','Tab not visible'),error:tr('Errore','Error')}[match[1]];
+  }
+  var batchTimer;
+  function showAlert(n){
+      studio.notify(n);
+      if(vibration&&!$('vibrate').hidden&&document.visibilityState==='visible')navigator.vibrate([70,50,70]);
+      $('toast').textContent=n.source+' · '+title(n);
+      $('toast').hidden=false;clearTimeout(timer);timer=setTimeout(function(){$('toast').hidden=true;},5500);
+  }
   this.receive=function(rows){
     if(JSON.stringify(rows)===JSON.stringify(notes)&&last!==null)return;
+    var batch=last===null?[]:rows.filter(n=>n.id>last&&/^RP:(running|done|lost|error):/.test(n.title)).reverse();
     var fresh=last!==null&&rows.length&&rows[0].id>last;
     if(last===null)rows.forEach(function(n){seen[n.id]=true;});
     studio.register(rows);notes=rows;last=rows.length?rows[0].id:0;
     if(fresh&&!quiet){
       $('noteList').classList.add('incoming');setTimeout(()=>$('noteList').classList.remove('incoming'),520);
-      studio.notify(rows[0]);
-      $('toast').textContent=rows[0].source+' · '+rows[0].title;
-      $('toast').hidden=false;clearTimeout(timer);timer=setTimeout(function(){$('toast').hidden=true;},5500);
+      clearTimeout(batchTimer);
+      if(batch.length>1){
+        showAlert(batch[0]);
+        batchTimer=setTimeout(()=>{if(!quiet)showAlert(batch[batch.length-1]);},1300);
+      }else showAlert(rows[0]);
     }
     render();
   };
@@ -1003,6 +1294,8 @@ function Center(chart,studio){
   };
   function add(parent,kind,cls,text){var x=document.createElement(kind);x.className=cls;x.textContent=text;parent.appendChild(x);return x;}
   function render(){
+    $('vibrate').textContent=tr('Vibrazione','Vibration');
+    $('vibrate').setAttribute('aria-pressed',vibration);
     $('group').textContent=tr('Per app','Group apps');$('quiet').textContent=tr('Non disturbare','Do not disturb');
     $('group').setAttribute('aria-pressed',grouped);$('quiet').setAttribute('aria-pressed',quiet);
     var rows=notes.filter(function(n){return !hidden[n.id];}),apps=[],count=0,filter=$('apps').value;
@@ -1030,9 +1323,9 @@ function Center(chart,studio){
       mon.style.background='hsl('+((n.source||'A').charCodeAt(0)*31%360)+',40%,32%)';
       var body=add(card,'div','copy',''),meta=add(body,'div','meta','');
       add(meta,'b','',n.source);add(meta,'time','',new Date(n.at).toLocaleTimeString(it?'it-IT':'en-GB',{hour:'2-digit',minute:'2-digit'}));
-      add(body,'strong','',n.title);if(n.message)add(body,'p','',n.message);
+      add(body,'strong','',title(n));if(n.message)add(body,'p','',n.message);
       var more=add(meta,'button','more','');
-      more.setAttribute('aria-label',tr('Azioni ','Actions ')+n.title);
+      more.setAttribute('aria-label',tr('Azioni ','Actions ')+title(n));
       more.setAttribute('aria-expanded',expanded===n.id);
       more.onclick=function(){expanded=expanded===n.id?null:n.id;render();};
       if(pins[n.id])meta.querySelector('b').textContent+=' ★';
@@ -1087,28 +1380,30 @@ function Center(chart,studio){
   'use strict';
   var dictionaries = {
     en: {
-      setup:'DEVICE SETUP',pairTitle:'Give your screen a new purpose.',pairHelp:'Enter the 8-digit pairing code shown in RePanel on your PC. Your tablet stays exactly as it is.',
+      setup:'DEVICE SETUP',pairTitle:'Connect to your PC',pairHelp:'Enter the 8-digit PIN shown on the PC. If needed, choose New PIN on the PC.',
+      quickHelp:'Scan this private QR and open the link within 90 seconds. Anyone with this code can connect. Do not share it. The PIN is optional.',quickExpired:'QR expired. Choose Connect device on the PC to refresh it.',scanTitle:'Scan with your phone',scanHelp:'Use the camera on a device on the same private network. Open the link, then enter the PIN from RePanel on your phone. If the certificate is not trusted, stop and check the connection.',guideExit:'Open on this PC',
       pairLabel:'Pairing code',connect:'Connect device',pairNote:'Use a trusted private network. Data stays on your local connection; Remote access requires HTTPS.',
       overview:'SYSTEM OVERVIEW',fullscreen:'Full screen',disconnect:'Disconnect',offline:'Connection lost. Values are from the last successful update. Reconnecting…',
       load:'LOAD',memory:'MEMORY',disk:'Storage',used:'USED',cpuDesc:'Processor utilization',uptime:'Uptime',uptimeDesc:'Since system startup',
       activity:'System activity',chartHelp:'Last 2 minutes · sampled every 2 seconds',chartEmpty:'Waiting for samples…',
-      controls:'Quick controls',controlsHelp:'Control your Windows PC',volumeDown:'Volume down',volumeUp:'Volume up',mute:'Mute',playPause:'Play / pause',calculator:'Calculator',explorer:'File Explorer',
+      appTab:'Apps',programs:'Applications',desktopTitle:'Manage computer',pcLock:'Lock PC',pcSleep:'Sleep',pcOff:'Shut down',pcApps:'Open apps',pcClose:'Request close',previous:'Previous',next:'Next',soundSettings:'Audio settings',teams:'Teams',outlook:'Outlook',editDeck:'Customize',doneDeck:'Done',controls:'Quick controls',controlsHelp:'Control your computer',volumeDown:'Volume down',volumeUp:'Volume up',mute:'Mute',playPause:'Play / pause',calculator:'Calculator',explorer:'File Explorer',
       notifications:'Notifications',notesHelp:'System alerts and locally submitted notifications',allClear:'All clear',noNotes:'New notifications will appear here.',
       integration:'Teams and Outlook require the optional Windows listener.',local:'Local connection',connecting:'Connecting to RePanel…',
-      online:'Connected',notPaired:'Not paired',disconnected:'Offline',invalid:'Invalid code. Check the code on the PC.',expired:'Code expired or used. Type pair in the PC console for a new code.',
+      online:'Connected',notPaired:'Not paired',disconnected:'Offline',invalid:'Invalid code. Check the code on the PC.',expired:'Code expired or used. Choose New PIN on the PC.',
       locked:'Pairing blocked. Type pair in the PC console or revoke old sessions.',network:'Unable to reach RePanel. Check your connection.',pairing:'Connecting…',
       free:'free',unavailable:'Not available',updated:'Updated',sent:'Command sent to PC.',failed:'Command could not be sent.',noFullscreen:'Use your browser’s full-screen or home-screen shortcut.',confirmDisconnect:'Disconnect this device?'
     },
     it: {
-      setup:'CONFIGURAZIONE',pairTitle:'Dai una nuova vita al tuo schermo.',pairHelp:'Inserisci il codice di 8 cifre mostrato da RePanel sul PC. Il tablet resta esattamente com’è.',
+      setup:'CONFIGURAZIONE',pairTitle:'Collegati al PC',pairHelp:'Inserisci il PIN di 8 cifre mostrato sul PC. Se è scaduto, premi Nuovo PIN sul PC.',
+      quickHelp:'Inquadra il QR e apri il link entro 90 secondi. Chiunque lo scansioni può collegarsi. Non condividerlo. PIN facoltativo.',quickExpired:'QR scaduto. Premi Collega dispositivo sul PC per generarne un altro.',scanTitle:'Inquadra con il telefono',scanHelp:'Usa la fotocamera di un dispositivo sulla stessa rete privata. Apri il link e inserisci sul telefono il PIN mostrato da RePanel sul PC. Se il certificato non è attendibile, fermati e verifica la connessione.',guideExit:'Apri su questo PC',
       pairLabel:'Codice di associazione',connect:'Collega dispositivo',pairNote:'Usa una rete privata affidabile. I dati restano sulla rete locale; Per la rete esterna serve HTTPS.',
       overview:'PANORAMICA SISTEMA',fullscreen:'Schermo intero',disconnect:'Disconnetti',offline:'Connessione persa. I valori risalgono all’ultimo aggiornamento. Riconnessione…',
       load:'CARICO',memory:'MEMORIA',disk:'Disco',used:'UTILIZZO',cpuDesc:'Utilizzo processore',uptime:'Tempo attivo',uptimeDesc:'Dall’avvio del sistema',
       activity:'Attività di sistema',chartHelp:'Ultimi 2 minuti · campioni ogni 2 secondi',chartEmpty:'In attesa dei dati…',
-      controls:'Comandi rapidi',controlsHelp:'Controlla il tuo PC Windows',volumeDown:'Abbassa volume',volumeUp:'Alza volume',mute:'Silenzioso',playPause:'Play / pausa',calculator:'Calcolatrice',explorer:'Esplora file',
+      appTab:'App',programs:'Applicazioni',desktopTitle:'Gestione computer',pcLock:'Blocca PC',pcSleep:'Sospendi',pcOff:'Spegni',pcApps:'App aperte',pcClose:'Richiedi chiusura',previous:'Precedente',next:'Successivo',soundSettings:'Impostazioni audio',teams:'Teams',outlook:'Outlook',editDeck:'Personalizza',doneDeck:'Fine',controls:'Comandi rapidi',controlsHelp:'Controlla il computer',volumeDown:'Abbassa volume',volumeUp:'Alza volume',mute:'Silenzioso',playPause:'Play / pausa',calculator:'Calcolatrice',explorer:'Esplora file',
       notifications:'Notifiche',notesHelp:'Avvisi di sistema e notifiche inviate in locale',allClear:'Nessun avviso',noNotes:'Le nuove notifiche appariranno qui.',
       integration:'Teams e Outlook richiedono il monitor Windows opzionale.',local:'Connessione locale',connecting:'Collegamento a RePanel…',
-      online:'Connesso',notPaired:'Non associato',disconnected:'Offline',invalid:'Codice non valido. Controlla il codice sul PC.',expired:'Codice scaduto o già usato. Digita pair nella console del PC.',
+      online:'Connesso',notPaired:'Non associato',disconnected:'Offline',invalid:'Codice non valido. Controlla il codice sul PC.',expired:'Codice scaduto o già usato. Premi Nuovo PIN sul PC.',
       locked:'Associazione bloccata. Digita pair nella console del PC o revoca le vecchie sessioni.',network:'Impossibile raggiungere RePanel. Controlla la rete.',pairing:'Connessione…',
       free:'liberi',unavailable:'Non disponibile',updated:'Aggiornato',sent:'Comando inviato al PC.',failed:'Invio del comando non riuscito.',noFullscreen:'Usa la modalità a schermo intero o il collegamento Home del browser.',confirmDisconnect:'Disconnettere questo dispositivo?'
     }
@@ -1118,6 +1413,13 @@ function Center(chart,studio){
   function str(id, value) { el(id).textContent = String(value); }
   var language = 'en';
   try { language = localStorage.getItem('repanel.language') || ((navigator.language || '').slice(0, 2) === 'it' ? 'it' : 'en'); } catch (_) {}
+  try {
+    var fromPC=new URLSearchParams(location.search).get('lang');
+    if(fromPC==='en'||fromPC==='it'){
+      language=fromPC;localStorage.setItem('repanel.language',language);
+      window.history.replaceState(null,'',location.pathname+location.hash);
+    }
+  } catch(_){}
   if (!dictionaries[language]) language = 'en';
   function t(key) { return dictionaries[language][key] || key; }
   var paired = false, interval = null, last = null, history = [], connection = 'connecting', busy = false, generation = 0;
@@ -1134,6 +1436,11 @@ function Center(chart,studio){
     document.documentElement.lang = language; center.translate(language);studio.translate(language);
     var labels = document.querySelectorAll('[data-i18n]');
     for (var i = 0; i < labels.length; i++) labels[i].textContent = t(labels[i].getAttribute('data-i18n'));
+    el('language').setAttribute('aria-label',language==='it'?'Passa a inglese':'Switch to Italian');
+    el('diskProgress').setAttribute('aria-label',language==='it'?'Disco':'Storage');
+    el('chart').setAttribute('aria-label',language==='it'?'Cronologia CPU e RAM':'CPU and RAM usage history');
+    el('options').setAttribute('aria-label',language==='it'?'Opzioni':'Options');
+    el('findProgram').setAttribute('aria-label',language==='it'?'Cerca applicazione':'Search applications');
     str('language', language === 'it' ? 'EN' : 'IT');
     setConnection(connection); setPairFeedback(pairFeedback); setCommandFeedback(commandFeedback);
     if (last && paired) render(last, false);
@@ -1141,8 +1448,74 @@ function Center(chart,studio){
   var studio=new Studio(function(action,cb){
     if(!paired||connection!=='online'){cb(false);return;}
     cb(false);
+  },function(query,cb){
+    cb(200,{name:query.city||'Demo',temperature_2m:18,weather_code:2,ts:Date.now()});
   });
   var center = new Center(drawChart,studio);
+  var appList=null, appSignature='', launching=false;
+  function programIcon(a){
+    var key=a.name.toLowerCase().replace(/^microsoft |^google /,'');
+    var marks={
+      chrome:'<circle cx="32" cy="32" r="31" fill="#e94235"/><path fill="#fabc04" d="M32 19h29a31 31 0 0 1-32 44l15-26Z"/><path fill="#34a853" d="M7 14a31 31 0 0 0 22 49l15-26-23 2Z"/><circle cx="32" cy="32" r="13" fill="#4285f4" stroke="white" stroke-width="3"/>',
+      spotify:'<circle cx="32" cy="32" r="31" fill="#1ed760"/><g stroke="#071910" stroke-linecap="round" fill="none"><path d="M13 23Q33 16 52 26" stroke-width="6"/><path d="M16 33Q33 27 49 36" stroke-width="5"/><path d="M18 42Q33 38 46 45" stroke-width="4"/></g>',
+      'visual studio code':'<path fill="#007acc" d="M2 19l7-5 52 38-15 9z"/><path fill="#1598ef" d="M2 45l7 5L61 12 46 3z"/><path fill="#38b3f6" d="M46 3l15 7v44l-15 7z"/>',
+      calcolatrice:'<rect x="9" y="2" width="46" height="60" rx="8" fill="#879bae"/><rect x="15" y="8" width="34" height="14" rx="3" fill="#e0f6ff"/><path stroke="white" stroke-width="7" stroke-dasharray="8 5" d="M15 31h34M15 42h34M15 53h21"/><rect x="41" y="38" width="8" height="19" rx="2" fill="#ffb448"/>',
+      teams:'<circle cx="36" cy="13" r="10" fill="#a2a3ff"/><circle cx="54" cy="17" r="7" fill="#8888ef"/><path fill="#6869d8" d="M46 27h17v15a10 10 0 0 1-20 0Z"/><path fill="#9094fc" d="M19 26h31v19a16 16 0 0 1-32 0Z"/>',
+      outlook:'<rect x="17" y="4" width="40" height="47" rx="4" fill="#42baff"/><path fill="#1173cb" d="M12 25h51v32H12z"/><path fill="#38a6ed" d="M12 25l26 18 25-18v32H12z"/>',
+      excel:'<rect x="17" y="4" width="44" height="56" rx="5" fill="#1a965d"/><path fill="#53c58b" d="M17 18V9q0-5 5-5h34q5 0 5 5v9Z"/><path fill="#136b45" d="M39 18h22v28H39Z"/>',
+      word:'<rect x="17" y="4" width="44" height="56" rx="5" fill="#2865d8"/><path fill="#6baeff" d="M17 18V9q0-5 5-5h34q5 0 5 5v9Z"/><path fill="#1544a4" d="M17 34h44v12H17Z"/>'
+    };
+    if(key==='calculator')key='calcolatrice';
+    if(key==='code')key='visual studio code';
+    var mark=Object.prototype.hasOwnProperty.call(marks,key)?marks[key]:'<rect x="3" y="6" width="58" height="52" rx="10" fill="#8973df"/><path stroke="white" stroke-width="4" d="M4 20h56M12 13h4m4 0h4M20 33l8 7-8 7m13 0h11"/>';
+    var tile={teams:['#484ab9','T'],excel:['#107043','X'],word:['#1646ac','W'],outlook:['#0654ae','O']};
+    if(Object.prototype.hasOwnProperty.call(tile,key)){
+      mark+='<rect x="1" y="17" width="34" height="34" rx="4" fill="'+tile[key][0]+'"/><text x="18" y="42" font-family="Arial,sans-serif" font-weight="bold" font-size="23" text-anchor="middle" fill="white">'+tile[key][1]+'</text>';
+    }
+    var fallback='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'+mark+'</svg>');
+    var img=document.createElement('img');
+    img.alt='';img.width=img.height=48;
+    img.onerror=function(){img.onerror=null;img.src=fallback;};
+    img.src=a.hasIcon&&/^[a-f0-9]{32}$/.test(a.id)?'/api/app-icon/'+a.id:fallback;
+    return img;
+  }
+  function showPrograms(items){
+    var signature=JSON.stringify([language,connection,items]);
+    if(signature===appSignature)return;
+    appSignature=signature;appList=items;
+    el('findProgram').placeholder=language==='it'?'Cerca applicazione…':'Search applications…';
+    drawPrograms();
+  }
+  function drawPrograms(){
+    var list=el('programList'), it=language==='it';
+    list.textContent='';
+    var query=el('findProgram').value.trim().toLowerCase();
+    el('findProgram').disabled=!appList||!appList.length;
+    var filtered=(appList||[]).filter(function(a){return a.name.toLowerCase().includes(query);});
+    str('programInfo',connection!=='online'?(it?'PC disconnesso':'PC disconnected'):
+      !appList?(it?'Sul PC abilita l’avvio delle app e riavvia RePanel.':'Enable app launching on the computer and restart RePanel.'):
+      !appList.length?(it?'Seleziona i programmi sul PC.':'Select programs on your computer.'):
+      !filtered.length?(it?'Nessun risultato':'No matches'):
+      (it?'Tocca per aprire sul PC':'Tap to open on the computer')+' · '+filtered.length);
+    filtered.forEach(function(a){
+      var b=document.createElement('button'),icon=programIcon(a),name=document.createElement('strong');
+      b.className='launchTile';b.disabled=connection!=='online'||launching;
+
+      name.textContent=a.name;b.append(icon,name);list.appendChild(b);
+      b.onclick=function(){
+        if(launching||connection!=='online'||!paired||!appList||!appList.includes(a))return;
+        var g=generation;
+        launching=true;drawPrograms();str('launchStatus',a.name+' …');
+        launchProgram(a.id,function(result){
+          if(g!==generation)return;
+          launching=false;drawPrograms();
+          str('launchStatus',(result==='demo'?'Demo · ':result?(it?'Richiesta inviata · ':'Launch requested · '):
+            (it?'Avvio non riuscito · ':'Launch failed · '))+a.name);
+        });
+      };
+    });
+  }
+  el('findProgram').oninput=drawPrograms;
   function numeric(value) { return typeof value === 'number' && isFinite(value); }
   function metric(prefix, value) {
     str(prefix + 'Value', numeric(value) ? Math.round(value) : '—');
@@ -1162,11 +1535,27 @@ function Center(chart,studio){
     function pad(v) { return ('0' + v).slice(-2); }
     return (full ? pad(d.getDate())+'/'+pad(d.getMonth()+1)+' ' : '') + pad(d.getHours())+':'+pad(d.getMinutes())+(full?'':':'+pad(d.getSeconds()));
   }
+  var editingDeck=false, excluded=[];
+  try {
+    var savedDeck=JSON.parse(localStorage.getItem('rp.excluded'));
+    if(Array.isArray(savedDeck))excluded=savedDeck;
+  } catch(_) {}
+  el('editDeck').onclick=function(){
+    editingDeck=!editingDeck;
+    setControls(last.commands,connection!=='online');
+  };
   function setControls(available, disabled) {
     document.querySelector('.controls-panel').hidden = !available.length;
+    if(!available.length)editingDeck=false;
+    str('editDeck',t(editingDeck?'doneDeck':'editDeck'));
+    el('editDeck').setAttribute('aria-pressed',editingDeck);
     var buttons = document.querySelectorAll('[data-command]');
     for (var i = 0; i < buttons.length; i++) {
       var supported = available.indexOf(buttons[i].getAttribute('data-command')) !== -1;
+      var selected=excluded.indexOf(buttons[i].getAttribute('data-command'))===-1;
+      buttons[i].hidden=!supported||(!editingDeck&&!selected);
+      if(editingDeck)buttons[i].setAttribute('aria-pressed',selected);
+      else buttons[i].removeAttribute('aria-pressed');
       buttons[i].disabled = disabled || !supported;
       buttons[i].title = supported ? '' : t('unavailable');
     }
@@ -1186,7 +1575,10 @@ function Center(chart,studio){
       }
     }
     drawChart();
+    showPrograms(data.applications||null);
     studio.sample(m,data.commands||[]);
+    el('desktopActions').hidden=!data.desktop;
+    if(!data.desktop)el('windows').textContent='';
     setControls(data.commands || [], connection !== 'online');
     if(addHistory || last)center.receive(data.notifications || []);
   }
@@ -1241,22 +1633,40 @@ function Center(chart,studio){
       if(result && result.catch)result.catch(function(){setCommandFeedback('noFullscreen');});
     }catch(_){setCommandFeedback('noFullscreen');}
   });
+  el('controls').addEventListener('click',function(e){
+    var button=e.target;
+    while(button && button!==this && !button.getAttribute('data-command'))button=button.parentNode;
+    if(!button || button===this || button.disabled || connection!=='online')return;
+    if(editingDeck){
+      var key=button.getAttribute('data-command'),index=excluded.indexOf(key);
+      if(index===-1)excluded.push(key);else excluded.splice(index,1);
+      try{localStorage.setItem('rp.excluded',JSON.stringify(excluded));}catch(_){}
+      setControls(last.commands,false);
+      return;
+    }
 
+    str('commandFeedback','Demo · '+button.textContent);
+  });
+function launchProgram(id,done){done('demo');}
+var demoApps=['Calcolatrice','Chrome','Excel','Outlook','Spotify','Teams','Visual Studio Code','Word'].map((name,id)=>({name,id}));
 var rows=[],seq=0;
 function add(){
- var samples=language==='en'?[['Outlook','Weekly update','The new draft is ready.'],['Teams','Project chat','Meet at 3 pm?'],['Calendar','Coffee break','In ten minutes'],['RePanel','Backup complete','All files are up to date.']]:[['Outlook','Riepilogo settimanale','La nuova bozza è pronta.'],['Teams','Gruppo di progetto','Ci vediamo alle 15?'],['Calendario','Pausa caffè','Tra dieci minuti'],['RePanel','Backup completato','Tutti i file sono aggiornati.']];
- var a=samples[seq%4];rows.unshift({id:++seq,source:a[0],title:a[1],message:a[2],at:new Date().toISOString()});rows=rows.slice(0,30);
+ var samples=[['Outlook','Riepilogo settimanale','La nuova bozza è pronta.'],['Teams','Gruppo di progetto','Ci vediamo alle 15?'],['Calendario','Pausa caffè','Tra dieci minuti'],['Codex','RP:running:000000000001','Test demo'],['Codex','RP:done:000000000001','Test demo'],['Claude','RP:error:000000000002','Build demo'],['AgenteV6','RP:done:000000000003','Report demo']];
+ if(language==='en')samples.splice(0,3,['Outlook','Weekly summary','Your new draft is ready.'],['Teams','Project group','Meet at 3 pm?'],['Calendar','Coffee break','In ten minutes']);
+ var a=samples[seq%samples.length];rows.unshift({id:++seq,source:a[0],title:a[1],message:a[2],at:new Date().toISOString()});rows=rows.slice(0,30);
 }
 function tick(){
  var stamp=Date.now(),m={host:language==='it'?'DEMO · PC simulato':'DEMO · Simulated PC',platform:language==='it'?'Windows · Simulazione':'Windows · Simulation',cpu:34+21*Math.sin(stamp/4400),memory:51+7*Math.cos(stamp/8300),memoryUsedGb:0,memoryTotalGb:16,disk:42,diskFreeGb:297,uptimeSeconds:11300+seq,at:new Date().toISOString()};
+ m.downloadBps=1300000+900000*Math.cos(stamp/4000);m.uploadBps=320000;m.gpuLoad=26;m.cpuCelsius=48;
  m.memoryUsedGb=(m.memory*.16).toFixed(1)*1;
- last={metrics:m,notifications:rows.slice(),commands:[]};render(last,true);
+ demoApps[0].name=language==='it'?'Calcolatrice':'Calculator';
+ last={applications:demoApps,metrics:m,notifications:rows.slice(),commands:Array.from(document.querySelectorAll('[data-command]'),b=>b.dataset.command)};render(last,true);
 }
 el('motion').after(el('fullscreen'));
-let requested=new URLSearchParams(location.search).get('lang');
-if(['it','en'].includes(requested))language=requested;
+try{language=localStorage.getItem('repanel.language')||'it';}catch(_){}
 str('simulate',language==='it'?'＋ Avviso':'＋ Alert');paired=true;show('loading',false);show('dashboard',true);
 dictionaries.it.online=dictionaries.en.online='Demo';setConnection('online');localize();center.reset();add();add();tick();
+if(location.hash==='#apps')el('programTab').click();
 el('simulate').onclick=function(){add();tick();};
 el('language').addEventListener('click',function(){str('simulate',language==='it'?'＋ Avviso':'＋ Alert');});
 setInterval(tick,2000);setInterval(el('simulate').onclick,20000);window.addEventListener('resize',drawChart);

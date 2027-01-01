@@ -1,61 +1,64 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RePanel · A live system monitor on your mobile device</title>
-<meta name="description" content="Monitor CPU, memory, disk and alerts from a mobile browser. Try the interactive RePanel demo for Windows, macOS and Linux. Free and open source.">
-<meta property="og:title" content="RePanel · Your spare phone, back on your desk">
-<meta property="og:description" content="Turn a mobile browser into a live dashboard for Windows, macOS or Linux. Try the demo.">
+<title>RePanel 1.0 · Live system monitor & AI activity dashboard on any mobile device</title>
+<meta name="description" content="Monitor CPU, memory, disk, notifications and AI activity (ChatGPT, Claude, Gemini, Codex, Antigravity) from a mobile browser. Free, local-first and open source for Windows, macOS and Linux.">
+<meta property="og:title" content="RePanel 1.0 · Your spare phone, back on your desk">
+<meta property="og:description" content="Turn a mobile browser into a live dashboard for Windows, macOS or Linux with system metrics, Studio and AI alerts.">
 <meta property="og:image" content="https://paq1985.github.io/RePanel/banner.jpg"><meta name="twitter:card" content="summary_large_image">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0c0c19;color:#faf8ff;font:16px/1.55 Inter,system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#0c0c19;color:#faf8ff;font:16px/1.55 Inter,"Segoe UI Variable","SF Pro Display",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 html{scroll-behavior:smooth}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}button{font:inherit;color:inherit;cursor:pointer}
 .wrap{max-width:1180px;padding:0 5%;margin:auto}header,nav,.row,.logo,.glyph{display:flex;align-items:center;gap:14px}
-header{height:88px;justify-content:space-between}nav{gap:26px;font-size:14px;font-weight:600}
-.logo{font-size:26px;letter-spacing:-1.3px;font-weight:800;gap:11px}.glyph{width:38px;height:38px;justify-content:center;transform:rotate(-8deg);border-radius:11px;background:#dcbcff;gap:3px}
+header{height:88px;justify-content:space-between}nav{gap:24px;font-size:14px;font-weight:600}
+.logo{font-size:26px;letter-spacing:-1.3px;font-weight:800;gap:11px}.glyph{width:38px;height:38px;justify-content:center;transform:rotate(-8deg);border-radius:11px;background:#dcbcff;gap:3px;box-shadow:0 6px 20px #dcbcff33}
 i{width:4px;height:14px;background:#181328;border-radius:4px}i+i{height:23px}i+i+i{height:18px}
 b{color:#dcbcff}main{overflow:hidden;background:radial-gradient(ellipse at 82% 33%,#452e6980,transparent 44%),radial-gradient(ellipse at 10% 12%,#143b4140,transparent 36%)}
-.hero{display:grid;grid-template-columns:55% 45%;align-items:center;padding:36px 0 64px;gap:12px}
-h1,h2,h3,p{margin:0}h1{font-size:clamp(50px,5.25vw,77px);line-height:1.04;letter-spacing:-.063em;margin:19px 0 24px;font-weight:760;text-wrap:balance}
-p{color:#c3bfd5;font-size:18px;max-width:49ch}.row{flex-wrap:wrap;margin:28px 0 16px}
-.action,button{padding:14px 21px;border-radius:15px;border:1px solid #ffffff35;background:#ffffff06;font-weight:650;font-size:15px}
-.primary{background:#dcbcff;color:#1b1129;border-color:transparent}.action:hover,button:hover{filter:brightness(1.12);text-decoration:none;border-color:#dbc1ff}
-small{font-size:13px;color:#aca7c1}.kicker{color:#80ead2;font-size:12px;letter-spacing:1.9px;text-transform:uppercase;font-weight:700}
+.hero{display:grid;grid-template-columns:55% 45%;align-items:center;padding:34px 0 64px;gap:12px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(48px,5.2vw,76px);line-height:1.04;letter-spacing:-.06em;margin:18px 0 22px;font-weight:760;text-wrap:balance}
+p{color:#c3bfd5;font-size:18px;max-width:49ch}.row{flex-wrap:wrap;margin:26px 0 14px}
+.action,button{padding:14px 20px;border-radius:15px;border:1px solid #ffffff35;background:#ffffff08;font-weight:650;font-size:15px;transition:transform .16s,border-color .18s,filter .18s}
+.primary{background:#dcbcff;color:#1b1129;border-color:transparent}.action:hover,button:hover{filter:brightness(1.1);text-decoration:none;border-color:#dbc1ff;transform:translateY(-1px)}
+small{font-size:13px;color:#aca7c1;display:block}.kicker{color:#80ead2;font-size:12px;letter-spacing:1.9px;text-transform:uppercase;font-weight:700}
 .visual{height:600px;position:relative;display:grid;place-items:center;isolation:isolate}
 .visual:before,.visual:after{content:'';position:absolute;inset:5% -18%;background:radial-gradient(#d5b9ff66 1px, transparent 1px) 0 0/19px 19px;mask-image:radial-gradient(ellipse,#000 40%,transparent 73%);z-index:-1}
 .visual:after{background:none;inset:12% -3%;border:1px solid #dcbcff44;border-radius:50%;mask-image:none;transform:rotate(-25deg) scale(1.22,.84)}
 .phone{width:410px;height:838px;padding:8px;background:#080713;box-shadow:0 24px 70px #080718aa;border:2px solid #847f99;border-radius:46px;transform:translate(-50%,-50%) scale(.71);position:absolute;top:50%;left:50%}
 iframe{width:390px;height:818px;border-radius:36px;border:0;background:#14132a}
 #lang{padding:7px 12px;border-radius:10px;font-size:13px}
-.features{border-block:1px solid #ffffff1a;display:grid;grid-template-columns:repeat(3,1fr);gap:38px;padding:44px 0}
-h3{font-size:20px;letter-spacing:-.6px;margin:9px 0}article p,footer{font-size:15px;color:#b8b5cc}
+.features{border-block:1px solid #ffffff1a;display:grid;grid-template-columns:repeat(2,1fr);gap:34px 44px;padding:48px 0}
+h3{font-size:21px;letter-spacing:-.6px;margin:9px 0}article p,footer{font-size:15px;color:#b8b5cc}
 section.info{padding:60px 0;display:grid;grid-template-columns:1fr 1fr;gap:52px}h2{font-size:33px;letter-spacing:-1.4px;margin-bottom:12px}
 .info p{font-size:16px;margin-bottom:18px}.info a,footer a{color:#dfc5ff;font-weight:600}
+.downloads{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:10px;font-size:14px}
 footer{padding:23px 0 34px;border-top:1px solid #ffffff18;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(max-width:800px){.hero,.features,section.info{grid-template-columns:1fr}.hero{padding:22px 0;gap:26px}header{height:72px}nav{gap:12px}nav a:first-child{display:none}.visual{height:565px}.phone{transform:translate(-50%,-50%) scale(.665)}h1{font-size:clamp(39px,10.6vw,63px)}p{font-size:16px}.row{gap:9px}.action{font-size:14px;padding:13px 15px}.features{gap:22px}.logo{font-size:22px}section.info{gap:26px;padding:35px 0}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:800px){.hero,.features,section.info{grid-template-columns:1fr}.hero{padding:22px 0;gap:26px}header{height:72px}nav{gap:12px}nav a:first-child{display:none}.visual{height:565px}.phone{transform:translate(-50%,-50%) scale(.665)}h1{font-size:clamp(39px,10.6vw,63px)}p{font-size:16px}.row{gap:9px}.action{font-size:14px;padding:13px 15px}.features{gap:24px}.logo{font-size:22px}section.info{gap:26px;padding:35px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.action,button{transition:none}}
 body.banner .wrap{max-width:none;padding:0 76px}body.banner header{height:90px}body.banner nav,body.banner .row,body.banner small,body.banner .features,body.banner .info,body.banner footer{display:none}
 body.banner .hero{padding:0;height:540px;grid-template-columns:63% 37%}body.banner h1{font-size:74px}
 body.banner .visual{height:590px;top:-47px}body.banner .phone{transform:translate(-50%,-50%) rotate(5deg) scale(.625)}
 body.banner .hero>div:first-child{transform:translateY(-28px)}body.banner .hero p{font-size:22px}
 </style></head>
-<body><main><div class="wrap"><header><a class="logo" href="./"><span class="glyph"><i></i><i></i><i></i></span><span>Re<b>Panel</b></span></a><nav><a href="#support" data-it="Sostieni">Support</a><a href="https://github.com/paq1985/RePanel">GitHub ↗</a><button id="lang">IT</button></nav></header>
-<section class="hero"><div><div class="kicker" data-it="Open source · Windows, macOS e Linux">Open source · Windows, macOS & Linux</div>
+<body><main><div class="wrap"><header><a class="logo" href="./"><span class="glyph"><i></i><i></i><i></i></span><span>Re<b>Panel</b></span></a><nav><a href="https://github.com/paq1985/RePanel/releases/tag/v1.0.0" data-it="Scarica v1.0">Download v1.0</a><a href="#support" data-it="Sostieni">Support</a><a href="https://github.com/paq1985/RePanel">GitHub ↗</a><button id="lang">IT</button></nav></header>
+<section class="hero"><div><div class="kicker" data-it="v1.0.0 · Open source · Windows, macOS e Linux">v1.0.0 · Open source · Windows, macOS & Linux</div>
 <h1 data-it="Dal cassetto<br>alla <b>scrivania.</b>">From the drawer<br>to <b>your desk.</b></h1>
-<p data-it="Controlla CPU, RAM, spazio su disco e avvisi del computer dal browser di qualsiasi dispositivo mobile compatibile.">Turn any mobile device with a compatible browser into a live dashboard for CPU, RAM, disk space and alerts.</p>
-<div class="row"><a id="demo" class="action primary" href="demo.html" data-it="Prova la demo ↗">Try the demo ↗</a><a class="action" href="https://github.com/paq1985/RePanel/releases/tag/v1.0.0" data-it="Scarica RePanel">Download RePanel</a></div>
-<small data-it="Demo interattiva con dati simulati. Tocca + Avviso per provarla.">Interactive preview with simulated data. Tap + Alert to try it.</small></div>
-<div class="visual"><div class="phone"><iframe title="RePanel · Demo" id="preview" allow="fullscreen"></iframe></div></div></section>
+<p data-it="Controlla CPU, RAM, spazio su disco, notifiche e attività IA dal browser di qualsiasi dispositivo mobile compatibile — senza cloud né app mobile.">Turn any mobile device with a compatible browser into a live dashboard for CPU, RAM, disk space, notifications and AI activity — local-only, no cloud or mobile app.</p>
+<div class="row"><a class="action primary" href="https://github.com/paq1985/RePanel/releases/download/v1.0.0/RePanel-Setup.exe" data-it="Scarica per Windows (v1.0) ↓">Download for Windows (v1.0) ↓</a><a id="demo" class="action" href="demo.html" data-it="Prova la demo ↗">Try the demo ↗</a></div>
+<small data-it="Installer guidato senza SDK · Demo interattiva qui accanto: tocca + Avviso per provarla.">Guided installer, no SDK required · Interactive preview on the right: tap + Alert to try it.</small></div>
+<div class="visual"><div class="phone"><iframe title="RePanel 1.0 · Demo" id="preview" allow="fullscreen"></iframe></div></div></section>
 <div class="features">
-<article><div class="kicker">01 / Monitor</div><h3 data-it="Il computer a colpo d’occhio">Watch your system</h3><p data-it="Segui i consumi mentre lavori. RePanel ti avvisa se CPU o RAM restano sopra il 90%.">Track resource use while you work. Get a warning when CPU or memory usage stays above 90%.</p></article>
-<article><div class="kicker" data-it="02 / Avvisi">02 / Alerts</div><h3 data-it="Un suono per ogni app">Give each app a sound</h3><p data-it="Filtra gli avvisi, fissa i messaggi importanti e scegli un tono. Tieni aperta la pagina per vedere i banner.">Filter alerts, pin important messages and choose an alert tone. Keep the page open to see banners.</p></article>
-<article><div class="kicker">03 / Studio</div><h3 data-it="Un drago sulla scrivania">Meet your desk dragon</h3><p data-it="Scegli fra otto temi, avvia una sessione Pomodoro o trasforma lo schermo in un orologio da comodino.">Choose from eight themes, start a Pomodoro session or switch to a bedside clock.</p></article></div>
-<section class="info"><article><h2 data-it="Collega il computer">Connect your computer</h2><p data-it="Il server gira sul tuo computer. Per collegare il dispositivo mobile servono HTTPS con certificato attendibile e un PIN monouso. Le notifiche delle app richiedono componenti opzionali su Windows o Mac.">The server runs on your computer. Connecting a mobile device requires trusted HTTPS and a one-time PIN. Desktop app alerts need optional Windows or Mac components.</p><a href="https://github.com/paq1985/RePanel#guides--features--guide-e-funzionalità" data-it="Guide e requisiti ↗">Setup guides ↗</a> · <a href="https://github.com/paq1985/RePanel/releases/tag/mac-companion-v0.1.0">Mac Companion ↗</a></article>
-<article id="support"><h2 data-it="Sostieni RePanel">Support RePanel</h2><p data-it="RePanel è gratuito, con licenza MIT. Se ti è utile, lascia una stella o raccontami su quale dispositivo l’hai provato. Evita dati personali, PIN e notifiche reali.">RePanel is free under the MIT license. If it helps you, star the project or share your device and feedback. Leave out personal data, PINs and real notifications.</p>
-<a href="https://github.com/paq1985/RePanel" data-it="☆ Lascia una stella">☆ Star on GitHub</a> &nbsp; <a href="https://github.com/paq1985/RePanel/issues/new?title=RePanel%20feedback" data-it="Invia feedback ↗">Send feedback ↗</a></article></section>
-<footer><span>RePanel · Pasquale Raimondi</span><a href="https://github.com/paq1985/RePanel/blob/main/LICENSE">MIT License</a></footer></div></main>
+<article><div class="kicker">01 / Monitor</div><h3 data-it="Il computer a colpo d’occhio">Watch your system</h3><p data-it="Segui CPU, RAM, disco e uptime in tempo reale. RePanel ti avvisa se CPU o RAM restano sopra il 90%.">Track live CPU, memory, disk and uptime. Get automatic warnings when CPU or RAM stays above 90%.</p></article>
+<article><div class="kicker" data-it="02 / Attività IA">02 / AI Activity</div><h3 data-it="Sai quando l’IA ha finito">Know when AI finishes</h3><p data-it="Ricevi avvisi di inizio e fine per ChatGPT, Claude, Gemini, Codex e Antigravity — senza mai leggere o salvare il testo delle chat.">Get start and end alerts for ChatGPT, Claude, Gemini, Codex and Antigravity — without ever reading or storing chat text.</p></article>
+<article><div class="kicker" data-it="03 / Avvisi">03 / Alerts</div><h3 data-it="Un suono per ogni app">Give each app a sound</h3><p data-it="Filtra gli avvisi, fissa i messaggi importanti, imposta Non disturbare e scegli un tono dedicato per ogni app.">Filter alerts, pin important messages, toggle Do Not Disturb and assign a custom tone per app.</p></article>
+<article><div class="kicker">04 / Studio & Lite</div><h3 data-it="Orologio, temi e controllo musica">Clock, themes & media remote</h3><p data-it="Scegli fra otto temi, usa timer Pomodoro, meteo facoltativo, controlli musica del PC, modalità comodino o Lite per TV.">Choose from eight themes, Pomodoro timer, optional weather, PC media controls, bedside clock or Lite mode for TVs.</p></article></div>
+<section class="info"><article><h2 data-it="Scarica e collega il computer">Download & connect</h2><p data-it="RePanel gira in locale sul tuo computer. Su Windows puoi usare l’installer guidato RePanel-Setup.exe o lo ZIP portatile; su macOS e Linux gli archivi pronti all’uso. Il collegamento remoto usa HTTPS locale con QR da 90 secondi o PIN monouso.">RePanel runs locally on your computer. Use the guided Windows installer (RePanel-Setup.exe), portable ZIP, or prebuilt macOS and Linux bundles. Remote pairing uses local HTTPS with a 90-second QR or one-time PIN.</p>
+<div class="downloads"><a href="https://github.com/paq1985/RePanel/releases/tag/v1.0.0" data-it="Release v1.0.0 ↗">Release v1.0.0 ↗</a><a href="https://github.com/paq1985/RePanel/releases/download/v1.0.0/RePanel-1.0.0-win-x64.zip" data-it="ZIP Windows">Windows ZIP</a><a href="https://github.com/paq1985/RePanel#guides--features--guide-e-funzionalità" data-it="Guide e requisiti ↗">Setup guides ↗</a><a href="https://github.com/paq1985/RePanel/releases/tag/mac-companion-v0.1.0">Mac Companion ↗</a></div></article>
+<article id="support"><h2 data-it="Sostieni RePanel">Support RePanel</h2><p data-it="RePanel è gratuito e open source con licenza MIT. Se ti è utile, lascia una stella su GitHub o racconta su quale dispositivo l’hai provato. Evita dati personali, PIN e notifiche reali.">RePanel is free and open source under the MIT license. If it helps you, star the project on GitHub or share your device and feedback. Leave out personal data, PINs and real notifications.</p>
+<div class="downloads"><a href="https://github.com/paq1985/RePanel" data-it="☆ Lascia una stella">☆ Star on GitHub</a><a href="https://github.com/paq1985/RePanel/issues/new?title=RePanel%20v1.0%20feedback" data-it="Invia feedback ↗">Send feedback ↗</a></div></article></section>
+<footer><span>RePanel 1.0.0 · Pasquale Raimondi</span><a href="https://github.com/paq1985/RePanel/blob/main/LICENSE">MIT License</a></footer></div></main>
 <script>
 const params=new URLSearchParams(location.search),it=(params.get('lang')||navigator.language).startsWith('it');
 document.documentElement.lang=it?'it':'en';
-if(it){document.querySelectorAll('[data-it]').forEach(x=>x.innerHTML=x.dataset.it);document.title='RePanel · Monitora il computer da un dispositivo mobile'}
+if(it){document.querySelectorAll('[data-it]').forEach(x=>x.innerHTML=x.dataset.it);document.title='RePanel 1.0 · Monitora il computer e le attività IA da mobile'}
 const toggle=document.querySelector('#lang');toggle.textContent=it?'EN':'IT';toggle.onclick=()=>location.search='?lang='+(it?'en':'it');
 const url='demo.html?lang='+(it?'it':'en');document.querySelector('#demo').href=url;document.querySelector('#preview').src=url;
 </script></body></html>

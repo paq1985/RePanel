@@ -1,9 +1,9 @@
-RePanel Home | Windows x64 | Prova su rete domestica
+RePanel 1.0.0 | Windows x64 | Guida rapida su rete domestica
 
-Chiudi anche la vecchia icona vicino all'orologio. Estrai lo ZIP in una
-cartella nuova. Avvia AVVIA-WIFI.cmd con .NET SDK 11. La prima compilazione
-può richiedere Internet per i pacchetti .NET. Per riaprire usa lo stesso
-comando o portable\RePanel.exe.
+Chiudi eventuali istanze precedenti di RePanel (anche vicino all'orologio).
+- Installer guidato (consigliato): avvia RePanel-Setup.exe (nessun SDK richiesto).
+- Versione portatile: estrai RePanel-1.0.0-win-x64.zip in una cartella nuova e apri RePanel.exe.
+- Solo da sorgenti: avvia AVVIA-WIFI.cmd con .NET SDK 11.
 
 1. Collega PC e telefono alla stessa rete di casa. Scegli Wi-Fi casa e Avvia.
 Conferma la scheda di casa (Wi-Fi o Ethernet). Salta VPN e schede virtuali.

@@ -1,29 +1,28 @@
-AVVISI IA · Windows
+AVVISI IA · Windows (RePanel 1.0.0)
 1. Avvia RePanel e collega il telefono. Premi Avvisi IA.
-2. Scegli Attiva accanto al nome che usi. Invia un avviso di prova.
-3. Per ChatGPT e Claude Web fai una domanda in Chrome o Edge e lascia
-   la scheda in primo piano. Non occorre installare nulla nel browser.
-   RePanel verifica la barra degli indirizzi e la presenza del tasto Stop.
-   Non registra né invia indirizzi o conversazioni. Il rilevamento è
-   sperimentale. Risposte brevi, lingua o cambi del browser possono sfuggire.
-   Se cambi finestra può comparire Scheda non visibile. Fine indica anche
-   una risposta interrotta. Evita di attivare insieme l'estensione opzionale.
-4. Per Codex, Claude Code e Antigravity conferma la modifica delle impostazioni
-   personali. Riapri l'app e autorizza il collegamento se richiesto. Viene
-   creata una copia .bak dei file esistenti. Usa Disattiva prima di spostare
-   o eliminare RePanel. Il pulsante indica la configurazione, non verifica
-   l'esecuzione dell'agente. Tutti i dispositivi associati vedono gli avvisi.
+2. Scegli Attiva accanto ai servizi che usi e prova con Invia avviso di prova.
+3. Browser (Chrome/Edge) e app desktop: supportati ChatGPT, Claude (Web/App),
+   Gemini e Antigravity (Web/App), più la finestra desktop di Codex. Lascia la
+   finestra in primo piano: RePanel verifica solo la presenza del tasto Stop.
+   Non registra né invia indirizzi o conversazioni. Se cambi finestra può
+   comparire Scheda non visibile. Fine indica anche una risposta interrotta.
+   Evita di attivare insieme l'estensione opzionale sullo stesso sito.
+4. Hook locali (Codex, Claude Code, Antigravity): conferma l'aggiornamento
+   delle impostazioni personali, poi riapri l'app. Su Codex approva gli hook
+   con /hooks (CLI) o Settings > Hooks (app Desktop). Viene creata una copia
+   .bak dei file esistenti. Usa Disattiva prima di spostare o eliminare RePanel.
 
-AI ALERTS · Windows
-Start RePanel and pair your phone. Open AI alerts and turn on the service you use.
-Send a test alert. Keep ChatGPT or Claude Web in front in Chrome or Edge.
-The experimental detector checks the address bar and Stop button. No URLs or
-conversations are saved or sent. Short turns and browser changes may be missed.
-Hiding the tab interrupts detection. Ending includes cancellation.
-For local agents, approve the personal settings update and reopen the app.
-Approve native prompts if needed. Existing files are backed up. Turn off before
-moving or deleting RePanel. Enabled means configured, not verified. All paired
-devices receive alerts. Do not combine with the extension for the same site.
+AI ALERTS · Windows (RePanel 1.0.0)
+1. Start RePanel and pair your phone. Open AI alerts.
+2. Turn on the services you use and verify with Send test alert.
+3. Browser (Chrome/Edge) & desktop apps: supports ChatGPT, Claude (Web/App),
+   Gemini, Antigravity (Web/App), and the Codex desktop window. Keep the window
+   in front: RePanel checks only the Stop button and never stores URLs or chat
+   text. Hiding the window interrupts detection. Ending includes cancellations.
+4. Local hooks (Codex, Claude Code, Antigravity): approve the personal settings
+   update and reopen the app. In Codex, trust the hooks via /hooks (CLI) or
+   Settings > Hooks (Desktop app). Existing files are backed up (.bak). Turn
+   off before moving or deleting RePanel.
 
 -------------------- OPZIONI AVANZATE / ADVANCED OPTIONS --------------------
 

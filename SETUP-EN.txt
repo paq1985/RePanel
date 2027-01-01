@@ -1,11 +1,10 @@
-RePanel | Windows x64 | Home Wi-Fi and Bluetooth PAN
+RePanel 1.0.0 | Windows x64 | Home Wi-Fi and Bluetooth PAN
 
-Extract the entire ZIP into a new folder. Close older RePanel instances.
-Run AVVIA-WIFI.cmd and press E for English or I for Italian the first time.
-The tests and build require .NET SDK 11 and may download build dependencies.
-After the build use portable\RePanel.exe. Change language before Start.
-Close and reopen the Windows alert listener after changing language.
-Use the IT / EN switch in the web dashboard or Lite at any time.
+Close any older RePanel instances (including the system tray icon).
+- Guided installer (recommended): run RePanel-Setup.exe (no .NET SDK required).
+- Portable ZIP: extract RePanel-1.0.0-win-x64.zip into a fresh folder and open RePanel.exe.
+- Building from source only: run AVVIA-WIFI.cmd with .NET SDK 11.
+Change language in the launcher before pressing Start, or use the IT / EN switch in the web dashboard or Lite at any time.
 
 Home Wi-Fi is the default. Join the same trusted private network on both
 devices, press Start and confirm the PC's Wi-Fi or Ethernet address.

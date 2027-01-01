@@ -181,7 +181,7 @@ authChar.ReadRequested += async (_, e) =>
     req.RespondWithValue(CryptographicBuffer.ConvertStringToBinary(AuthStateJson(), BinaryStringEncoding.Utf8));
 };
 
-authChar.WriteRequested += async (_, e) =>
+authChar.WriteRequested += async (sender, e) =>
 {
     using var deferral = e.GetDeferral();
     var req = await e.GetRequestAsync();
@@ -200,7 +200,7 @@ authChar.WriteRequested += async (_, e) =>
         {
             var action = text[4..];
             if (action is "previous" or "playPause" or "next" or "volumeDown" or "mute" or "volumeUp")
-                _ = ForwardCommandAsync(action);
+                await ForwardCommandAsync(action);
         }
     }
     if (req.Option == GattWriteOption.WriteWithResponse)

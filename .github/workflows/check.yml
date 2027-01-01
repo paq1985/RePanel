@@ -17,11 +17,13 @@ jobs:
       - run: dotnet publish src/RePanel.Host -c Release -p:UseAppHost=false -o app
       - run: dotnet build launcher -c Release
       - run: dotnet build listener -c Release
+      - run: dotnet build ble -c Release
       - run: python -m pip install playwright websockets
       - run: python -m playwright install chromium
       - run: node tests/features.js
       - run: node tests/applications.js
       - run: node tests/connect.js
+      - run: node tests/ble.js
       - run: dotnet run --project tests/Pairing/Pairing.csproj
       - run: node tests/wireless.js
       - run: node tests/landscape.js

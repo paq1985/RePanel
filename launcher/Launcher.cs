@@ -22,8 +22,8 @@ partial class Launcher : Form {
     Button chooseApps,qr,revoke;
     readonly CheckBox allowApps=new CheckBox();
     Button toggle,renew,open,copy;
-    Process host;
-    string secret="",error="";
+    Process host,ble;
+    string secret="",error="",blePin="";
     bool ready;
     DateTime expiry;
     readonly System.Windows.Forms.Timer clock=new System.Windows.Forms.Timer{Interval=1000};
@@ -60,12 +60,12 @@ partial class Launcher : Form {
         language=ActionAt(T("English","Italiano"),370,14,135,ChangeLanguage);
         language.BringToFront();
         state=TextAt("",65,10,Color.White,42);
-        Combo(mode,115,300);mode.Items.AddRange(new object[]{T("Wi-Fi casa · HTTPS","Home Wi-Fi · HTTPS"),"Bluetooth PAN",T("Solo questo PC","This PC only"),T("Wi-Fi · certificato esistente","Wi-Fi · existing certificate")});mode.SelectedIndex=Array.IndexOf(Environment.GetCommandLineArgs(),"--pan")>=0?1:0;
+        Combo(mode,115,300);mode.Items.AddRange(new object[]{T("Wi-Fi casa · HTTPS","Home Wi-Fi · HTTPS"),"Bluetooth PAN",T("Solo questo PC","This PC only"),T("Wi-Fi · certificato esistente","Wi-Fi · existing certificate"),T("Bluetooth diretto (BLE · beta)","Direct Bluetooth (BLE · beta)")});mode.SelectedIndex=Array.IndexOf(Environment.GetCommandLineArgs(),"--pan")>=0?1:0;
         toggle=ActionAt(T("Avvia","Start"),340,110,165,()=>{if(host==null)StartHost();else StopHost();},true);
         caption=TextAt(T("Indirizzo HTTPS per il telefono","HTTPS address for your phone"),171,10,mint);
         Combo(addresses,200,480);
         code=TextAt("",244,21,Color.White,48);
-        renew=ActionAt(T("Nuovo PIN","New PIN"),340,246,165,()=>{if(ready&&host!=null)host.StandardInput.WriteLine("pair");});
+        renew=ActionAt(T("Nuovo PIN","New PIN"),340,246,165,()=>{if(ready&&ble!=null)ble.StandardInput.WriteLine("pair");else if(ready&&host!=null)host.StandardInput.WriteLine("pair");});
         open=ActionAt(T("Apri sul PC","Open on PC"),25,310,148,()=>Process.Start("http://127.0.0.1:8765/?lang="+T("it","en")));
         copy=ActionAt(T("Copia chiave avvisi","Copy alert key"),183,310,165,()=>{
             if(MessageBox.Show(T("La chiave privata verrà copiata negli appunti. Usala solo nel monitor RePanel. Continuare?","The private key will be copied to the clipboard. Only use it in the RePanel listener. Continue?"),"RePanel",MessageBoxButtons.YesNo)==DialogResult.Yes)Clipboard.SetText(secret);
@@ -83,7 +83,10 @@ partial class Launcher : Form {
         InitAi();
         qr=ActionAt(T("Collega dispositivo · QR","Connect device · QR"),25,475,245,ShowQR,true);
         revoke=ActionAt(T("Disconnetti tutti","Disconnect all"),280,475,225,()=>{
-            if(ready&&host!=null&&MessageBox.Show(T("Revocare tutti gli accessi e generare un nuovo PIN?","Revoke all sessions and generate a new PIN?"),"RePanel",MessageBoxButtons.YesNo)==DialogResult.Yes&&ready&&host!=null)host.StandardInput.WriteLine("revoke");
+            if(ready&&host!=null&&MessageBox.Show(T("Revocare tutti gli accessi e generare un nuovo PIN?","Revoke all sessions and generate a new PIN?"),"RePanel",MessageBoxButtons.YesNo)==DialogResult.Yes&&ready&&host!=null){
+                if(ble!=null)ble.StandardInput.WriteLine("revoke");
+                else host.StandardInput.WriteLine("revoke");
+            }
         });
 
         tray.Icon=Icon;tray.Text="RePanel";tray.DoubleClick+=(s,e)=>Restore();
@@ -207,23 +210,75 @@ partial class Launcher : Form {
     }
     void Guide(){
         if(host!=null)return;
-        caption.Text=mode.SelectedIndex==2?T("Solo PC · usa Apri sul PC qui sotto","PC only · choose Open on PC below"):T("Indirizzo HTTPS per il telefono","HTTPS address for your phone");
-        state.Text=new[]{T("Collega i dispositivi alla rete di casa e premi Avvia. Al primo uso autorizza il certificato sul telefono.","Connect both devices to your home network and press Start. Follow the certificate guide on first use."),T("1. Attiva il tethering Bluetooth e collega il PC alla rete PAN. Poi premi Avvia.","Enable Bluetooth tethering, join the PAN on the PC, then press Start."),T("1. Per collegare il telefono scegli Wi-Fi o Bluetooth. Per provare solo sul PC premi Avvia.","For mobile devices use Wi-Fi or Bluetooth. Press Start to test on this PC."),T("Usa un certificato già configurato per la rete locale.","Use a certificate already configured for your network.")}[mode.SelectedIndex];
+        caption.Text=mode.SelectedIndex==2?T("Solo PC · usa Apri sul PC qui sotto","PC only · choose Open on PC below")
+            :mode.SelectedIndex==4?T("Pagina Bluetooth BLE (Android Chrome/Edge)","Bluetooth BLE page (Android Chrome/Edge)")
+            :T("Indirizzo HTTPS per il telefono","HTTPS address for your phone");
+        state.Text=new[]{
+            T("Collega i dispositivi alla rete di casa e premi Avvia. Al primo uso autorizza il certificato sul telefono.","Connect both devices to your home network and press Start. Follow the certificate guide on first use."),
+            T("1. Attiva il tethering Bluetooth e collega il PC alla rete PAN. Poi premi Avvia.","Enable Bluetooth tethering, join the PAN on the PC, then press Start."),
+            T("1. Per collegare il telefono scegli Wi-Fi o Bluetooth. Per provare solo sul PC premi Avvia.","For mobile devices use Wi-Fi or Bluetooth. Press Start to test on this PC."),
+            T("Usa un certificato già configurato per la rete locale.","Use a certificate already configured for your network."),
+            T("Nessun Wi-Fi né certificato. Richiede Bluetooth BLE sul PC e Chrome/Edge su Android.","No Wi-Fi or certificate needed. Requires BLE peripheral support on PC and Chrome/Edge on Android.")
+        }[mode.SelectedIndex];
     }
     void RefreshUI(){
         language.Enabled=host==null;
         revoke.Enabled=ready;
-        qr.Enabled=ready && mode.SelectedIndex!=2 && addresses.Items.Count>0 && addresses.Items[0].ToString().StartsWith("https://");
+        qr.Enabled=ready && mode.SelectedIndex!=2 && mode.SelectedIndex!=4 && addresses.Items.Count>0 && addresses.Items[0].ToString().StartsWith("https://");
         media.Enabled=chooseApps.Enabled=allowApps.Enabled=host==null;
         toggle.Text=host==null?T("Avvia","Start"):T("Ferma","Stop");mode.Enabled=host==null;
         open.Enabled=renew.Enabled=ready;copy.Enabled=ready&&secret.Length==64;
         addresses.Enabled=ready && addresses.Items.Count>0;
         certificate.Enabled=ready && fingerprint.Length==64;
     }
+    void StopBle(){
+        var b=ble;ble=null;blePin="";
+        if(b==null)return;
+        try{b.StandardInput.Close();if(!b.WaitForExit(1500))b.Kill();}catch(InvalidOperationException){}finally{b.Dispose();}
+    }
     void StopHost(){
-        ClearWatch();var p=host;host=null;ready=false;secret="";addresses.Items.Clear();code.Text="";state.Text=T("Fermo. Scegli la connessione e premi Avvia.","Stopped. Select a connection and press Start.");RefreshUI();
+        ClearWatch();StopBle();var p=host;host=null;ready=false;secret="";addresses.Items.Clear();code.Text="";state.Text=T("Fermo. Scegli la connessione e premi Avvia.","Stopped. Select a connection and press Start.");RefreshUI();
         if(p==null)return;
         try{p.StandardInput.Close();if(!p.WaitForExit(1700))p.Kill();}catch(InvalidOperationException){}finally{p.Dispose();}
+    }
+    void BleLine(Process b,string line){
+        if(b!=ble)return;
+        if(line==null){StopBle();return;}
+        if(line=="REPANEL_BLE_UNSUPPORTED"){
+            state.Text=T("Bluetooth BLE periferico non supportato da questo PC. Usa Wi-Fi casa o Bluetooth PAN.","BLE peripheral mode is not supported on this PC. Use Home Wi-Fi or Bluetooth PAN.");
+            StopBle();return;
+        }
+        if(line.StartsWith("REPANEL_BLE_PIN ") && line.Length==24){
+            blePin=line.Substring(16);code.Tag=blePin;expiry=DateTime.UtcNow.AddMinutes(5);code.Text="PIN   "+blePin;return;
+        }
+        if(line=="REPANEL_BLE_READY"){
+            addresses.Items.Clear();
+            addresses.Items.Add("https://paq1985.github.io/RePanel/ble.html?lang="+T("it","en"));
+            addresses.SelectedIndex=0;
+            state.Text=T("Bluetooth BLE attivo • Apri la pagina su Android (Chrome/Edge) e inserisci il PIN.","Bluetooth BLE active • Open the page on Android (Chrome/Edge) and enter the PIN.");
+            RefreshUI();return;
+        }
+        if(line=="REPANEL_BLE_PAIRED"){
+            code.Tag=null;code.Text=T("Collegato BLE ✓","BLE Connected ✓");
+            state.Text=T("Dispositivo collegato via Bluetooth BLE.","Device connected over Bluetooth BLE.");
+        }
+    }
+    void StartBle(string hostPin){
+        string exe=Path.Combine(root,@"ble\RePanel.Ble.exe");
+        if(!File.Exists(exe)){
+            state.Text=T("Modulo Bluetooth BLE assente in questo pacchetto.","Bluetooth BLE module not found in this package.");
+            return;
+        }
+        var b=new Process();
+        b.StartInfo=new ProcessStartInfo(exe,"--port 8765"){
+            WorkingDirectory=root,UseShellExecute=false,CreateNoWindow=true,RedirectStandardInput=true,RedirectStandardOutput=true,RedirectStandardError=true};
+        ble=b;
+        b.OutputDataReceived+=(s,e)=>{try{BeginInvoke(new Action(()=>BleLine(b,e.Data)));}catch(InvalidOperationException){}};
+        b.ErrorDataReceived+=(s,e)=>{if(e.Data!=null)try{BeginInvoke(new Action(()=>BleLine(b,e.Data)));}catch(InvalidOperationException){}};
+        try{
+            b.Start();b.BeginOutputReadLine();b.BeginErrorReadLine();
+            b.StandardInput.WriteLine("host-pin "+hostPin);
+        }catch(Exception){StopBle();state.Text=T("Impossibile avviare il servizio Bluetooth BLE.","Could not start the Bluetooth BLE service.");}
     }
     void Line(Process p,string line){
         if(p!=host)return;
@@ -241,7 +296,7 @@ partial class Launcher : Form {
             }catch(Exception){state.Text=T("Apri sul telefono l’indirizzo indicato e usa il PIN.","Open the address on your phone and enter the PIN.");}
             return;
         }
-        if(line=="REPANEL_PAIRED"){
+        if(line=="REPANEL_PAIRED" && mode.SelectedIndex!=4){
             code.Tag=null;code.Text=T("Collegato ✓","Connected ✓");state.Text=T("Dispositivo associato. Per aggiungerne un altro genera un nuovo PIN.","Paired. Generate a new PIN for another device.");return;
         }
         if(line.Contains("AddressInUseException") || line.Contains("Failed to bind to address"))error=T("La porta 8765 è già in uso. Chiudi un'altra istanza di RePanel o l'app che la occupa e riprova.","Port 8765 is already in use. Close another RePanel instance or app using it and retry.");
@@ -250,7 +305,7 @@ partial class Launcher : Form {
         if(line=="REPANEL_CERT_ERROR") error=T("Certificato HTTPS non accessibile. Chiedi assistenza IT o scegli Solo questo PC.","Cannot access the HTTPS certificate. Check permissions or use PC only.");
         if(line.Contains("HTTPS required") && error.Length==0)error=T("Nessun certificato HTTPS valido per questa rete. Contatta l’IT o scegli Solo questo PC.","No valid certificate. Try Home Wi-Fi or PC only.");
         if(line=="REPANEL_PAN_ERROR" || (line.Contains("Bluetooth")&&line.Contains("riprova")))error=T("Collega il PC a una sola rete Bluetooth PAN e riprova. Vedi BLUETOOTH.md.","Connect to one Bluetooth PAN and retry. Check the phone's tethering settings.");
-        if(mode.SelectedIndex!=2 && line.Contains("On your tablet: https://")){
+        if(mode.SelectedIndex!=2 && mode.SelectedIndex!=4 && line.Contains("On your tablet: https://")){
             addresses.Items.Add(line.Substring(line.IndexOf("http")).Trim());addresses.SelectedIndex=0;
         }
         if(line.Contains("Local notification key:"))secret=line.Substring(line.LastIndexOf(' ')+1);
@@ -260,6 +315,11 @@ partial class Launcher : Form {
             ready=true;state.Text=addresses.Items.Count==0?T("Attivo solo sul PC. Nessuna rete privata rilevata.","PC only. No private network detected."):T("Attivo   •   PIN monouso valido 5 minuti","Running • One-time PIN valid for 5 minutes");
 
             RefreshUI();
+            if(mode.SelectedIndex==4 && code.Tag!=null){
+                state.Text=T("Avvio Bluetooth BLE in corso…","Starting Bluetooth BLE…");
+                StartBle(code.Tag.ToString());
+                return;
+            }
             if(certificate.Enabled){
                 state.Text=T("Primo accesso? Premi Certificato telefono. Se già autorizzato, premi Collega dispositivo · QR.","First time? Choose Certificate setup. Already trusted? Choose Connect device.");
                 if(!GuideSeen(fingerprint))BeginInvoke(new Action(()=>{if(host==p && certificate.Enabled)certificate.PerformClick();}));
@@ -268,7 +328,7 @@ partial class Launcher : Form {
                 try{ShowQR();}catch(Exception){state.Text=T("Apri il browser sul PC e visita http://127.0.0.1:8765/#connect-0","Open http://127.0.0.1:8765/#connect-0 on this PC.");}
             }else if(mode.SelectedIndex==2)state.Text=T("Solo su questo computer. Premi Apri sul PC. Per il telefono ferma e scegli Wi-Fi casa.","This computer only. Choose Open on PC. For your phone, stop and choose Home Wi-Fi.");
         }
-        if(ready && (match.Success||line=="REPANEL_READY")){
+        if(ready && mode.SelectedIndex!=4 && (match.Success||line=="REPANEL_READY")){
             code.Text="PIN   "+code.Tag;
             if(match.Success)state.Text=T("Nuovo PIN monouso pronto. È valido per 5 minuti.","New one-time PIN ready. Valid for 5 minutes.");
         }
@@ -276,7 +336,7 @@ partial class Launcher : Form {
     void StartHost(){
         error="";code.Tag=null;state.Text=T("Avvio in corso…","Starting…");
         fingerprint="";homeIp="";
-        var args=new[]{"--lan","--bluetooth --home-pan","","--lan"}[mode.SelectedIndex];
+        var args=new[]{"--lan","--bluetooth --home-pan","","--lan",""}[mode.SelectedIndex];
         if(mode.SelectedIndex==0){
             homeIp=SelectHomeIp();
             if(homeIp.Length==0){state.Text=T("Nessuna rete privata selezionata. Controlla il Wi-Fi e riprova.","No private network selected. Check Wi-Fi and retry.");return;}

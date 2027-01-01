@@ -6,6 +6,7 @@ if exist portable (
   exit /b 1
 )
 dotnet publish src\RePanel.Host -c Release -r win-x64 --self-contained true -p:DebugType=None -o portable\app || exit /b 1
+dotnet publish ble -c Release -r win-x64 --self-contained true -p:DebugType=None -o portable\ble || exit /b 1
 dotnet build launcher -c Release || exit /b 1
 copy /y launcher\bin\Release\net48\RePanel.exe portable\ || exit /b 1
 for %%F in (Start-RePanel.cmd Start-Bluetooth.cmd BLUETOOTH.md NOTIFICHE.md GUIDA-WIFI.txt SETUP-EN.txt CONFIGURA-IA.cmd GUIDA-IA.txt README.md LICENSE RePanel-Demo.html Install-Notifications.cmd) do (

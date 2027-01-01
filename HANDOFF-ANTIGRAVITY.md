@@ -72,3 +72,22 @@ git diff --stat
 ```
 
 Per le prove complete seguire l'ordine in check.yml, incluse dipendenze Playwright, Chromium e websockets. Riportare per ogni prova esito, ambiente e passi riproducibili. Prima di promuovere la beta aggiornare README e versioni per distinguere chiaramente demo, sorgenti e pacchetti installabili.
+
+## Aggiornamento avanzamento (Antigravity · 1 gennaio 2027)
+
+### Verifiche realmente eseguite
+- **GitHub Actions CI (`RePanel checks`, run `53135094456` su `handoff/antigravity-2027-01-01`):** esito **verde su tutte e 5 le piattaforme**:
+  - `verify` (`windows-latest`): compilazione `RePanel.Host`, `launcher`, `listener`, tutti i test JS, `tests/Pairing` (inclusi `HomeTls`, `BrowserHttps`, `AiEvent`, `BrowserState` e `AgentSetup` per Codex/Claude/Antigravity), `task_bridge.py`, `demo.py`, `launcher.py`, `api.py` (`TEST_SIGNALR=1`), `smoke.py`, `Build-Windows.cmd` e `portable.py`.
+  - `unix`: `ubuntu-24.04` (`linux-x64`), `ubuntu-24.04-arm` (`linux-arm64`), `macos-26` (`osx-arm64`), `macos-15-intel` (`osx-x64`), inclusa verifica archivio estratto e `api.py` con SignalR.
+- **Test eseguiti localmente (Linux Ubuntu 24.04):** tutti i 9 test JavaScript (`tests/*.js`) e `tests/task_bridge.py` superati senza errori.
+
+### Modifiche aggiunte sul ramo
+- **Installer guidato Windows (`installer/RePanel.iss`):** aggiunto script Inno Setup 6 bilingue (Italiano / Inglese), installazione per-utente in `%LocalAppData%\Programs\RePanel` (senza privilegi di amministratore), collegamento nel Menu Start, opzione icona sul Desktop e disinstallazione pulita.
+- **CI aggiornata (`.github/workflows/check.yml`):** il job `verify` ora compila `RePanel-Setup.exe` con Inno Setup, lo include in `SHA256SUMS.txt` e lo carica negli artefatti `RePanel-Windows-x64` insieme allo ZIP portatile `RePanel-1.0.0-rc.2-win-x64.zip` e `RePanel-Demo.html`.
+
+### Verifiche ancora necessarie su hardware reale (non eseguibili in CI/Linux)
+- Prova di installazione ed esecuzione di `RePanel-Setup.exe` e dello ZIP portatile su un **PC Windows senza .NET SDK**.
+- Primo collegamento Wi-Fi reale con **smartphone Android e iOS** (installazione `RePanel.crt`, QR, PIN, revoca, cambio IP).
+- Test dal vivo di **notifiche Windows**, **tasti multimediali** (Spotify/browser), **meteo reale** e **hook IA live** (ChatGPT, Claude Web, Codex, Claude Code, Antigravity) su sessioni reali.
+- Collaudo fisico su **macOS, Linux desktop, Bluetooth PAN e Smart TV**.
+

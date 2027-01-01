@@ -38,14 +38,20 @@ jobs:
       - run: .\Build-Windows.cmd
       - run: python tests/portable.py
       - run: |
+          $iscc = (Get-Command iscc -ErrorAction SilentlyContinue).Source
+          if (-not $iscc) { $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" }
+          if (-not (Test-Path $iscc)) { throw "Inno Setup (ISCC.exe) not found." }
+          & $iscc installer\RePanel.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Compress-Archive -Path portable/* -DestinationPath RePanel-1.0.0-rc.2-win-x64.zip
-          Get-FileHash RePanel-1.0.0-rc.2-win-x64.zip,RePanel-Demo.html -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } | Set-Content -Encoding ascii SHA256SUMS.txt
+          Get-FileHash RePanel-1.0.0-rc.2-win-x64.zip,RePanel-Setup.exe,RePanel-Demo.html -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } | Set-Content -Encoding ascii SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
           name: RePanel-Windows-x64
           if-no-files-found: error
           path: |
             RePanel-1.0.0-rc.2-win-x64.zip
+            RePanel-Setup.exe
             RePanel-Demo.html
             SHA256SUMS.txt
   unix:

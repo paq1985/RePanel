@@ -24,19 +24,23 @@ Turn a spare smartphone, tablet, or second browser into a **local real-time moni
 Open the [online demo](https://paq1985.github.io/RePanel/?lang=en) or download [`RePanel-Demo.html`](RePanel-Demo.html) and open it in any browser. All metrics and alerts in the demo are simulated.
 
 ### 2. Windows (No .NET SDK required)
-Choose one of the prebuilt packages from [GitHub Releases](https://github.com/paq1985/RePanel/releases) or the latest CI artifacts:
-- **Guided Installer (recommended):** Run **`RePanel-Setup.exe`** (per-user install, no administrator rights required, includes Start Menu shortcut and clean uninstall).
-- **Portable ZIP:** Extract `RePanel-1.0.0-rc.2-win-x64.zip` to a folder and open **`RePanel.exe`**.
+Download from [**RePanel v1.0.0**](https://github.com/paq1985/RePanel/releases/tag/v1.0.0):
+- **Guided Installer (recommended):** [**`RePanel-Setup.exe`**](https://github.com/paq1985/RePanel/releases/download/v1.0.0/RePanel-Setup.exe) (per-user install, no administrator rights required, Start Menu shortcut and clean uninstall).
+- **Portable ZIP:** [**`RePanel-1.0.0-win-x64.zip`**](https://github.com/paq1985/RePanel/releases/download/v1.0.0/RePanel-1.0.0-win-x64.zip) — extract to a folder and open **`RePanel.exe`**.
 
 First connection:
 1. Open **RePanel** on your PC, keep **Home Wi-Fi · HTTPS** selected, and click **Start**.
 2. On first use, follow the 3-step **Certificate setup** guide to trust `RePanel.crt` on your phone (see [SETUP-EN.txt](SETUP-EN.txt)).
 3. Click **Connect device · QR** and scan the QR code within 90 seconds (or enter the 8-digit PIN within 5 minutes).
 
-> **Note:** Preview builds are unsigned. Respect Windows SmartScreen prompts and workplace IT policies.
+> **Note:** Builds are unsigned. Respect Windows SmartScreen prompts and workplace IT policies.
 
 ### 3. macOS & Linux
-Download the `.tar.gz` archive for your architecture (`osx-arm64`, `osx-x64`, `linux-x64`, `linux-arm64`), extract it, and run:
+Download the `.tar.gz` archive from [**RePanel v1.0.0**](https://github.com/paq1985/RePanel/releases/tag/v1.0.0):
+- **macOS:** [Apple Silicon (`osx-arm64`)](https://github.com/paq1985/RePanel/releases/download/v1.0.0/RePanel-1.0.0-osx-arm64.tar.gz) · [Intel (`osx-x64`)](https://github.com/paq1985/RePanel/releases/download/v1.0.0/RePanel-1.0.0-osx-x64.tar.gz)
+- **Linux:** [x64 (`linux-x64`)](https://github.com/paq1985/RePanel/releases/download/v1.0.0/RePanel-1.0.0-linux-x64.tar.gz) · [ARM64 (`linux-arm64`)](https://github.com/paq1985/RePanel/releases/download/v1.0.0/RePanel-1.0.0-linux-arm64.tar.gz)
+
+Extract and run:
 
 ```sh
 ./Start-RePanel.command
@@ -50,28 +54,29 @@ On **macOS 14+**, you can also try the separate [Mac Companion preview](mac/READ
 ## Guida rapida in italiano
 
 ### 1. Prova subito senza installare (Demo)
-Apri la [demo online](https://paq1985.github.io/RePanel/?lang=it) oppure scarica [`RePanel-Demo.html`](RePanel-Demo.html) e aprilo nel browser. Tocca **+ Avviso** per simulare una notifica e apri **Studio** per orologio, timer, meteo e temi. Tutti i dati nella demo sono simulati.
+Apri la [demo online](https://paq1985.github.io/RePanel/?lang=it) oppure scarica [`RePanel-Demo.html`](https://github.com/paq1985/RePanel/releases/download/v1.0.0/RePanel-Demo.html) e aprilo nel browser. Tocca **+ Avviso** per simulare una notifica e apri **Studio** per orologio, timer, meteo e temi. Tutti i dati nella demo sono simulati.
 
 ### 2. Windows (nessun SDK richiesto)
-Scarica uno dei pacchetti pronti da [GitHub Releases](https://github.com/paq1985/RePanel/releases) o dagli artefatti CI:
-- **Installer guidato (consigliato):** avvia **`RePanel-Setup.exe`** (installazione per utente senza privilegi di amministratore, collegamento nel Menu Start e disinstallazione pulita).
-- **Versione portatile (ZIP):** estrai `RePanel-1.0.0-rc.2-win-x64.zip` in una cartella e apri **`RePanel.exe`**.
+Scarica dalla release [**RePanel v1.0.0**](https://github.com/paq1985/RePanel/releases/tag/v1.0.0):
+- **Installer guidato (consigliato):** [**`RePanel-Setup.exe`**](https://github.com/paq1985/RePanel/releases/download/v1.0.0/RePanel-Setup.exe) (installazione per utente senza privilegi di amministratore, collegamento nel Menu Start e disinstallazione pulita).
+- **Versione portatile (ZIP):** [**`RePanel-1.0.0-win-x64.zip`**](https://github.com/paq1985/RePanel/releases/download/v1.0.0/RePanel-1.0.0-win-x64.zip) — estrai in una cartella e apri **`RePanel.exe`**.
 
 Primo collegamento:
 1. Avvia **RePanel** sul PC, lascia selezionato **Wi-Fi casa · HTTPS** e premi **Avvia**.
 2. Al primo utilizzo segui la guida in 3 passaggi **Certificato telefono** per autorizzare `RePanel.crt` (vedi [GUIDA-WIFI.txt](GUIDA-WIFI.txt)).
 3. Premi **Collega dispositivo · QR** e inquadra il QR entro 90 secondi (oppure inserisci il PIN di 8 cifre entro 5 minuti).
 
-> **Nota:** le build preview non sono firmate digitalmente. Rispetta gli avvisi del sistema operativo e le policy aziendali.
+> **Nota:** i binari non sono firmati digitalmente. Rispetta gli avvisi del sistema operativo e le policy aziendali.
 
 ### 3. macOS e Linux
-Estrai l'archivio `.tar.gz` adatto al tuo processore (`osx-arm64`, `osx-x64`, `linux-x64`, `linux-arm64`) ed esegui nel Terminale:
+Scarica l'archivio `.tar.gz` da [**RePanel v1.0.0**](https://github.com/paq1985/RePanel/releases/tag/v1.0.0) (`osx-arm64`, `osx-x64`, `linux-x64`, `linux-arm64`), estrailo ed esegui nel Terminale:
 
 ```sh
 ./Start-RePanel.command
 ```
 
 Apri `http://127.0.0.1:8765` sul computer, oppure avvia con `--lan` dopo aver configurato un certificato HTTPS. Su **macOS 14+** è disponibile anche la preview separata [Mac Companion](mac/README.md).
+Verifica l'integrità dei file con [`SHA256SUMS.txt`](https://github.com/paq1985/RePanel/releases/download/v1.0.0/SHA256SUMS.txt).
 
 ---
 

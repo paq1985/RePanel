@@ -18,9 +18,9 @@ try:
     assert any(line.strip()==b'REPANEL_READY' for line in proc.stdout)
     base = 'http://127.0.0.1:'+str(port)
     with urllib.request.urlopen(base+'/api/session',timeout=5) as response:
-        assert json.load(response)['version']=='1.0.0-rc.2'
+        assert json.load(response)['version']=='1.0.0'
     with urllib.request.urlopen(base+'/',timeout=5) as response:
-        assert b'1.0.0-rc.2' in response.read()
+        assert b'1.0.0' in response.read()
     proc.stdin.close()
     assert proc.wait(timeout=8)==0
 finally:

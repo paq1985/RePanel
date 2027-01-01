@@ -2,7 +2,7 @@
 ; Per-user installation (no administrator privileges required).
 
 #define MyAppName "RePanel"
-#define MyAppVersion "1.0.0-rc.2"
+#define MyAppVersion "1.0.0"
 #define MyAppPublisher "RePanel Contributors"
 #define MyAppURL "https://github.com/paq1985/RePanel"
 #define MyAppExeName "RePanel.exe"

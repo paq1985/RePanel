@@ -1,6 +1,6 @@
-# Bluetooth PAN on Windows · RePanel 1.0 RC 2
+# Bluetooth PAN on Windows · RePanel 1.0
 
-[Italiano](https://github.com/paq1985/RePanel/blob/v1.0.0-rc.2/BLUETOOTH.md) · [Download RC 2](https://github.com/paq1985/RePanel/releases/tag/v1.0.0-rc.2)
+[Italiano](https://github.com/paq1985/RePanel/blob/main/BLUETOOTH.md) · [Download v1.0.0](https://github.com/paq1985/RePanel/releases/tag/v1.0.0)
 
 Bluetooth Personal Area Networking (PAN) lets a phone or tablet reach the RePanel server without joining the same Wi-Fi network. Pairing alone is insufficient. The mobile device must support Bluetooth tethering and allow connections back to the computer. Some Wi-Fi-only tablets lack this feature. Other PC applications may use the phone’s mobile data and incur charges.
 

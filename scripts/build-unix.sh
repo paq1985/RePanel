@@ -9,7 +9,7 @@ case "$(uname -s)-$(uname -m)" in
   *) echo "Unsupported system"; exit 1 ;;
 esac
 test "$rid" = "${1:-$rid}"
-dir="RePanel-1.0.0-rc.2-$rid"
+dir="RePanel-1.0.0-$rid"
 mkdir "$dir"
 dotnet publish src/RePanel.Host -c Release -r "$rid" --self-contained true -p:DebugType=None -o "$dir/app"
 cp LICENSE README.md RePanel-Demo.html scripts/notify.py scripts/task.py "$dir/"

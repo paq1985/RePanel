@@ -1,10 +1,10 @@
-# Windows notifications · RePanel 1.0 RC 2
+# Windows notifications · RePanel 1.0
 
-[Italiano](https://github.com/paq1985/RePanel/blob/v1.0.0-rc.2/NOTIFICHE.md) · [Download RC 2](https://github.com/paq1985/RePanel/releases/tag/v1.0.0-rc.2)
+[Italiano](https://github.com/paq1985/RePanel/blob/main/NOTIFICHE.md) · [Download v1.0.0](https://github.com/paq1985/RePanel/releases/tag/v1.0.0)
 
-Extract the Windows ZIP into a new folder. Start `RePanel.exe`, pair your device and keep the dashboard open. Local and system alerts normally appear on the next refresh, within about two seconds. Tap a banner to open the notification list.
+Extract the Windows ZIP into a new folder (or run `RePanel-Setup.exe`). Start `RePanel.exe`, pair your device and keep the dashboard open. Local and system alerts normally appear on the next refresh, within about two seconds. Tap a banner to open the notification list.
 
-Filters, read status and dismissals affect only the current dashboard. Reloading restores up to 30 recent alerts held by the server and resets the page’s unread count. RePanel does not send push notifications to a locked screen. For a local test, see the [PowerShell example](https://github.com/paq1985/RePanel/blob/v1.0.0-rc.2/scripts/send-notification.ps1).
+Filters, read status and dismissals affect only the current dashboard. Reloading restores up to 30 recent alerts held by the server and resets the page’s unread count. RePanel does not send push notifications to a locked screen. For a local test, see the [PowerShell example](https://github.com/paq1985/RePanel/blob/main/scripts/send-notification.ps1).
 
 ## Optional desktop listener
 

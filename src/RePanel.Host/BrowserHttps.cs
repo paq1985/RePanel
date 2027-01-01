@@ -42,8 +42,10 @@ internal static class BrowserHttps
         }
         using var store = new X509Store(StoreName.My, StoreLocation.CurrentUser);
         store.Open(OpenFlags.ReadOnly | OpenFlags.OpenExistingOnly);
+        var enumerated = new List<X509Certificate2>();
         foreach (var cert in store.Certificates)
         {
+            enumerated.Add(cert);
             try
             {
                 var candidates=addresses.Where(ip=>Matches(cert,ip) &&
@@ -52,8 +54,10 @@ internal static class BrowserHttps
                     foreach(var ip in candidates)result[ip]=cert;
             }
             catch(CryptographicException) { /* Skip unusable entries. */ }
-            if(!result.ContainsValue(cert))cert.Dispose();
         }
+        var kept = new HashSet<X509Certificate2>(result.Values);
+        foreach (var cert in enumerated)
+            if (!kept.Contains(cert)) cert.Dispose();
         return result;
     }
 }

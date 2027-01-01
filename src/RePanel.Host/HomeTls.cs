@@ -54,11 +54,16 @@ internal static class HomeTls
         if (File.Exists(path))
         {
             var bytes = File.ReadAllBytes(path);
+            X509Certificate2? selected = null;
+            var cutoff = DateTime.UtcNow.AddHours(12);
             foreach (var cert in store.Certificates)
             {
-                if (cert.Subject=="CN=RePanel "+ip && Valid(cert,bytes,ip)) return Report(cert,bytes);
-                cert.Dispose();
+                if (selected is null && cert.Subject=="CN=RePanel "+ip && cert.NotAfter.ToUniversalTime()>cutoff && Valid(cert,bytes,ip))
+                    selected = cert;
+                else
+                    cert.Dispose();
             }
+            if (selected is not null) return Report(selected,bytes);
         }
         using var fresh = Issue(ip,out var ca);
         if (!Valid(fresh,ca,ip)) throw new CryptographicException();

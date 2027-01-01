@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using System.Drawing;
 using System.Diagnostics;
 using System.Windows.Forms;
@@ -63,7 +64,8 @@ partial class Launcher {
             back.Text=step==0?T("Chiudi","Close"):T("Indietro","Back");
             next.Text=step==2?T("Mostra QR","Show QR"):T("Avanti","Next");
             title.Text=(step+1)+" / 3    "+new[]{T("Trasferisci il certificato","Transfer certificate"),T("Autorizza sul dispositivo","Trust on your device"),T("Collega il dispositivo","Connect device")}[step];
-            string id="\r\n\r\nSHA-256 · "+address+"\r\n"+hash.Substring(0,32)+"\r\n"+hash.Substring(32);
+            string formatted=string.Join(":",System.Linq.Enumerable.Range(0,hash.Length/2).Select(i=>hash.Substring(i*2,2)));
+            string id="\r\n\r\nSHA-256 · "+address+"\r\n"+formatted.Substring(0,47)+"\r\n"+formatted.Substring(48);
             if(step==0)body.Text=T("Scegli il dispositivo. Trasferisci solo RePanel.crt dal tuo PC tramite un canale fidato, ad esempio Bluetooth se supportato. Una CA cambia la fiducia del dispositivo. Verifica la provenienza e confronta l’impronta prima di autorizzarla.","Choose your device. Transfer only RePanel.crt from your PC over a trusted channel such as paired Bluetooth if supported. Trusting a CA changes device security. Verify its origin and compare the fingerprint before trusting it.")+id;
             if(step==1)body.Text=new[]{
                 T("Nelle Impostazioni cerca «Installa certificato CA». Su Samsung cerca anche «Installa da memoria dispositivo». Scegli Certificato CA, seleziona RePanel.crt e conferma con lo sblocco del telefono.","Search Settings for Install CA certificate. On Samsung also look for Install from device storage. Choose CA certificate, select RePanel.crt and confirm with your screen lock."),

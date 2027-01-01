@@ -76,14 +76,24 @@ Per le prove complete seguire l'ordine in check.yml, incluse dipendenze Playwrig
 ## Aggiornamento avanzamento (Antigravity · 1 gennaio 2027)
 
 ### Verifiche realmente eseguite
-- **GitHub Actions CI (`RePanel checks`, run `53135094456` su `handoff/antigravity-2027-01-01`):** esito **verde su tutte e 5 le piattaforme**:
-  - `verify` (`windows-latest`): compilazione `RePanel.Host`, `launcher`, `listener`, tutti i test JS, `tests/Pairing` (inclusi `HomeTls`, `BrowserHttps`, `AiEvent`, `BrowserState` e `AgentSetup` per Codex/Claude/Antigravity), `task_bridge.py`, `demo.py`, `launcher.py`, `api.py` (`TEST_SIGNALR=1`), `smoke.py`, `Build-Windows.cmd` e `portable.py`.
+- **GitHub Actions CI (`RePanel checks`, run `53135094456` e `53135426530` su `handoff/antigravity-2027-01-01`):** esito **verde su tutte e 5 le piattaforme**, inclusa la generazione e firma SHA-256 di **`RePanel-Setup.exe`**:
+  - `verify` (`windows-latest`): compilazione `RePanel.Host`, `launcher`, `listener`, tutti i test JS, `tests/Pairing` (inclusi `HomeTls`, `BrowserHttps`, `AiEvent`, `BrowserState` e `AgentSetup` per Codex/Claude/Antigravity), `task_bridge.py`, `demo.py`, `launcher.py`, `api.py` (`TEST_SIGNALR=1`), `smoke.py`, `Build-Windows.cmd`, `portable.py` e **`RePanel-Setup.exe`** (Inno Setup 6).
   - `unix`: `ubuntu-24.04` (`linux-x64`), `ubuntu-24.04-arm` (`linux-arm64`), `macos-26` (`osx-arm64`), `macos-15-intel` (`osx-x64`), inclusa verifica archivio estratto e `api.py` con SignalR.
-- **Test eseguiti localmente (Linux Ubuntu 24.04):** tutti i 9 test JavaScript (`tests/*.js`) e `tests/task_bridge.py` superati senza errori.
+- **Test eseguiti localmente (Linux Ubuntu 24.04):** tutti i 9 test JavaScript (`tests/*.js`), `tests/task_bridge.py` e rigenerazione demo (`scripts/demo.py`) superati senza errori.
 
 ### Modifiche aggiunte sul ramo
 - **Installer guidato Windows (`installer/RePanel.iss`):** aggiunto script Inno Setup 6 bilingue (Italiano / Inglese), installazione per-utente in `%LocalAppData%\Programs\RePanel` (senza privilegi di amministratore), collegamento nel Menu Start, opzione icona sul Desktop e disinstallazione pulita.
-- **CI aggiornata (`.github/workflows/check.yml`):** il job `verify` ora compila `RePanel-Setup.exe` con Inno Setup, lo include in `SHA256SUMS.txt` e lo carica negli artefatti `RePanel-Windows-x64` insieme allo ZIP portatile `RePanel-1.0.0-rc.2-win-x64.zip` e `RePanel-Demo.html`.
+- **CI aggiornata (`.github/workflows/check.yml`):** il job `verify` compila `RePanel-Setup.exe` con Inno Setup, lo include in `SHA256SUMS.txt` e lo carica negli artefatti `RePanel-Windows-x64` insieme allo ZIP portatile `RePanel-1.0.0-rc.2-win-x64.zip` e `RePanel-Demo.html`.
+- **Miglioramenti UX e stabilità nel launcher (`launcher/Launcher.cs`, `launcher/Guide.cs`):**
+  - Impronta SHA-256 formattata a coppie separate da `:` (`AA:BB:CC:...`) nella guida certificato, allineata al formato di Android e iOS per facilitarne la verifica visiva.
+  - Tradotta in inglese la finestra di conferma in `ChooseApps()`.
+  - Aggiunto messaggio dedicato quando la porta `8765` è già occupata (`AddressInUseException` / `Failed to bind`) e protette le scritture verso `host.StandardInput` se l'host è in chiusura.
+- **Correzioni di affidabilità nell'host (`HomeTls.cs`, `BrowserHttps.cs`, `Weather.cs`, `UnixMetrics.cs`):**
+  - `HomeTls.cs`: rilascio corretto (`Dispose`) dei certificati non selezionati e rinnovo automatico se il certificato scade entro 12 ore.
+  - `BrowserHttps.cs`: rilascio corretto dei certificati sostituiti durante la scansione dello store utente.
+  - `Weather.cs`: gestione sicura di `country_code` opzionale nella risposta geocoding di Open-Meteo (evita errori 503 per località prive del campo).
+  - `UnixMetrics.cs`: parsing `InvariantCulture` e uscita anticipata dalla lettura di `/proc/meminfo`.
+- **Documentazione (`README.md`):** riorganizzato in modo chiaro e bilingue (EN/IT) separando Demo immediata, Windows (`RePanel-Setup.exe` e ZIP portatile senza SDK), macOS/Linux e compilazione da sorgenti.
 
 ### Verifiche ancora necessarie su hardware reale (non eseguibili in CI/Linux)
 - Prova di installazione ed esecuzione di `RePanel-Setup.exe` e dello ZIP portatile su un **PC Windows senza .NET SDK**.

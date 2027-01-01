@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Runtime.InteropServices;
 
 internal static class UnixMetrics
@@ -22,15 +23,16 @@ internal static class UnixMetrics
         if (line is null || !line.StartsWith("cpu ", StringComparison.Ordinal)) return null;
         // Guest time is already counted in user and nice. Exclude guest fields.
         var ticks = line.Split(' ', StringSplitOptions.RemoveEmptyEntries)
-            .Skip(1).Take(8).Select(v => ulong.Parse(v)).ToArray();
+            .Skip(1).Take(8).Select(v => ulong.Parse(v, CultureInfo.InvariantCulture)).ToArray();
         if (ticks.Length < 5) return null;
         ulong total = 0, available = 0;
         foreach (var row in File.ReadLines("/proc/meminfo"))
         {
-            if (row.StartsWith("MemTotal:")) total = Kb(row);
-            if (row.StartsWith("MemAvailable:")) available = Kb(row);
+            if (row.StartsWith("MemTotal:", StringComparison.Ordinal)) total = Kb(row);
+            else if (row.StartsWith("MemAvailable:", StringComparison.Ordinal)) available = Kb(row);
+            if (total > 0 && available > 0) break;
         }
-        static ulong Kb(string s) => ulong.Parse(s.Split(' ', StringSplitOptions.RemoveEmptyEntries)[1]) * 1024;
+        static ulong Kb(string s) => ulong.Parse(s.Split(' ', StringSplitOptions.RemoveEmptyEntries)[1], CultureInfo.InvariantCulture) * 1024;
         return new Sample(ticks[3] + ticks[4], ticks.Aggregate(0UL, (sum, n) => sum + n), available, total);
     }
 

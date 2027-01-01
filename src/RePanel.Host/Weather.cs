@@ -30,7 +30,9 @@ internal static class Weather
                 if(!geo.RootElement.TryGetProperty("results",out var items)||items.GetArrayLength()==0)return Results.NotFound();
                 var place=items[0];
                 lat=place.GetProperty("latitude").GetDouble();lon=place.GetProperty("longitude").GetDouble();
-                city=place.GetProperty("name").GetString()+" · "+place.GetProperty("country_code").GetString();
+                var placeName=place.GetProperty("name").GetString()??city;
+                city=place.TryGetProperty("country_code",out var cc)&&!string.IsNullOrWhiteSpace(cc.GetString())
+                    ? placeName+" · "+cc.GetString() : placeName;
             }
             using var response=await Get("https://api.open-meteo.com/v1/forecast?"+Key()+"&current=temperature_2m,weather_code",cancel);
             var current=response.RootElement.GetProperty("current");

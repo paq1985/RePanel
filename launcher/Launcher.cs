@@ -65,7 +65,7 @@ partial class Launcher : Form {
         caption=TextAt(T("Indirizzo HTTPS per il telefono","HTTPS address for your phone"),171,10,mint);
         Combo(addresses,200,480);
         code=TextAt("",244,21,Color.White,48);
-        renew=ActionAt(T("Nuovo PIN","New PIN"),340,246,165,()=>host.StandardInput.WriteLine("pair"));
+        renew=ActionAt(T("Nuovo PIN","New PIN"),340,246,165,()=>{if(ready&&host!=null)host.StandardInput.WriteLine("pair");});
         open=ActionAt(T("Apri sul PC","Open on PC"),25,310,148,()=>Process.Start("http://127.0.0.1:8765/?lang="+T("it","en")));
         copy=ActionAt(T("Copia chiave avvisi","Copy alert key"),183,310,165,()=>{
             if(MessageBox.Show(T("La chiave privata verrà copiata negli appunti. Usala solo nel monitor RePanel. Continuare?","The private key will be copied to the clipboard. Only use it in the RePanel listener. Continue?"),"RePanel",MessageBoxButtons.YesNo)==DialogResult.Yes)Clipboard.SetText(secret);
@@ -83,7 +83,7 @@ partial class Launcher : Form {
         InitAi();
         qr=ActionAt(T("Collega dispositivo · QR","Connect device · QR"),25,475,245,ShowQR,true);
         revoke=ActionAt(T("Disconnetti tutti","Disconnect all"),280,475,225,()=>{
-            if(MessageBox.Show(T("Revocare tutti gli accessi e generare un nuovo PIN?","Revoke all sessions and generate a new PIN?"),"RePanel",MessageBoxButtons.YesNo)==DialogResult.Yes)host.StandardInput.WriteLine("revoke");
+            if(ready&&host!=null&&MessageBox.Show(T("Revocare tutti gli accessi e generare un nuovo PIN?","Revoke all sessions and generate a new PIN?"),"RePanel",MessageBoxButtons.YesNo)==DialogResult.Yes&&ready&&host!=null)host.StandardInput.WriteLine("revoke");
         });
 
         tray.Icon=Icon;tray.Text="RePanel";tray.DoubleClick+=(s,e)=>Restore();
@@ -148,7 +148,7 @@ partial class Launcher : Form {
             }
             foreach(var path in picker.FileNames)if(!list.Contains(path))list.Add(path);
             if(list.Count>100){MessageBox.Show(T("Massimo 100 programmi.","Maximum of 100 programs."));return;}
-            if(MessageBox.Show("Consenti l'avvio di questi programmi? Verifica anche le destinazioni dei collegamenti.\n\n"+string.Join("\n",list),"RePanel",MessageBoxButtons.OKCancel)!=DialogResult.OK)return;
+            if(MessageBox.Show(T("Consenti l'avvio di questi programmi? Verifica anche le destinazioni dei collegamenti.\n\n","Allow launching these programs? Verify shortcut targets as well.\n\n")+string.Join("\n",list),"RePanel",MessageBoxButtons.OKCancel)!=DialogResult.OK)return;
             Directory.CreateDirectory(dir);File.WriteAllLines(file,list);
             foreach(var path in picker.FileNames)SaveIcon(Path.Combine(dir,"icons"),path);
             allowApps.Checked=true;
@@ -200,7 +200,7 @@ partial class Launcher : Form {
         return "";
     }
     void ShowQR(){
-        if(!ready||mode.SelectedIndex==2||addresses.SelectedItem==null)return;
+        if(!ready||host==null||mode.SelectedIndex==2||addresses.SelectedItem==null)return;
         var link=addresses.SelectedItem.ToString();
         if(!link.StartsWith("https://",StringComparison.OrdinalIgnoreCase))return;
         host.StandardInput.WriteLine("qr");
@@ -244,6 +244,7 @@ partial class Launcher : Form {
         if(line=="REPANEL_PAIRED"){
             code.Tag=null;code.Text=T("Collegato ✓","Connected ✓");state.Text=T("Dispositivo associato. Per aggiungerne un altro genera un nuovo PIN.","Paired. Generate a new PIN for another device.");return;
         }
+        if(line.Contains("AddressInUseException") || line.Contains("Failed to bind to address"))error=T("La porta 8765 è già in uso. Chiudi un'altra istanza di RePanel o l'app che la occupa e riprova.","Port 8765 is already in use. Close another RePanel instance or app using it and retry.");
         if(line.Contains("CryptographicException") || line.Contains("certificate password"))error=T("Certificato non valido o password errata. Verifica il file HTTPS e riprova.","Invalid certificate or password. Check your HTTPS file.");
         if(line=="REPANEL_NO_NETWORK") error=T("Nessuna rete privata rilevata. Collega il PC alla rete del telefono e riprova.","No private network found. Connect the PC to the phone's network.");
         if(line=="REPANEL_CERT_ERROR") error=T("Certificato HTTPS non accessibile. Chiedi assistenza IT o scegli Solo questo PC.","Cannot access the HTTPS certificate. Check permissions or use PC only.");

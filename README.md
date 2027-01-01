@@ -1,126 +1,127 @@
-# RePanel
+# RePanel · Real-time second-screen dashboard for any mobile device
 
-[Passaggio di sviluppo ad Antigravity · stato, build e collaudo](HANDOFF-ANTIGRAVITY.md)
-**Windows · Apri RePanel.cmd → Avvisi IA → Attiva / AI alerts → Turn on**
+Turn a spare smartphone, tablet, or second browser into a **local real-time monitoring dashboard** for **Windows, macOS, and Linux** — no mobile app, no cloud account, and no external pairing server.
 
+[Try online (EN)](https://paq1985.github.io/RePanel/?lang=en) · [Prova online (IT)](https://paq1985.github.io/RePanel/?lang=it) · [Offline Demo (`RePanel-Demo.html`)](RePanel-Demo.html) · [Italiano](#guida-rapida-in-italiano) · [Development Handoff](HANDOFF-ANTIGRAVITY.md)
 
-[Guida attività IA, musica e meteo / AI, music and weather guide](GUIDA-IA.txt)
+<img align="right" width="240" src="docs/Studio.png" alt="RePanel Studio on a phone with CPU and RAM meters, Pomodoro timer, weather and animated dragon">
 
-**Windows · Wi-Fi casa / Home Wi-Fi + Bluetooth PAN**
+## Highlights
 
-Estrai in una cartella nuova e avvia `AVVIA-WIFI.cmd` con SDK .NET 11. [Guida in italiano](GUIDA-WIFI.txt).
+- **Live system monitoring:** CPU, RAM, disk usage, uptime, and high-load alerts.
+- **Notifications & AI activity alerts:** Filterable feed with per-app tones, pinning, Do Not Disturb, and privacy-preserving start/end alerts for **ChatGPT, Claude Web, Codex, Claude Code, and Antigravity** (no chat text is ever read or stored). See [GUIDA-IA.txt](GUIDA-IA.txt).
+- **Studio & bedside mode:** Digital clock, stopwatch, Pomodoro timer, 8 themes (including Fantasy & Space), optional weather via Open-Meteo, local agenda, and PC music/volume controls.
+- **Lite mode (`/lite.html`):** Lightweight layout with arrow-key navigation for older devices and Smart TVs.
+- **Local-only security:** Remote access requires **HTTPS** and explicit pairing via a one-time **90-second QR** or **5-minute 8-digit PIN**.
 
-Extract to a fresh folder and run `AVVIA-WIFI.cmd` with .NET 11 SDK. [English setup guide](SETUP-EN.txt).
+<br clear="right">
 
-**Mac Companion preview** · [Guida in italiano, limiti](mac/README.md)
+---
 
-Turn a spare phone or tablet into a second screen for macOS, Linux or Windows. Follow CPU, memory, disk usage and notifications from a browser. Switch between eight themes. The dashboard works offline with optional online weather.
+## Quick Start (English)
 
-**Studio 1.0.0-rc.2 · experimental**
+### 1. Try without installing (Demo)
+Open the [online demo](https://paq1985.github.io/RePanel/?lang=en) or download [`RePanel-Demo.html`](RePanel-Demo.html) and open it in any browser. All metrics and alerts in the demo are simulated.
 
-[Standalone demo / Demo locale](RePanel-Demo.html)
+### 2. Windows (No .NET SDK required)
+Choose one of the prebuilt packages from [GitHub Releases](https://github.com/paq1985/RePanel/releases) or the latest CI artifacts:
+- **Guided Installer (recommended):** Run **`RePanel-Setup.exe`** (per-user install, no administrator rights required, includes Start Menu shortcut and clean uninstall).
+- **Portable ZIP:** Extract `RePanel-1.0.0-rc.2-win-x64.zip` to a folder and open **`RePanel.exe`**.
 
-Save the HTML file and open it in a browser. The demo simulates notifications and PC metrics. Tap **+ Avviso** to test a notification. Use **EN** for English. Open **Studio** for the bedside clock, simulated weather, animated companion, stopwatch, timer, per-app alert tones and PC music controls. The Windows host requires a separate build. The Windows package includes a desktop launcher, a self-contained x64 host and the optional notification listener as source.
+First connection:
+1. Open **RePanel** on your PC, keep **Home Wi-Fi · HTTPS** selected, and click **Start**.
+2. On first use, follow the 3-step **Certificate setup** guide to trust `RePanel.crt` on your phone (see [SETUP-EN.txt](SETUP-EN.txt)).
+3. Click **Connect device · QR** and scan the QR code within 90 seconds (or enter the 8-digit PIN within 5 minutes).
 
-<img src="docs/Studio.png" width="320" alt="RePanel Studio on a phone, showing the clock, timer, dragon and PC metrics">
+> **Note:** Preview builds are unsigned. Respect Windows SmartScreen prompts and workplace IT policies.
 
-### Local mode / Modalità locale
+### 3. macOS & Linux
+Download the `.tar.gz` archive for your architecture (`osx-arm64`, `osx-x64`, `linux-x64`, `linux-arm64`), extract it, and run:
 
-Open the PC's local HTTPS address on the same network or hotspot and enter the 8-digit PIN. The device must trust the PC certificate. Lite (/lite.html) shows metrics and eight alerts with arrow-key navigation. Optional weather uses Open-Meteo through the PC. Choose approximate location or a city. Pairing stays local.
+```sh
+./Start-RePanel.command
+```
 
-Apri sul dispositivo l’indirizzo HTTPS del PC sulla stessa rete o hotspot e inserisci il PIN di 8 cifre. Serve un certificato attendibile sul dispositivo. Lite (/lite.html) mostra le metriche e gli ultimi otto avvisi e supporta le frecce. Il meteo facoltativo si aggiorna tramite Open-Meteo dal PC usando la posizione approssimata o la città scelta. Nessun servizio esterno per il collegamento. Il sistema operativo e le app aperte possono usare Internet autonomamente.
+Open `http://127.0.0.1:8765` on the computer, or configure an HTTPS certificate and run `./Start-RePanel.command --lan` for mobile access.
+On **macOS 14+**, you can also try the separate [Mac Companion preview](mac/README.md) (menu bar app with battery, calendar, and optional Microsoft 365 alerts).
 
-## macOS and Linux · avvio rapido
+---
 
-[Download RC 2](https://github.com/paq1985/RePanel/releases/tag/v1.0.0-rc.2). Choose osx-arm64 for Apple Silicon, osx-x64 for Intel Macs, linux-x64 for Intel or AMD, linux-arm64 for ARM64. Linux packages target glibc systems with the native .NET dependencies, including ICU and OpenSSL. The .NET runtime is bundled. Builds are unsigned and not notarized. Respect OS warnings and device policies.
+## Guida rapida in italiano
 
-Estrai il file .tar.gz. Nel Terminale, dalla cartella estratta, avvia ./Start-RePanel.command e apri http://127.0.0.1:8765 sul computer. Inserisci il PIN monouso. Lascia il terminale aperto, usa Ctrl+C per arrestare il servizio. Per il telefono configura prima HTTPS come descritto sotto e riavvia con ./Start-RePanel.command --lan. Non inviare il PIN o la chiave degli avvisi a terzi.
+### 1. Prova subito senza installare (Demo)
+Apri la [demo online](https://paq1985.github.io/RePanel/?lang=it) oppure scarica [`RePanel-Demo.html`](RePanel-Demo.html) e aprilo nel browser. Tocca **+ Avviso** per simulare una notifica e apri **Studio** per orologio, timer, meteo e temi. Tutti i dati nella demo sono simulati.
 
-Metrics use /proc on Linux and Mach counters on macOS. Mac RAM usage estimates total minus free and inactive pages. Disk usage is for the root filesystem. High CPU and memory alerts work locally. For custom alerts, run python3 notify.py "Test" "Hello" in another terminal and enter the local notification key at the prompt. Python 3 is only needed for this optional helper. Desktop notification mirroring, remote actions, system idle detection and the GUI launcher are Windows-only. Bluetooth PAN has not been validated on Unix. To build on the target Mac or Linux machine, run sh scripts/build-unix.sh with the .NET 11 SDK.
+### 2. Windows (nessun SDK richiesto)
+Scarica uno dei pacchetti pronti da [GitHub Releases](https://github.com/paq1985/RePanel/releases) o dagli artefatti CI:
+- **Installer guidato (consigliato):** avvia **`RePanel-Setup.exe`** (installazione per utente senza privilegi di amministratore, collegamento nel Menu Start e disinstallazione pulita).
+- **Versione portatile (ZIP):** estrai `RePanel-1.0.0-rc.2-win-x64.zip` in una cartella e apri **`RePanel.exe`**.
 
-## Windows quick start
+Primo collegamento:
+1. Avvia **RePanel** sul PC, lascia selezionato **Wi-Fi casa · HTTPS** e premi **Avvia**.
+2. Al primo utilizzo segui la guida in 3 passaggi **Certificato telefono** per autorizzare `RePanel.crt` (vedi [GUIDA-WIFI.txt](GUIDA-WIFI.txt)).
+3. Premi **Collega dispositivo · QR** e inquadra il QR entro 90 secondi (oppure inserisci il PIN di 8 cifre entro 5 minuti).
 
-On an authorized computer, extract the portable release and open RePanel.exe. The launcher uses .NET Framework 4.8. The server runtime is bundled. Start locally with Apri sul PC and enter the one-time PIN within five minutes. Sessions expire after 24 hours. Stop the host to revoke all sessions. The default configuration is read-only and loopback only. These binaries are unsigned. Respect OS warnings and workplace policy.
+> **Nota:** le build preview non sono firmate digitalmente. Rispetta gli avvisi del sistema operativo e le policy aziendali.
 
-## Prova in italiano
+### 3. macOS e Linux
+Estrai l'archivio `.tar.gz` adatto al tuo processore (`osx-arm64`, `osx-x64`, `linux-x64`, `linux-arm64`) ed esegui nel Terminale:
 
-Per provare il pannello sul telefono basta aprire RePanel-Demo.html in un browser con JavaScript. Nessun accesso al PC o alle notifiche reali. Tocca + Avviso, apri il banner e prova i filtri. I dati sono simulati.
+```sh
+./Start-RePanel.command
+```
 
-Per un PC autorizzato estrai lo ZIP Windows. Avvia RePanel.exe, scegli Solo questo PC, premi Avvia e poi Apri sul PC. Inserisci il PIN monouso. Riduci a icona per lasciare acceso il server. Chiudendo la finestra scadono tutte le associazioni. Se SmartScreen blocca l’avvio su un PC gestito, rivolgiti all’IT. Nessun metodo di avvio sostituisce il permesso aziendale.
+Apri `http://127.0.0.1:8765` sul computer, oppure avvia con `--lan` dopo aver configurato un certificato HTTPS. Su **macOS 14+** è disponibile anche la preview separata [Mac Companion](mac/README.md).
 
-## HTTPS and pairing / Collegamento da telefono
+---
 
-External access requires an HTTPS certificate trusted by the phone for the private IP. RePanel automatically checks the current user’s personal certificate store for server certificates with matching IP addresses and locally verifiable trust. A preconfigured REPANEL_PFX and REPANEL_PFX_PASSWORD take precedence. No certificate is installed on either device. Stop if your browser shows a certificate warning.
+## Guides & Features / Guide e funzionalità
 
-Il telefono apre il pannello nel browser. RePanel cerca nel deposito personale dell’utente sul PC un certificato server valido per l’IP privato, verificabile localmente. Se già configurati, REPANEL_PFX e REPANEL_PFX_PASSWORD hanno la precedenza. Anche il telefono deve riconoscere il certificato. In caso di avviso interrompi il collegamento. Sul PC aziendale usa solo dispositivi e reti approvati dall’IT.
+| Area | Guide |
+| --- | --- |
+| Home Wi-Fi & HTTPS certificate | [GUIDA-WIFI.txt](GUIDA-WIFI.txt) · [SETUP-EN.txt](SETUP-EN.txt) |
+| AI alerts, Studio, music & weather | [GUIDA-IA.txt](GUIDA-IA.txt) |
+| Bluetooth PAN (experimental) | [BLUETOOTH.md](BLUETOOTH.md) |
+| Windows desktop notifications (experimental) | [NOTIFICHE.md](NOTIFICHE.md) |
+| Mac Companion (macOS 14+) | [mac/README.md](mac/README.md) |
 
-## Scope
+### Security & Privacy Model
+- **Loopback HTTP, Remote HTTPS:** Remote access refuses plain HTTP. RePanel checks `REPANEL_PFX` first, then the user's personal certificate store, or generates a disposable 90-day per-IP CA on Windows Home Wi-Fi (the CA signing key is never stored on disk).
+- **Sessions:** One-time 8-digit PIN (5 min), one-time QR ticket (90 s), `HttpOnly` + `SameSite=Strict` cookies, 24-hour expiry, instant revocation on stop or **Disconnect all**.
+- **Optional controls:** Media/volume controls (`--media`), predefined PC commands (`--controls`), desktop window/power actions (`--desktop-actions`), and approved app launching (`--apps`, up to 100 local paths in `applications.txt`) are explicit opt-ins. Keep them off on shared or managed machines.
+- **Optional weather:** When enabled in Studio, the host queries [Open-Meteo](https://open-meteo.com/) using a chosen city or coordinates rounded to 2 decimal places (15-minute in-memory cache). When disabled, no weather requests are made.
 
-- [Bluetooth PAN](BLUETOOTH.md) and [Windows notification listener](NOTIFICHE.md) are experimental. The listener is optional, requires an authorized development setup and explicit Windows permission. Previews are off by default. All paired clients see the same feed. Only the last 30 entries are kept in memory.
-- Keep the dashboard visible. No background push. Dismissing an item only changes the current page.
-- Commands are disabled by default. On a personally controlled machine, the server option --controls enables predefined commands for every paired client. No per-user permissions.
-- Windows GUI, native toast delivery, hardware metrics and a physical PAN link still require Windows validation. No enterprise certification or code signing.
+---
 
-## Build and test
+## Build & Test from Source (Developers)
 
-Use .NET 11 SDK, Python 3.12 and Node.js. From the repository root run
+Requirements: **.NET 11 SDK**, **Python 3.12+**, **Node.js**, and (.NET Framework 4.8 targeting pack + Inno Setup 6 on Windows for the launcher and installer).
 
-    dotnet publish src/RePanel.Host -c Release -p:UseAppHost=false -o app
-    python scripts/demo.py
-    python -m pip install playwright websockets
-    python -m playwright install chromium
-    python tests/demo.py
-    python tests/api.py
-    python tests/launcher.py
-    python tests/smoke.py
+```powershell
+# Core unit, JS, and bridge checks
+dotnet run --project tests/Pairing -c Release
+Get-ChildItem tests -Filter *.js | ForEach-Object { node $_.FullName; if ($LASTEXITCODE) { throw $_.Name } }
+python tests/task_bridge.py
 
-Set TEST_SIGNALR=1 to test the WebSocket handshake. Run tests/no_pan.py only without an active PAN. Run Build-Windows.cmd on Windows in a clean checkout, then python tests/portable.py. The launcher starts app/RePanel.exe. Keep the whole portable directory together.
+# Regenerate offline demo after client changes
+python scripts/demo.py
 
-MIT. See LICENSE. Report security issues privately using GitHub security advisories if enabled. Never include a PIN, notification key, certificate or real notification content in a report.
+# Build Windows portable package and installer
+.\Build-Windows.cmd
+python tests/portable.py
+iscc installer\RePanel.iss
+```
 
-## Studio • release candidate
+On macOS or Linux, build a self-contained bundle with:
 
-Open Studio to choose Work, Gaming, Media, Development or Relax. Edit shows drag handles, move buttons and a full-width toggle. Each profile saves the widget order and width in browser storage when available. Swipe horizontally outside cards and controls to change pages. Hold the lock overlay for 1.1 seconds to unlock. The brightness control dims the page only. Wake lock, output selection and audio playback depend on browser support and permissions.
+```sh
+sh scripts/build-unix.sh
+```
 
-In Notifications swipe a card left to hide it, hold it to pin it, or use the buttons. Priority apps sort first after pinned cards. Do not disturb suppresses new banners and sounds while keeping the feed. A pin cannot extend the server's 30-item history. Read and pinned states reset on reload. Built-in sound preferences persist when browser storage is available. Local audio stays on the client. Embedded cover support is limited to common MP3 ID3 APIC frames. The output picker controls the local player. On Windows, the output button opens Sound settings for manual selection.
+See [`.github/workflows/check.yml`](.github/workflows/check.yml) for the full Playwright, SignalR, and cross-platform CI matrix.
 
-## Prova rapida
+---
 
-Apri RePanel-Demo.html e scegli Studio. Tocca Modifica per riordinare i widget con la maniglia o le frecce e cambiare larghezza con ↔. Il calendario è un selettore di data locale. Il timer offre intervalli di lavoro e pausa selezionabili. Tocca il drago o genera un avviso. I temi animati sono visibili nella testata Notifiche. Tocca l’acquario per spostare i pesci. Il telecomando musicale invia i tasti multimediali al PC. I suoni personalizzati degli avvisi restano locali.
+## License
 
-Le azioni Windows sono opzionali e sperimentali. Con --controls tutti i dispositivi associati possono inviare comandi multimediali, aprire impostazioni audio, Teams e Outlook tramite protocolli fissi, Calcolatrice ed Esplora file. L’apertura dipende dalle app registrate e non apre il singolo messaggio. Il tempo di inattività misura l’ultimo input della sessione Windows. Nessuna registrazione dei tasti. Il pet reagisce alla CPU alta e agli avvisi, e dorme dopo tre minuti senza input. Nella demo i valori del PC sono simulati. Prima di usare dati reali verifica in locale gli avvisi, il collegamento HTTPS e i permessi di Windows.
-
-## Wireless preview · Anteprima wireless
-
-Open the local PC page over loopback before pairing. In LAN or Bluetooth PAN mode the pairing page shows one offline QR per eligible HTTPS address. Scan the matching address and enter the one-time PIN separately. The certificate requirements above still apply.
-
-On a trusted personal PC, opt in with `--controls` for multimedia keys. macOS uses Music and system volume through osascript. Linux looks for playerctl and pactl in /usr/bin. Automation permissions, compatible players and an active desktop session may be required. On Windows only, adding `--desktop-actions` also grants **every paired client** access to list visible applications and request window closure, locking, sleep or shutdown. Confirmation is in the client UI. A custom client can skip that prompt. Keep these options off on shared or managed machines. Save open documents first.
-
-Studio stores appointments locally in browser storage, separately from any PC calendar. A background image lasts for the current page session. Network rates aggregate active interfaces and can include virtual adapters. Temperature and GPU readings currently require compatible Linux hwmon and DRM drivers. Missing values appear as a dash.
-
-On the computer, use Python 3 and `python scripts/task.py Codex "Demo" -- python --version` from the source directory to test task notifications. Enter the local notification key shown by the host. Replace the sample command with the actual local executable and arguments. Supported labels are Codex, Claude and AgenteV6. Only commands launched through this wrapper report status. Use a non-sensitive label. The dashboard derives status from the latest 30 notifications. An interrupted wrapper may leave a stale running state.
-
-### Italiano
-
-Apri la pagina locale sul PC prima di associarlo. In modalità LAN o Bluetooth PAN, scansiona il QR dell’indirizzo HTTPS corretto, poi inserisci il PIN monouso. Il QR viene generato sul PC e non contiene il PIN. Rimane necessario il certificato attendibile.
-
-Sul PC personale, `--controls` abilita i comandi multimediali. macOS usa Musica e il volume di sistema, Linux cerca playerctl e pactl in /usr/bin. Su Windows aggiungere anche `--desktop-actions` permette **a tutti i dispositivi associati** di vedere le app con finestra e richiedere chiusura, blocco, sospensione o spegnimento. Il pannello chiede conferma, ma un client diverso può ometterla. Salva il lavoro e mantieni disattivate queste opzioni sui PC aziendali o condivisi.
-
-In Studio scegli Sviluppo o Relax. L’agenda è salvata nel browser, separata dai calendari del PC. Lo sfondo dura per la sessione della pagina. Il traffico somma le interfacce attive, anche virtuali. Temperatura CPU e carico GPU richiedono driver Linux compatibili. Il trattino indica un dato assente.
-
-Per provare gli avvisi IA usa Python 3 sul PC dalla cartella dei sorgenti. Esegui `python scripts/task.py Codex "Prova" -- python --version` e inserisci la chiave locale mostrata dal server. Sostituisci il comando dopo i due trattini con quello desiderato. Codex, Claude e AgenteV6 sono etichette selezionabili. Solo i lavori avviati con questo script inviano lo stato. Scegli un titolo privo di dati riservati. Lo stato dipende dagli ultimi 30 avvisi e può restare in corso se interrompi lo script.
-
-## App · Applicazioni
-
-Windows — A server fermo, premi **Scegli app…** nel launcher e seleziona i collegamenti del menu Start o i file .exe desiderati. Usa Ctrl per selezionarne diversi. Verifica le destinazioni dei collegamenti e attiva **Avvio app dai dispositivi associati** prima di premere **Avvia**. Sul telefono apri **App**, cerca il programma e toccalo per avviarlo sul PC. Per revocare l’accesso ferma il server, deseleziona la casella e riavvia. Tutti i dispositivi associati possono aprire i programmi scelti. Abilita solo programmi e collegamenti fidati.
-
-Da terminale usa l’opzione separata `--apps`. Il server legge all’avvio fino a 100 percorsi assoluti locali, uno per riga in `RePanel/applications.txt` nella cartella dati dell’utente. Windows usa %LOCALAPPDATA% (file .exe o .lnk), Linux usa $XDG_DATA_HOME o ~/.local/share (eseguibili), macOS usa ~/Library/Application Support (cartelle .app). La demo simula l’avvio.
-
-Windows — Before starting the server, use **Scegli app…** to select trusted Start menu shortcuts or executables. Enable **Avvio app dai dispositivi associati**, start the server, then open **Apps** on the phone. All paired devices can launch approved apps. Stop the server to change permissions. For command-line use, pass `--apps` and place up to 100 absolute paths, one per line, in RePanel/applications.txt under the user’s LocalApplicationData folder. Use Windows .exe or .lnk files, Linux executables or macOS .app bundles. Restart to reload. The demo only simulates launches.
-
-
-## Guided wireless setup / Collegamento guidato
-
-Windows — Choose Wi-Fi or an already connected Bluetooth PAN before pressing Avvia. RePanel selects an eligible certificate automatically. The phone needs only its camera and browser. Scan the private QR opened by the Windows launcher and tap the link within 90 seconds. Anyone with this QR can pair. Keep it private. A new QR or PIN invalidates the previous one. The manual PIN remains an alternative for five minutes. For multiple addresses, choose another address in the launcher and press Collega dispositivo. Disconnetti tutti revokes every session. Restarting the host also clears sessions.
-
-Windows — Prima di premere Avvia scegli Wi-Fi o una rete Bluetooth PAN già collegata. Il programma seleziona il certificato automaticamente, se disponibile. Sul telefono bastano fotocamera e browser. Inquadra il QR privato aperto dal launcher Windows e apri il link entro 90 secondi. Chiunque abbia il QR può associarsi. Non condividerlo. Un nuovo QR o PIN invalida quello precedente. Il PIN manuale resta disponibile come alternativa per cinque minuti. Se ci sono più reti, cambia indirizzo nel launcher e premi Collega dispositivo. Disconnetti tutti revoca tutte le sessioni. Per una prova senza certificato scegli Solo questo PC.
+MIT — see [LICENSE](LICENSE). Report security issues privately using GitHub Security Advisories and never include PINs, notification keys, certificates, or real notification contents.

@@ -1,0 +1,47 @@
+name: Mac Companion
+on:
+  push:
+    branches: [mac-companion]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, macos-26-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '11.0.x'
+      - run: bash mac/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Companion-${{ matrix.os }}
+          path: |
+            *.zip
+            *.sha256
+  publish:
+    needs: mac
+    if: github.event_name == 'push' && github.ref == 'refs/heads/mac-companion' && github.repository == 'paq1985/RePanel'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: Companion-*
+          merge-multiple: true
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat osx-arm64.sha256 osx-x64.sha256 > SHA256SUMS.txt
+          sha256sum --check SHA256SUMS.txt
+          gh release create mac-companion-v0.1.0 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "RePanel Mac Companion 0.1.0 · Preview" \
+            --notes "Menu bar app with bundled host for macOS 14+. Choose osx-arm64 for Apple Silicon or osx-x64 for Intel. Ad hoc signed, not notarized. Calendar and power alerts, plus optional Microsoft 365 polling with your own approved Entra public client. No system-wide notification capture. Microsoft and Calendar access require testing with real accounts and permissions. [Setup and privacy](https://github.com/paq1985/RePanel/blob/mac-companion-v0.1.0/mac/README.md)" \
+            RePanel-Companion-osx-arm64.zip RePanel-Companion-osx-x64.zip SHA256SUMS.txt

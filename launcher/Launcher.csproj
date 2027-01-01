@@ -2,8 +2,14 @@
 <PropertyGroup>
 <TargetFramework>net48</TargetFramework>
 <OutputType>WinExe</OutputType>
+<UseWPF>true</UseWPF>
 <UseWindowsForms>true</UseWindowsForms>
 <ApplicationIcon>RePanel.ico</ApplicationIcon>
 <AssemblyName>RePanel</AssemblyName>
 </PropertyGroup>
+<ItemGroup>
+  <Reference Include="UIAutomationClient" />
+  <Reference Include="UIAutomationTypes" />
+  <Reference Include="WindowsBase" />
+</ItemGroup>
 </Project>

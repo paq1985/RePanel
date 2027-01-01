@@ -1,6 +1,10 @@
 @echo off
 cd /d "%~dp0"
-echo Bluetooth PAN - prima collega il PC al tethering Bluetooth. HTTPS richiesto.
+echo Bluetooth PAN - Use RePanel.exe for guided setup / Usa RePanel.exe per la guida.
+if exist "RePanel.exe" (
+  start "" "RePanel.exe" --pan
+  exit /b 0
+)
 if exist "app\RePanel.exe" (
   app\RePanel.exe --bluetooth
 ) else if exist "runtime\dotnet.exe" (

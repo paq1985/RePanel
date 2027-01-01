@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/RePanel.Host/PairingStore.cs" Link="PairingStore.cs"/>
+    <Compile Include="../../src/RePanel.Host/BrowserHttps.cs" Link="BrowserHttps.cs"/>
+    <Compile Include="../../src/RePanel.Host/HomeTls.cs" Link="HomeTls.cs"/>
+    <Compile Include="../../src/RePanel.Host/NotificationStore.cs" Link="NotificationStore.cs"/>
+    <Compile Include="../../src/RePanel.Host/AiEvent.cs" Link="AiEvent.cs"/>
+
+    <Compile Include="../../src/RePanel.Host/AgentSetup.cs" Link="AgentSetup.cs"/>
+    <Compile Include="../../launcher/BrowserState.cs" Link="BrowserState.cs"/>
+  </ItemGroup>
+</Project>

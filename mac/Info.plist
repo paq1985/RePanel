@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+<key>CFBundleName</key><string>RePanel Companion</string>
+<key>CFBundleExecutable</key><string>Companion</string>
+<key>CFBundleIdentifier</key><string>org.repanel.companion</string>
+<key>CFBundleShortVersionString</key><string>0.1.0</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>LSMinimumSystemVersion</key><string>14.0</string>
+<key>LSUIElement</key><true/>
+<key>NSCalendarsFullAccessUsageDescription</key><string>Controlla gli orari dei prossimi eventi e invia promemoria generici ai pannelli associati. / Read upcoming event times for generic reminders on paired panels.</string>
+<key>NSLocalNetworkUsageDescription</key><string>Collega i pannelli autorizzati sulla rete locale. / Connect authorized panels on the local network.</string>
+</dict></plist>

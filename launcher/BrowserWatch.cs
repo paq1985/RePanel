@@ -1,0 +1,44 @@
+using System;
+using System.Diagnostics;
+using System.Runtime.InteropServices;
+using System.Windows.Automation;
+
+internal static class BrowserWatch {
+    [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
+    [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr handle,out uint pid);
+    static Condition AnyName(params string[] labels){
+        return new OrCondition(Array.ConvertAll<string,Condition>(labels,x=>new PropertyCondition(AutomationElement.NameProperty,x)));
+    }
+    static string Origin(AutomationElement root){
+        var field=root.FindFirst(TreeScope.Descendants,new AndCondition(
+            new PropertyCondition(AutomationElement.ControlTypeProperty,ControlType.Edit),
+            new OrCondition(new PropertyCondition(AutomationElement.ClassNameProperty,"OmniboxViewViews"),
+                new PropertyCondition(AutomationElement.AutomationIdProperty,"addressEditBox"),
+                AnyName("Address and search bar","Barra degli indirizzi e di ricerca","Search or enter web address","Cerca o immetti indirizzo Web"))));
+        object pattern;
+        if(field==null || field.Current.HasKeyboardFocus || !field.TryGetCurrentPattern(ValuePattern.Pattern,out pattern))return "";
+        return BrowserState.Site(((ValuePattern)pattern).Current.Value);
+    }
+    internal static Tuple<string,bool> Read(bool chat,bool claude){
+        var hwnd=GetForegroundWindow();
+        uint pid;
+        if(hwnd==IntPtr.Zero || GetWindowThreadProcessId(hwnd,out pid)==0)return null;
+        using(var process=Process.GetProcessById((int)pid)){
+            var name=process.ProcessName.ToLowerInvariant();
+            if(name!="chrome" && name!="msedge")return null;
+        }
+        var root=AutomationElement.FromHandle(hwnd);
+        var site=Origin(root);
+        if(!((chat&&site=="ChatGPT")||(claude&&site=="Claude")))return null;
+        var doc=root.FindFirst(TreeScope.Descendants,new AndCondition(
+            new PropertyCondition(AutomationElement.ControlTypeProperty,ControlType.Document),
+            new PropertyCondition(AutomationElement.IsOffscreenProperty,false)));
+        if(doc==null)return null;
+        var button=doc.FindFirst(TreeScope.Descendants,new AndCondition(
+            new PropertyCondition(AutomationElement.ControlTypeProperty,ControlType.Button),
+            new PropertyCondition(AutomationElement.IsOffscreenProperty,false),
+            AnyName("Stop generating","Stop streaming","Stop response","Stop generating response","Interrompi generazione","Interrompi la generazione","Interrompi risposta","Interrompi la risposta","Interrompi streaming","Stop","Interrompi")));
+        if(GetForegroundWindow()!=hwnd || Origin(root)!=site)return null;
+        return Tuple.Create(site,button!=null);
+    }
+}

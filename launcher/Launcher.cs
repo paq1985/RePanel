@@ -1,5 +1,8 @@
 using System;
 using System.IO;
+using System.Net.NetworkInformation;
+using System.Net.Sockets;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Diagnostics;
 using System.Windows.Forms;
@@ -7,12 +10,17 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using System.Reflection;
 
-class Launcher : Form {
+partial class Launcher : Form {
     static readonly string root=AppDomain.CurrentDomain.BaseDirectory;
     static readonly Color mint=Color.FromArgb(85,226,196), dark=Color.FromArgb(16,24,32);
     readonly ComboBox addresses=new ComboBox(), mode=new ComboBox();
     readonly NotifyIcon tray=new NotifyIcon();
-    Label state,code;
+    Label state,code,caption;
+    Button certificate;
+    readonly CheckBox media=new CheckBox();
+    string fingerprint="",homeIp="";
+    Button chooseApps,qr,revoke;
+    readonly CheckBox allowApps=new CheckBox();
     Button toggle,renew,open,copy;
     Process host;
     string secret="",error="";
@@ -21,9 +29,12 @@ class Launcher : Form {
     readonly System.Windows.Forms.Timer clock=new System.Windows.Forms.Timer{Interval=1000};
     [STAThread] static void Main(){
         using(var mutex=new Mutex(true,@"Local\RePanelDesktopLauncher",out bool owns)){
-            if(!owns){MessageBox.Show("RePanel è già aperto. Cerca l'icona accanto all'orologio.","RePanel");return;}
+            if(!owns){MessageBox.Show(T("RePanel è già aperto. Cerca l'icona accanto all'orologio.","RePanel is already running. Check the system tray."),"RePanel");return;}
             Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new Launcher());
+            do {
+                switchLanguage=false;
+                using(var window=new Launcher())Application.Run(window);
+            } while(switchLanguage);
         }
     }
     Label TextAt(string s,int y,int size,Color color,int height=30){
@@ -43,78 +54,244 @@ class Launcher : Form {
     Launcher(){
         Text="RePanel"; Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         Font=new Font("Segoe UI",10);BackColor=dark;ForeColor=Color.White;
-        AutoScaleMode=AutoScaleMode.None;ClientSize=new Size(530,478);StartPosition=FormStartPosition.CenterScreen;
+        AutoScaleMode=AutoScaleMode.None;ClientSize=new Size(530,580);StartPosition=FormStartPosition.CenterScreen;
         FormBorderStyle=FormBorderStyle.FixedSingle;MaximizeBox=false;
         TextAt("RePanel",14,22,mint,46);
+        language=ActionAt(T("English","Italiano"),370,14,135,ChangeLanguage);
+        language.BringToFront();
         state=TextAt("",65,10,Color.White,42);
-        Combo(mode,115,300);mode.Items.AddRange(new object[]{"Wi-Fi / rete locale","Bluetooth PAN","Solo questo PC"});mode.SelectedIndex=2;
-        toggle=ActionAt("Avvia",340,110,165,()=>{if(host==null)StartHost();else StopHost();},true);
-        TextAt("Indirizzo da aprire nel browser",171,10,mint);
+        Combo(mode,115,300);mode.Items.AddRange(new object[]{T("Wi-Fi casa · HTTPS","Home Wi-Fi · HTTPS"),"Bluetooth PAN",T("Solo questo PC","This PC only"),T("Wi-Fi · certificato esistente","Wi-Fi · existing certificate")});mode.SelectedIndex=Array.IndexOf(Environment.GetCommandLineArgs(),"--pan")>=0?1:0;
+        toggle=ActionAt(T("Avvia","Start"),340,110,165,()=>{if(host==null)StartHost();else StopHost();},true);
+        caption=TextAt(T("Indirizzo HTTPS per il telefono","HTTPS address for your phone"),171,10,mint);
         Combo(addresses,200,480);
         code=TextAt("",244,21,Color.White,48);
-        renew=ActionAt("Nuovo PIN",340,246,165,()=>host.StandardInput.WriteLine("pair"));
-        open=ActionAt("Apri sul PC",25,310,148,()=>Process.Start("http://127.0.0.1:8765/"));
-        copy=ActionAt("Copia chiave avvisi",183,310,165,()=>{
-            if(MessageBox.Show("La chiave privata verrà copiata negli appunti. Usala solo nel monitor RePanel. Continuare?","RePanel",MessageBoxButtons.YesNo)==DialogResult.Yes)Clipboard.SetText(secret);
+        renew=ActionAt(T("Nuovo PIN","New PIN"),340,246,165,()=>host.StandardInput.WriteLine("pair"));
+        open=ActionAt(T("Apri sul PC","Open on PC"),25,310,148,()=>Process.Start("http://127.0.0.1:8765/?lang="+T("it","en")));
+        copy=ActionAt(T("Copia chiave avvisi","Copy alert key"),183,310,165,()=>{
+            if(MessageBox.Show(T("La chiave privata verrà copiata negli appunti. Usala solo nel monitor RePanel. Continuare?","The private key will be copied to the clipboard. Only use it in the RePanel listener. Continue?"),"RePanel",MessageBoxButtons.YesNo)==DialogResult.Yes)Clipboard.SetText(secret);
         });
-        ActionAt("Icona desktop",358,310,147,Shortcut);
-        TextAt("Rete esterna solo con HTTPS. Sola lettura. Per cambiare rete premi Ferma. Riduci a icona per tenere attivo il pannello.",370,10,Color.LightGray,65);
-        TextAt("Chiudi la finestra per arrestare RePanel.",437,9,mint);
+        ActionAt(T("Avvisi IA","AI alerts"),358,310,147,ShowAi,true);
+        ActionAt(T("Icona desktop","Shortcut"),25,530,145,Shortcut);
+        chooseApps=ActionAt(T("Scegli app…","Choose apps…"),25,365,148,ChooseApps);
+        allowApps.Text=T("Avvio app dai dispositivi associati","Allow paired devices to launch apps");
+        allowApps.SetBounds(183,365,320,40);Controls.Add(allowApps);
+        media.SetBounds(225,420,290,40);media.Checked=true;
+        media.Text=T("Controllo musica e volume PC","PC music and volume controls");Controls.Add(media);
+        certificate=ActionAt(T("Certificato telefono","Certificate setup"),25,420,190,ShowCertificate);
+        aiNote=TextAt("",532,9,Color.LightGray,44);
+        aiNote.SetBounds(181,531,325,45);
+        InitAi();
+        qr=ActionAt(T("Collega dispositivo · QR","Connect device · QR"),25,475,245,ShowQR,true);
+        revoke=ActionAt(T("Disconnetti tutti","Disconnect all"),280,475,225,()=>{
+            if(MessageBox.Show(T("Revocare tutti gli accessi e generare un nuovo PIN?","Revoke all sessions and generate a new PIN?"),"RePanel",MessageBoxButtons.YesNo)==DialogResult.Yes)host.StandardInput.WriteLine("revoke");
+        });
+
         tray.Icon=Icon;tray.Text="RePanel";tray.DoubleClick+=(s,e)=>Restore();
-        var menu=new ContextMenuStrip();menu.Items.Add("Apri RePanel",null,(s,e)=>Restore());menu.Items.Add("Esci",null,(s,e)=>Close());tray.ContextMenuStrip=menu;
+        var menu=new ContextMenuStrip();menu.Items.Add(T("Apri RePanel","Open RePanel"),null,(s,e)=>Restore());menu.Items.Add(T("Esci","Exit"),null,(s,e)=>Close());tray.ContextMenuStrip=menu;
         Resize+=(s,e)=>{if(WindowState==FormWindowState.Minimized){tray.Visible=true;Hide();}};
-        FormClosing+=(s,e)=>{clock.Stop();StopHost();tray.Dispose();};
-        clock.Tick+=(s,e)=>{if(ready && DateTime.UtcNow>=expiry)code.Text="PIN scaduto";};clock.Start();
-        Shown+=(s,e)=>StartHost();
+        FormClosing+=(s,e)=>{aiClock.Stop();clock.Stop();StopHost();tray.Dispose();};
+        clock.Tick+=(s,e)=>{if(ready && code.Tag!=null && DateTime.UtcNow>=expiry)code.Text=T("PIN scaduto","PIN expired");};clock.Start();
+        mode.SelectedIndexChanged+=(s,e)=>Guide();
+        Shown+=(s,e)=>{RefreshUI();Guide();};
     }
     void Restore(){Show();WindowState=FormWindowState.Normal;Activate();tray.Visible=false;}
     void Shortcut(){
         var path=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),"RePanel.lnk");
-        if(File.Exists(path)&&MessageBox.Show("Sostituire il collegamento RePanel?","RePanel",MessageBoxButtons.YesNo)!=DialogResult.Yes)return;
+        if(File.Exists(path)&&MessageBox.Show(T("Sostituire il collegamento RePanel?","Replace the RePanel shortcut?"),"RePanel",MessageBoxButtons.YesNo)!=DialogResult.Yes)return;
         var shell=Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"));
         var link=shell.GetType().InvokeMember("CreateShortcut",BindingFlags.InvokeMethod,null,shell,new object[]{path});
         link.GetType().InvokeMember("TargetPath",BindingFlags.SetProperty,null,link,new object[]{Application.ExecutablePath});
         link.GetType().InvokeMember("Save",BindingFlags.InvokeMethod,null,link,null);
-        MessageBox.Show("Collegamento creato. Mantieni la cartella nella posizione attuale.","RePanel");
+        MessageBox.Show(T("Collegamento creato. Mantieni la cartella nella posizione attuale.","Shortcut created. Keep this folder in its current location."),"RePanel");
+    }
+    [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential,CharSet=System.Runtime.InteropServices.CharSet.Unicode)]
+    struct ShellInfo {
+        public IntPtr Icon;
+        public int Index;
+        public uint Attributes;
+        [System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.ByValTStr,SizeConst=260)] public string Name;
+        [System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.ByValTStr,SizeConst=80)] public string Type;
+    }
+    [System.Runtime.InteropServices.DllImport("shell32.dll",CharSet=System.Runtime.InteropServices.CharSet.Unicode)]
+    static extern IntPtr SHGetFileInfo(string path,uint attributes,out ShellInfo info,uint size,uint flags);
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    static extern bool DestroyIcon(IntPtr icon);
+    static void SaveIcon(string dir,string path){
+        try {
+            ShellInfo info;
+            if(SHGetFileInfo(path,0,out info,(uint)System.Runtime.InteropServices.Marshal.SizeOf(typeof(ShellInfo)),0x100)==IntPtr.Zero || info.Icon==IntPtr.Zero)return;
+            try {
+                using(var hash=System.Security.Cryptography.SHA256.Create())
+                using(var icon=System.Drawing.Icon.FromHandle(info.Icon))
+                using(var bitmap=icon.ToBitmap()){
+                    var key=BitConverter.ToString(hash.ComputeHash(System.Text.Encoding.UTF8.GetBytes(path))).Replace("-","");
+                    Directory.CreateDirectory(dir);
+                    bitmap.Save(Path.Combine(dir,key+".png"),System.Drawing.Imaging.ImageFormat.Png);
+                }
+            } finally {DestroyIcon(info.Icon);}
+        } catch(Exception e) when(e is IOException || e is UnauthorizedAccessException || e is ArgumentException || e is System.Runtime.InteropServices.ExternalException){}
+    }
+    void ChooseApps(){
+        using(var picker=new OpenFileDialog()){
+            picker.Title=T("Seleziona le app autorizzate (Ctrl per più app)","Select allowed apps (Ctrl for multiple apps)");
+            picker.InitialDirectory=Environment.GetFolderPath(Environment.SpecialFolder.CommonPrograms);
+            picker.Multiselect=true;picker.DereferenceLinks=false;
+            picker.Filter=T("Programmi e collegamenti|*.exe;*.lnk","Programs and shortcuts|*.exe;*.lnk");
+            if(picker.ShowDialog(this)!=DialogResult.OK)return;
+            var dir=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"RePanel");
+            var file=Path.Combine(dir,"applications.txt");
+            var list=new System.Collections.Generic.List<string>();
+            if(File.Exists(file)){
+                var answer=MessageBox.Show(T("Aggiungere alla lista esistente? Scegli No per sostituirla.","Add to the existing list? Choose No to replace it."),"RePanel",MessageBoxButtons.YesNoCancel);
+                if(answer==DialogResult.Cancel)return;
+                if(answer==DialogResult.Yes)list.AddRange(File.ReadAllLines(file));
+            }
+            foreach(var path in picker.FileNames)if(!list.Contains(path))list.Add(path);
+            if(list.Count>100){MessageBox.Show(T("Massimo 100 programmi.","Maximum of 100 programs."));return;}
+            if(MessageBox.Show("Consenti l'avvio di questi programmi? Verifica anche le destinazioni dei collegamenti.\n\n"+string.Join("\n",list),"RePanel",MessageBoxButtons.OKCancel)!=DialogResult.OK)return;
+            Directory.CreateDirectory(dir);File.WriteAllLines(file,list);
+            foreach(var path in picker.FileNames)SaveIcon(Path.Combine(dir,"icons"),path);
+            allowApps.Checked=true;
+        }
+    }
+    void ShowCertificate(){
+        if(!ready || fingerprint.Length!=64 || homeIp.Length==0)return;
+        var path=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"RePanel","Home",homeIp,"RePanel.crt");
+        using(var sha=System.Security.Cryptography.SHA256.Create()){
+            if(BitConverter.ToString(sha.ComputeHash(File.ReadAllBytes(path))).Replace("-","")!=fingerprint){
+                MessageBox.Show(T("Il certificato è cambiato. Ferma e riavvia RePanel.","Certificate changed. Stop and restart RePanel."));return;
+            }
+        }
+        using(var setup=new CertificateGuide(path,fingerprint,homeIp)){
+            if(setup.ShowDialog(this)==DialogResult.OK && ready)ShowQR();
+        }
+    }
+    string SelectHomeIp(){
+        var choices=new List<Tuple<int,string,string>>();
+        foreach(var n in NetworkInterface.GetAllNetworkInterfaces()){
+            if(n.OperationalStatus!=OperationalStatus.Up)continue;
+            if((n.Name+" "+n.Description).IndexOf("Bluetooth",StringComparison.OrdinalIgnoreCase)>=0 ||
+                n.Description.IndexOf("BTHPAN",StringComparison.OrdinalIgnoreCase)>=0)continue;
+            if(n.NetworkInterfaceType!=NetworkInterfaceType.Wireless80211 && n.NetworkInterfaceType!=NetworkInterfaceType.Ethernet)continue;
+            if(Regex.IsMatch(n.Name+" "+n.Description,@"vEthernet|Hyper-V|WSL|Virtual|VMware|VPN|WireGuard|Tailscale|ZeroTier|Tunnel|TAP-Windows|Docker|Hamachi|Wintun",RegexOptions.IgnoreCase))continue;
+            var props=n.GetIPProperties();
+            foreach(var u in props.UnicastAddresses){
+                if(u.Address.AddressFamily!=AddressFamily.InterNetwork)continue;
+                var b=u.Address.GetAddressBytes();
+                if(b[0]==10 || (b[0]==192 && b[1]==168) || (b[0]==172 && b[1]>=16 && b[1]<=31))
+                {
+                    bool gateway=false;
+                    foreach(var g in props.GatewayAddresses){
+                        if(g.Address.AddressFamily!=AddressFamily.InterNetwork || g.Address.Equals(System.Net.IPAddress.Any) || u.IPv4Mask==null)continue;
+                        var m=u.IPv4Mask.GetAddressBytes();var gb=g.Address.GetAddressBytes();
+                        bool same=true;for(int j=0;j<4;j++)if((gb[j]&m[j])!=(b[j]&m[j]))same=false;
+                        if(same)gateway=true;
+                    }
+                    choices.Add(Tuple.Create((gateway?0:2)+(n.NetworkInterfaceType==NetworkInterfaceType.Wireless80211?0:1),u.Address.ToString(),n.Name));
+                }
+            }
+        }
+        choices.Sort((x,y)=>x.Item1.CompareTo(y.Item1));
+        foreach(var item in choices){
+            var result=MessageBox.Show(T("Usare ","Use ")+item.Item3+" ("+item.Item2+T(") per il telefono? Scegli solo una rete domestica fidata. Se necessario RePanel creerà un certificato personale per 90 giorni. Nessuna CA sarà installata sul PC.",") for your phone? Only use a trusted home network. RePanel will create a certificate valid for 90 days if needed.")+(choices.Count>1?T(" Premi No per saltare questa rete."," Choose No to skip this network."):""),T("Wi-Fi casa","Home Wi-Fi"),MessageBoxButtons.YesNoCancel);
+            if(result==DialogResult.Yes)return item.Item2;
+            if(result==DialogResult.Cancel)return "";
+        }
+        return "";
+    }
+    void ShowQR(){
+        if(!ready||mode.SelectedIndex==2||addresses.SelectedItem==null)return;
+        var link=addresses.SelectedItem.ToString();
+        if(!link.StartsWith("https://",StringComparison.OrdinalIgnoreCase))return;
+        host.StandardInput.WriteLine("qr");
+    }
+    void Guide(){
+        if(host!=null)return;
+        caption.Text=mode.SelectedIndex==2?T("Solo PC · usa Apri sul PC qui sotto","PC only · choose Open on PC below"):T("Indirizzo HTTPS per il telefono","HTTPS address for your phone");
+        state.Text=new[]{T("Collega i dispositivi alla rete di casa e premi Avvia. Al primo uso autorizza il certificato sul telefono.","Connect both devices to your home network and press Start. Follow the certificate guide on first use."),T("1. Attiva il tethering Bluetooth e collega il PC alla rete PAN. Poi premi Avvia.","Enable Bluetooth tethering, join the PAN on the PC, then press Start."),T("1. Per collegare il telefono scegli Wi-Fi o Bluetooth. Per provare solo sul PC premi Avvia.","For mobile devices use Wi-Fi or Bluetooth. Press Start to test on this PC."),T("Usa un certificato già configurato per la rete locale.","Use a certificate already configured for your network.")}[mode.SelectedIndex];
     }
     void RefreshUI(){
-        toggle.Text=host==null?"Avvia":"Ferma";mode.Enabled=host==null;
+        language.Enabled=host==null;
+        revoke.Enabled=ready;
+        qr.Enabled=ready && mode.SelectedIndex!=2 && addresses.Items.Count>0 && addresses.Items[0].ToString().StartsWith("https://");
+        media.Enabled=chooseApps.Enabled=allowApps.Enabled=host==null;
+        toggle.Text=host==null?T("Avvia","Start"):T("Ferma","Stop");mode.Enabled=host==null;
         open.Enabled=renew.Enabled=ready;copy.Enabled=ready&&secret.Length==64;
-        addresses.Enabled=ready;
+        addresses.Enabled=ready && addresses.Items.Count>0;
+        certificate.Enabled=ready && fingerprint.Length==64;
     }
     void StopHost(){
-        var p=host;host=null;ready=false;secret="";addresses.Items.Clear();code.Text="";state.Text="Fermo. Scegli la connessione e premi Avvia.";RefreshUI();
+        ClearWatch();var p=host;host=null;ready=false;secret="";addresses.Items.Clear();code.Text="";state.Text=T("Fermo. Scegli la connessione e premi Avvia.","Stopped. Select a connection and press Start.");RefreshUI();
         if(p==null)return;
         try{p.StandardInput.Close();if(!p.WaitForExit(1700))p.Kill();}catch(InvalidOperationException){}finally{p.Dispose();}
     }
     void Line(Process p,string line){
         if(p!=host)return;
-        if(line==null){var reason=error;StopHost();state.Text=reason.Length>0?reason:"Avvio interrotto. Verifica che la porta 8765 sia libera e che lo ZIP sia estratto completamente.";return;}
-        if(line.Contains("HTTPS required")) error="Configura REPANEL_PFX per HTTPS. Vedi README.md.";
-        if(line.Contains("Bluetooth")&&line.Contains("riprova"))error="Collega il PC a una sola rete Bluetooth PAN e riprova. Vedi BLUETOOTH.md.";
-        if(line.Contains("On your tablet:") || (mode.SelectedIndex==2 && line.Contains("On this PC:"))){
+        if(line==null){var reason=error;StopHost();state.Text=reason.Length>0?reason:T("Avvio interrotto. Verifica che la porta 8765 sia libera e che lo ZIP sia estratto completamente.","Startup failed. Check port 8765 and extract the entire ZIP.");return;}
+        if(line.StartsWith("REPANEL_PAN_IP ")){
+            System.Net.IPAddress ip;
+            if(System.Net.IPAddress.TryParse(line.Substring(15),out ip) && ip.AddressFamily==AddressFamily.InterNetwork)homeIp=ip.ToString();
+            return;
+        }
+        if(Regex.IsMatch(line,@"^REPANEL_HOME [0-9A-F]{64}$")){fingerprint=line.Substring(13);return;}
+        if(Regex.IsMatch(line,@"^REPANEL_QR [0-9A-F]{48}$")){
+            try{
+                Process.Start("http://127.0.0.1:8765/?lang="+T("it","en")+"#connect-"+addresses.SelectedIndex+"-"+line.Substring(11));
+                state.Text=T("Inquadra il QR e apri il link entro 90 secondi. Il PIN è un’alternativa.","Scan and open the QR within 90 seconds or use the PIN.");
+            }catch(Exception){state.Text=T("Apri sul telefono l’indirizzo indicato e usa il PIN.","Open the address on your phone and enter the PIN.");}
+            return;
+        }
+        if(line=="REPANEL_PAIRED"){
+            code.Tag=null;code.Text=T("Collegato ✓","Connected ✓");state.Text=T("Dispositivo associato. Per aggiungerne un altro genera un nuovo PIN.","Paired. Generate a new PIN for another device.");return;
+        }
+        if(line.Contains("CryptographicException") || line.Contains("certificate password"))error=T("Certificato non valido o password errata. Verifica il file HTTPS e riprova.","Invalid certificate or password. Check your HTTPS file.");
+        if(line=="REPANEL_NO_NETWORK") error=T("Nessuna rete privata rilevata. Collega il PC alla rete del telefono e riprova.","No private network found. Connect the PC to the phone's network.");
+        if(line=="REPANEL_CERT_ERROR") error=T("Certificato HTTPS non accessibile. Chiedi assistenza IT o scegli Solo questo PC.","Cannot access the HTTPS certificate. Check permissions or use PC only.");
+        if(line.Contains("HTTPS required") && error.Length==0)error=T("Nessun certificato HTTPS valido per questa rete. Contatta l’IT o scegli Solo questo PC.","No valid certificate. Try Home Wi-Fi or PC only.");
+        if(line=="REPANEL_PAN_ERROR" || (line.Contains("Bluetooth")&&line.Contains("riprova")))error=T("Collega il PC a una sola rete Bluetooth PAN e riprova. Vedi BLUETOOTH.md.","Connect to one Bluetooth PAN and retry. Check the phone's tethering settings.");
+        if(mode.SelectedIndex!=2 && line.Contains("On your tablet: https://")){
             addresses.Items.Add(line.Substring(line.IndexOf("http")).Trim());addresses.SelectedIndex=0;
         }
         if(line.Contains("Local notification key:"))secret=line.Substring(line.LastIndexOf(' ')+1);
         var match=Regex.Match(line,@"single use\): (\d{8})");
         if(match.Success){code.Tag=match.Groups[1].Value;expiry=DateTime.UtcNow.AddMinutes(5);}
         if(line=="REPANEL_READY"){
-            ready=true;state.Text=addresses.Items.Count==0?"Attivo solo sul PC. Nessuna rete privata rilevata.":"Attivo   •   PIN monouso valido 5 minuti";
-            if(addresses.Items.Count==0){addresses.Items.Add("http://127.0.0.1:8765");addresses.SelectedIndex=0;}
+            ready=true;state.Text=addresses.Items.Count==0?T("Attivo solo sul PC. Nessuna rete privata rilevata.","PC only. No private network detected."):T("Attivo   •   PIN monouso valido 5 minuti","Running • One-time PIN valid for 5 minutes");
+
             RefreshUI();
+            if(certificate.Enabled){
+                state.Text=T("Primo accesso? Premi Certificato telefono. Se già autorizzato, premi Collega dispositivo · QR.","First time? Choose Certificate setup. Already trusted? Choose Connect device.");
+                if(!GuideSeen(fingerprint))BeginInvoke(new Action(()=>{if(host==p && certificate.Enabled)certificate.PerformClick();}));
+            }else if(qr.Enabled){
+                state.Text=T("Preparazione del QR monouso…","Preparing one-time QR…");
+                try{ShowQR();}catch(Exception){state.Text=T("Apri il browser sul PC e visita http://127.0.0.1:8765/#connect-0","Open http://127.0.0.1:8765/#connect-0 on this PC.");}
+            }else if(mode.SelectedIndex==2)state.Text=T("Solo su questo computer. Premi Apri sul PC. Per il telefono ferma e scegli Wi-Fi casa.","This computer only. Choose Open on PC. For your phone, stop and choose Home Wi-Fi.");
         }
-        if(ready && (match.Success||line=="REPANEL_READY"))code.Text="PIN   "+code.Tag;
+        if(ready && (match.Success||line=="REPANEL_READY")){
+            code.Text="PIN   "+code.Tag;
+            if(match.Success)state.Text=T("Nuovo PIN monouso pronto. È valido per 5 minuti.","New one-time PIN ready. Valid for 5 minutes.");
+        }
     }
     void StartHost(){
-        error="";code.Tag=null;state.Text="Avvio in corso…";
-        if(mode.SelectedIndex!=2 && !File.Exists(Environment.GetEnvironmentVariable("REPANEL_PFX"))){state.Text="Rete esterna: certificato HTTPS richiesto. Vedi README.md.";return;}
-        var args=new[]{"--lan","--bluetooth",""}[mode.SelectedIndex];
-        var p=new Process();host=p;
-        p.StartInfo=new ProcessStartInfo(Path.Combine(root,@"runtime\dotnet.exe"),"app\\RePanel.dll --launcher "+args){
+        error="";code.Tag=null;state.Text=T("Avvio in corso…","Starting…");
+        fingerprint="";homeIp="";
+        var args=new[]{"--lan","--bluetooth --home-pan","","--lan"}[mode.SelectedIndex];
+        if(mode.SelectedIndex==0){
+            homeIp=SelectHomeIp();
+            if(homeIp.Length==0){state.Text=T("Nessuna rete privata selezionata. Controlla il Wi-Fi e riprova.","No private network selected. Check Wi-Fi and retry.");return;}
+            args+=" --home-ip="+homeIp;
+        }
+        if(media.Checked)args+=" --media";
+        if(allowApps.Checked)args+=" --apps";
+        var p=new Process();
+        string app=Path.Combine(root,@"app\RePanel.exe");
+        p.StartInfo=new ProcessStartInfo(app,"--launcher "+args){
             WorkingDirectory=root,UseShellExecute=false,CreateNoWindow=true,RedirectStandardInput=true,RedirectStandardOutput=true,RedirectStandardError=true};
+        
+        host=p;
         p.OutputDataReceived+=(s,e)=>{try{BeginInvoke(new Action(()=>Line(p,e.Data)));}catch(InvalidOperationException){}};
         p.ErrorDataReceived+=(s,e)=>{if(e.Data!=null)try{BeginInvoke(new Action(()=>Line(p,e.Data)));}catch(InvalidOperationException){}};
         try{p.Start();p.BeginOutputReadLine();p.BeginErrorReadLine();RefreshUI();}
-        catch(Exception){StopHost();state.Text="Estrai tutto lo ZIP in una cartella prima di avviare RePanel.";}
+        catch(Exception){StopHost();state.Text=T("Estrai tutto lo ZIP in una cartella prima di avviare RePanel.","Extract the entire ZIP before starting RePanel.");}
     }
 }

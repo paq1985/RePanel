@@ -1,6 +1,6 @@
 @echo off
 cd /d "%~dp0"
-echo Componente facoltativo per sviluppatori. Richiede SDK .NET 11 e modalita sviluppatore Windows.
+echo Optional developer component / Componente facoltativo - .NET 11 SDK + Windows Developer Mode / Modalita sviluppatore
 dotnet publish listener\Listener.csproj -c Release -r win-x64 --self-contained true -o ListenerPackage
 if errorlevel 1 goto end
 copy /y listener\AppxManifest.xml ListenerPackage\

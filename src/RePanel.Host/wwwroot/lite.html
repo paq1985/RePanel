@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="it"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RePanel Lite</title><link rel="stylesheet" href="lite.css">
+</head><body>
+<header><b>Re<span>Panel</span> Lite</b> <button id="lang">EN</button> <a href="./" id="full">Completa</a></header>
+<main>
+<p role="status" id="state">Connessione…</p>
+<form id="login" hidden>
+<label for="pin" id="help">PIN di 8 cifre mostrato sul PC</label>
+<input id="pin" type="text" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="off" required>
+<button id="go">Collega</button>
+</form>
+<section id="panel" hidden>
+<h1 id="host"></h1>
+<div id="metrics"><div>CPU<strong id="cpu"></strong></div><div>RAM<strong id="memory"></strong></div><div><span id="diskTitle">Disco</span><strong id="disk"></strong></div></div>
+<h2 id="alerts">Ultimi avvisi</h2><ol id="list"></ol>
+<button id="quit">Disconnetti</button>
+</section>
+</main><script src="lite.js"></script>
+</body></html>

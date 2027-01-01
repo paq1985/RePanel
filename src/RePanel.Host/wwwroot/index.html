@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="icon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="center.css"><script src="center.js" defer></script><script src="alerts.js" defer></script><script src="app.js" defer></script>
+  <link rel="stylesheet" href="center.css"><link rel="stylesheet" href="studio.css"><script src="studio.js" defer></script><script src="center.js" defer></script><script src="alerts.js" defer></script><script src="qr.js" defer></script><script src="app.js" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -22,13 +22,14 @@
     </div>
   </header>
   <main>
+    <a class="liteLink" href="lite.html">RePanel Lite · TV</a>
     <section id="pairing" class="pairing page" hidden>
       <div class="pair-card panel">
         <div class="pair-symbol"><div class="device-outline"></div><div class="device-small"></div></div>
         <p class="eyebrow" data-i18n="setup">DEVICE SETUP</p>
-        <h1 data-i18n="pairTitle">Give your screen a new purpose.</h1>
-        <p class="muted" data-i18n="pairHelp">Enter the 8-digit pairing code shown in RePanel on your PC. Your tablet stays exactly as it is.</p>
-        <form id="pairForm">
+        <h1 id="pairHeading" data-i18n="pairTitle">Give your screen a new purpose.</h1>
+        <p id="pairHelp" class="muted" data-i18n="pairHelp">Enter the 8-digit pairing code shown in RePanel on your PC. Your tablet stays exactly as it is.</p>
+        <div id="pairLinks"></div><a id="guideExit" href="./" hidden data-i18n="guideExit">Open on this PC</a><form id="pairForm">
           <label for="pairCode" data-i18n="pairLabel">Pairing code</label>
           <input id="pairCode" type="text" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="off" placeholder="00000000" required>
           <button type="submit" class="button primary" id="pairButton" data-i18n="connect">Connect device</button>
@@ -44,8 +45,14 @@
         <div class="intro-actions"><button class="button subtle" id="fullscreen" data-i18n="fullscreen">Full screen</button><button class="button subtle" id="disconnect" data-i18n="disconnect">Disconnect</button></div>
       </div>
       <p class="notice offline" id="offline" role="status" hidden data-i18n="offline">Connection lost. Values are from the last successful update. Reconnecting…</p>
-      <nav id="switcher"><button id="sys">PC</button><button id="feed">Notifications</button><select id="theme" aria-label="Tema / Theme"></select></nav>
-      <div class="metrics">
+      <nav id="switcher"><div id="dock"><button id="sys">PC</button><button id="feed">Notifications</button><button id="studioTab">Studio</button><button id="programTab" data-i18n="appTab">Apps</button></div><select id="theme" aria-label="Tema / Theme"></select></nav>
+      <section id="programs" class="panel" hidden>
+        <h2 data-i18n="programs">Applications</h2>
+        <input id="findProgram" type="search" autocomplete="off" aria-label="Cerca applicazione / Search applications">
+        <p id="programInfo" class="muted"></p><p id="launchStatus" role="status"></p>
+        <div id="programList"></div>
+      </section>
+      <section id="studio" hidden></section><div class="metrics">
         <section class="panel metric">
           <div class="metric-heading"><span class="glyph cpu-symbol" aria-hidden="true"></span><h2>CPU</h2><span class="metric-tag" data-i18n="load">LOAD</span></div>
           <div class="metric-value"><strong id="cpuValue">—</strong><span>%</span></div>
@@ -78,23 +85,35 @@
         </div>
         <div class="panel controls-panel">
           <div class="section-heading"><div><h2 data-i18n="controls">Quick controls</h2><p class="muted" data-i18n="controlsHelp">Control your Windows PC</p></div></div>
+          <button class="subtle" id="editDeck"></button>
           <div class="control-grid" id="controls">
             <button class="control-button" data-command="volumeDown"><span aria-hidden="true">−</span><span data-i18n="volumeDown">Volume down</span></button>
             <button class="control-button" data-command="volumeUp"><span aria-hidden="true">+</span><span data-i18n="volumeUp">Volume up</span></button>
             <button class="control-button" data-command="mute"><span aria-hidden="true">◉</span><span data-i18n="mute">Mute</span></button>
+            <button class="control-button" data-command="previous"><span aria-hidden="true">|◀</span><span data-i18n="previous"></span></button>
             <button class="control-button" data-command="playPause"><span aria-hidden="true">▶</span><span data-i18n="playPause">Play / pause</span></button>
+            <button class="control-button" data-command="next"><span aria-hidden="true">▶|</span><span data-i18n="next"></span></button>
             <button class="control-button" data-command="calculator"><span aria-hidden="true">⊞</span><span data-i18n="calculator">Calculator</span></button>
             <button class="control-button" data-command="explorer"><span aria-hidden="true">▰</span><span data-i18n="explorer">File Explorer</span></button>
+            <button class="control-button" data-command="soundSettings"><span aria-hidden="true">♫</span><span data-i18n="soundSettings"></span></button>
+            <button class="control-button" data-command="teams"><span aria-hidden="true">T</span><span data-i18n="teams"></span></button>
+            <button class="control-button" data-command="outlook"><span aria-hidden="true">✉</span><span data-i18n="outlook"></span></button>
           </div>
+          <details id="desktopActions" hidden><summary data-i18n="desktopTitle"></summary>
+            <button class="button subtle" data-desktop="lock" data-i18n="pcLock"></button>
+            <button class="button subtle" data-desktop="sleep" data-i18n="pcSleep"></button>
+            <button class="button subtle" data-desktop="shutdown" data-i18n="pcOff"></button>
+            <button class="button subtle" id="listWindows" data-i18n="pcApps"></button>
+            <div id="windows"></div></details>
           <p id="commandFeedback" class="feedback" role="status"></p>
         </div>
       </div>
       <section id="inbox" hidden>
         <div class="sky"><canvas id="art" aria-hidden="true"></canvas><div><h2 id="heading"></h2><p id="summary" aria-live="polite"></p></div></div>
-        <div class="tools"><button id="all"></button><button id="unread"></button><select id="apps" aria-label="App"></select><button id="readAll"></button><button id="clear"></button></div>
+        <div class="tools"><button id="all"></button><button id="unread"></button><select id="apps" aria-label="App"></select><button id="options" aria-expanded="false" aria-label="Opzioni / Options"></button></div><div class="tools" id="extras" hidden><button id="readAll"></button><button id="group"></button><button id="vibrate" hidden></button><button id="quiet"></button><button id="clear"></button></div>
         <div id="noteList"></div><p id="blank"></p><p id="hint"></p>
       </section>
-      <footer><span>RePanel <span class="muted">UI 0.7.0-rc.1</span></span><span id="updated" class="muted">—</span><span class="muted" data-i18n="local">Local connection</span></footer>
+      <footer><span>RePanel <span class="muted">UI 1.0.0-rc.2</span></span><span id="updated" class="muted">—</span><span class="muted" data-i18n="local">Local connection</span></footer>
     </section>
     <p id="loading" class="loading" data-i18n="connecting">Connecting to RePanel…</p>
   </main>

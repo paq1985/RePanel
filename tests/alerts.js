@@ -1,4 +1,4 @@
-var assert=require('node:assert/strict'), Alerts=require('../app/wwwroot/alerts.js');
+var assert=require('node:assert/strict'), Alerts=require('../src/RePanel.Host/wwwroot/alerts.js');
 var a=new Alerts(), rows=[{id:2},{id:1}];
 assert.equal(a.update(rows).unread,0);
 rows.unshift({id:4},{id:3});

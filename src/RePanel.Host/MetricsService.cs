@@ -2,13 +2,17 @@ using Microsoft.AspNetCore.SignalR;
 using System.Runtime.InteropServices;
 
 public record MetricSnapshot(string Host, string Platform, double? Cpu, double? Memory, double? MemoryUsedGb,
-    double? MemoryTotalGb, double? Disk, double? DiskFreeGb, double? DiskTotalGb, long UptimeSeconds, DateTimeOffset At);
+    double? MemoryTotalGb, double? Disk, double? DiskFreeGb, double? DiskTotalGb, long UptimeSeconds, DateTimeOffset At, double? DownloadBps=null, double? UploadBps=null, double? CpuCelsius=null, double? GpuLoad=null) { public uint IdleSeconds => MetricsService.Idle(); }
 
 public sealed class MetricsService(NotificationStore notices, IHubContext<RefreshHub> hub) : BackgroundService
 {
+    [StructLayout(LayoutKind.Sequential)] struct LastInput { public uint Size, Tick; }
+    [DllImport("user32.dll")] static extern bool GetLastInputInfo(ref LastInput data);
+    public static uint Idle(){ var data=new LastInput{Size=8};return OperatingSystem.IsWindows() && GetLastInputInfo(ref data) ? unchecked((uint)Environment.TickCount-data.Tick)/1000 : 0; }
     private MetricSnapshot current = new(Environment.MachineName, RuntimeInformation.OSDescription,
         null, null, null, null, null, null, null, Environment.TickCount64 / 1000, DateTimeOffset.UtcNow);
     private (ulong Idle, ulong Total)? previous;
+    private readonly Telemetry telemetry = new();
     private bool highCpu, highRam;
     private int highCpuSamples, highRamSamples;
     public MetricSnapshot Current => Volatile.Read(ref current);
@@ -18,7 +22,7 @@ public sealed class MetricsService(NotificationStore notices, IHubContext<Refres
         using var timer = new PeriodicTimer(TimeSpan.FromSeconds(2));
         do
         {
-            var next = Read();
+            var next = telemetry.Enrich(Read());
             Volatile.Write(ref current, next);
             await hub.Clients.All.SendAsync("Refresh", stoppingToken);
             // Hysteresis and consecutive samples prevent a flood of alerts.
@@ -57,6 +61,18 @@ public sealed class MetricsService(NotificationStore notices, IHubContext<Refres
                 total = Gb(status.TotalPhysical);
                 used = Gb(status.TotalPhysical - status.AvailablePhysical);
                 memory = 100d * (1d - (double)status.AvailablePhysical / status.TotalPhysical);
+            }
+        }
+        else if (UnixMetrics.Read() is { } sample)
+        {
+            if (previous is { } prior && sample.Ticks > prior.Total && sample.Idle >= prior.Idle)
+                cpu = Math.Clamp(100d * (1d - (double)(sample.Idle - prior.Idle) / (sample.Ticks - prior.Total)), 0, 100);
+            previous = (sample.Idle, sample.Ticks);
+            if (sample.Physical > 0 && sample.Available <= sample.Physical)
+            {
+                total = Gb(sample.Physical);
+                used = Gb(sample.Physical - sample.Available);
+                memory = 100d * (1d - (double)sample.Available / sample.Physical);
             }
         }
         try

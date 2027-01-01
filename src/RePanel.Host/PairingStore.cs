@@ -6,7 +6,18 @@ public sealed class PairingStore
     private readonly object gate = new();
     private readonly TimeProvider clock;
     private readonly Dictionary<string, DateTimeOffset> sessions = new(StringComparer.Ordinal);
-    private string? code;
+    private string? code, ticket;
+    private DateTimeOffset ticketExpiry;
+    public string? NewTicket()
+    {
+        lock(gate)
+        {
+            if(code==null || failures>=8 || clock.GetUtcNow()>=expiry)return null;
+            ticketExpiry=clock.GetUtcNow().AddSeconds(90);
+            ticket=Convert.ToHexString(RandomNumberGenerator.GetBytes(24));
+            return ticket;
+        }
+    }
     private DateTimeOffset expiry;
     private int failures;
 
@@ -19,18 +30,25 @@ public sealed class PairingStore
         {
             code = RandomNumberGenerator.GetInt32(100_000_000).ToString("D8");
             expiry = clock.GetUtcNow().AddMinutes(5);
+            ticket=null;
             failures = 0;
             return code;
         }
     }
 
-    public (string? Token, string? Error) TryPair(string? candidate)
+    public (string? Token, string? Error) TryPair(string? candidate, bool scan=false)
     {
         lock (gate)
         {
             if (failures >= 8) return (null, "locked");
             if (code is null || clock.GetUtcNow() >= expiry) return (null, "expired");
-            if (candidate is null || candidate.Length != 8 ||
+            if(scan)
+            {
+                if(ticket==null || clock.GetUtcNow()>=ticketExpiry || candidate?.Length!=48 ||
+                   !CryptographicOperations.FixedTimeEquals(Encoding.ASCII.GetBytes(candidate),Encoding.ASCII.GetBytes(ticket)))
+                    return (null,"expired");
+            }
+            else if (candidate is null || candidate.Length != 8 ||
                 !CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(candidate), Encoding.UTF8.GetBytes(code)))
             {
                 failures++;
@@ -38,7 +56,7 @@ public sealed class PairingStore
             }
             RemoveExpired();
             if (sessions.Count >= 12) return (null, "locked");
-            code = null;
+            ticket = code = null;
             var token = Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
             sessions[token] = clock.GetUtcNow().AddHours(24);
             return (token, null);
@@ -49,7 +67,7 @@ public sealed class PairingStore
         lock (gate) { RemoveExpired(); return sessions.ContainsKey(token); }
     }
     public void Revoke(string token) { lock (gate) sessions.Remove(token); }
-    public void RevokeAll() { lock (gate) { sessions.Clear(); code = null; } }
+    public void RevokeAll() { lock (gate) { sessions.Clear(); ticket = code = null; } }
     private void RemoveExpired()
     {
         var now = clock.GetUtcNow();

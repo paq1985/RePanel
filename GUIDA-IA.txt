@@ -1,0 +1,103 @@
+AVVISI IA · Windows
+1. Avvia RePanel e collega il telefono. Premi Avvisi IA.
+2. Scegli Attiva accanto al nome che usi. Invia un avviso di prova.
+3. Per ChatGPT e Claude Web fai una domanda in Chrome o Edge e lascia
+   la scheda in primo piano. Non occorre installare nulla nel browser.
+   RePanel verifica la barra degli indirizzi e la presenza del tasto Stop.
+   Non registra né invia indirizzi o conversazioni. Il rilevamento è
+   sperimentale. Risposte brevi, lingua o cambi del browser possono sfuggire.
+   Se cambi finestra può comparire Scheda non visibile. Fine indica anche
+   una risposta interrotta. Evita di attivare insieme l'estensione opzionale.
+4. Per Codex, Claude Code e Antigravity conferma la modifica delle impostazioni
+   personali. Riapri l'app e autorizza il collegamento se richiesto. Viene
+   creata una copia .bak dei file esistenti. Usa Disattiva prima di spostare
+   o eliminare RePanel. Il pulsante indica la configurazione, non verifica
+   l'esecuzione dell'agente. Tutti i dispositivi associati vedono gli avvisi.
+
+AI ALERTS · Windows
+Start RePanel and pair your phone. Open AI alerts and turn on the service you use.
+Send a test alert. Keep ChatGPT or Claude Web in front in Chrome or Edge.
+The experimental detector checks the address bar and Stop button. No URLs or
+conversations are saved or sent. Short turns and browser changes may be missed.
+Hiding the tab interrupts detection. Ending includes cancellation.
+For local agents, approve the personal settings update and reopen the app.
+Approve native prompts if needed. Existing files are backed up. Turn off before
+moving or deleting RePanel. Enabled means configured, not verified. All paired
+devices receive alerts. Do not combine with the extension for the same site.
+
+-------------------- OPZIONI AVANZATE / ADVANCED OPTIONS --------------------
+
+RePanel | Windows x64 | IT
+
+Estrai in una cartella nuova. Chiudi la versione precedente. Avvia AVVIA-WIFI.cmd
+con .NET SDK 11. Mantieni aperto il pannello nel browser e disattiva Non disturbare
+per i suoni. Con Wi-Fi casa conferma il nome della rete e l'IP prima di avviare.
+
+In Studio tocca il meteo nell'orologio. Usa la mia posizione richiede il consenso
+del browser, oppure cerca una città. Ogni 20 minuti con la pagina aperta e visibile,
+il PC contatta Open-Meteo con le coordinate arrotondate a due decimali o con la città.
+Disattiva interrompe gli aggiornamenti. Il PC tiene i risultati in memoria per 15 min.
+Dati meteo © Open-Meteo, https://open-meteo.com/ e ricerca località GeoNames.
+Cronometro parte da zero. Scegli Timer per il conto alla rovescia.
+Musica sul PC usa i tasti multimediali di Windows. Avvia Spotify o il lettore
+preferito sul PC. Windows sceglie la sessione. Il volume è quello di sistema.
+Puoi disabilitare questi controlli nel launcher prima di premere Avvia.
+
+Alternativa avanzata | Estensione per ChatGPT e Claude nel browser del PC
+1. Da Chrome o Edge, Estensioni > Gestisci estensioni, attiva la modalità
+   sviluppatore e carica la cartella AI-Browser come estensione non pacchettizzata.
+   Usala solo su dispositivi autorizzati. Non serve un'estensione sul telefono.
+2. In RePanel scegli Copia chiave avvisi. Nella scheda chatgpt.com o claude.ai
+   apri l'estensione RePanel, incolla la chiave SOLO nella finestra dell'estensione,
+   premi Attiva. La chiave cambia al riavvio del server. Non inserirla nella chat.
+3. Prova con una nuova domanda. L'estensione osserva solo la presenza del tasto
+   di stop, senza leggere i messaggi. Il simbolo ! indica un invio fallito.
+   Riattiva dopo un ricaricamento. Ferma interrompe il monitoraggio.
+   Cambiamenti del sito, schede sospese e risposte rapide possono far perdere eventi.
+   Fine indica che il tasto è scomparso, anche se la risposta è stata interrotta.
+
+Attività IA | Codex locale, Claude Code, Antigravity con supporto hook
+1. Avvia CONFIGURA-IA.cmd dopo la compilazione. Genera tre esempi con il percorso
+   di questa installazione in portable\AI-Setup. Non modifica gli agenti.
+2. In un progetto personale fidato scegli solo gli agenti in uso. Se il file manca,
+   copia il relativo esempio con il nome indicato. Se esiste, fanne una copia e
+   integra le sole voci nuove senza cancellare o duplicare le altre.
+   Codex.json -> .codex/hooks.json (UserPromptSubmit e Stop)
+   Claude.json -> .claude/settings.json (UserPromptSubmit e Stop)
+   Antigravity.json -> .agents/hooks.json (PreInvocation e Stop)
+3. Controlla i comandi e autorizza gli hook nel singolo strumento se richiesto.
+   Riavvia l'agente e invia una nuova attività. Serve lo stesso utente Windows.
+   Se sposti RePanel rigenera e aggiorna i percorsi. Per rimuovere l'integrazione
+   elimina solo le voci RePanel aggiunte. Gli hook ricevono il JSON standard
+   dell'agente e trasmettono al PC solo fonte, stato e ID derivato. Non salvano
+   prompt o risposte. Esecuzioni remote o agenti privi di hook non sono osservati.
+   Se l'agente viene terminato senza evento Stop lo stato può restare in corso.
+   Tutti i pannelli associati vedono gli avvisi nella cronologia di 30 elementi.
+
+RePanel | Windows x64 | EN
+
+Extract to a fresh folder and run AVVIA-WIFI.cmd with .NET 11 SDK. Keep the
+dashboard open and disable Do not disturb for alerts. In Studio choose the clock's
+weather button, then location permission or city search. The PC contacts Open-Meteo
+every 20 minutes while visible using rounded coordinates (2 decimals) or city.
+Disable stops updates. In-memory cache lasts 15 minutes. Weather © Open-Meteo,
+https://open-meteo.com/ and GeoNames. Choose Stopwatch or Timer. PC music sends
+system media keys to the Windows player. Start playback on the PC first. The volume
+is system-wide. Disable music control in the launcher before starting if needed.
+
+Advanced alternative only. Browser alerts: in Chrome/Edge Manage extensions, enable developer mode on an
+authorized PC and load AI-Browser unpacked. In RePanel copy the alert key. In the
+chatgpt.com or claude.ai tab, paste it only into the extension popup and enable.
+Never paste it into chat. Re-enable after reload and replace the key after restarting
+the server. The extension detects stop controls, not text. End includes cancellations.
+Site changes, fast replies and suspended tabs can cause missed events. ! means failure.
+Stop disables monitoring. The phone needs no app.
+
+Local agents: run CONFIGURA-IA.cmd after building. In a trusted project, copy or
+merge the generated AI-Setup templates into the paths shown above. Back up files,
+preserve existing entries, review commands and approve hooks if prompted. Restart
+the agent and start a task as the same Windows user. No automatic changes are made.
+Remove only the added entries to uninstall. Update paths if you move RePanel.
+The hook parses standard input locally, relaying only a derived ID, source and state.
+No prompts or replies are saved. Requires compatible local hooks. If the Stop event
+is lost, a task may remain running. All paired dashboards see the last 30 notices.

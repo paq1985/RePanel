@@ -1,0 +1,46 @@
+RePanel Home | Windows x64 | Prova su rete domestica
+
+Chiudi anche la vecchia icona vicino all'orologio. Estrai lo ZIP in una
+cartella nuova. Avvia AVVIA-WIFI.cmd con .NET SDK 11. La prima compilazione
+può richiedere Internet per i pacchetti .NET. Per riaprire usa lo stesso
+comando o portable\RePanel.exe.
+
+1. Collega PC e telefono alla stessa rete di casa. Scegli Wi-Fi casa e Avvia.
+Conferma la scheda di casa (Wi-Fi o Ethernet). Salta VPN e schede virtuali.
+Se Windows chiede il permesso di rete concedilo solo per la rete privata.
+2. Se appare Certificato telefono, premilo. Il PC mostra l'impronta SHA-256
+e apre la cartella di RePanel.crt. Trasferisci solo questo file pubblico
+tramite un canale fidato, ad esempio un trasferimento Bluetooth già associato.
+Non scaricare certificati da link ricevuti da altri. Confronta l'impronta
+del certificato se disponibile. Se non puoi verificare la provenienza, fermati.
+3. Una CA autorizzata modifica la fiducia del dispositivo. Usa solo dispositivi
+personali. Su Samsung cerca "Installa da memoria dispositivo" o "Certificato CA"
+nelle impostazioni di sicurezza. Seleziona Certificato CA e il file .crt.
+Su iPhone apri il file e installa il profilo in Impostazioni > Generali >
+VPN e gestione dispositivo. In Generali > Info > Impostazioni attendibilità
+certificati attiva la fiducia per la CA RePanel Home appena verificata.
+I nomi e la disponibilità cambiano secondo modello e criteri del dispositivo.
+4. Premi Collega dispositivo sul PC. Inquadra il QR entro 90 secondi oppure
+apri sul telefono l'indirizzo HTTPS mostrato e digita il PIN entro 5 minuti.
+Se vedi un errore HTTPS fermati. Verifica IP, data e certificato. Non ignorare
+gli avvisi. 127.0.0.1 funziona solo nel browser del PC. Se la pagina non si
+apre verifica che la rete non isoli i dispositivi e che il PC resti acceso.
+5. Il certificato dura 90 giorni per quello specifico IP. Se cambia indirizzo
+o scade, rimuovi la vecchia CA e ripeti. A fine prova rimuovi la CA da
+Credenziali utente su Android o il profilo su iOS. Sul PC il certificato
+server è nel deposito Personale dell'utente, con nome RePanel seguito dall'IP.
+La CA non viene installata sul PC. La chiave di firma non viene conservata.
+Non abilitare l'apertura app se desideri solo monitorare il computer.
+
+NOVITÀ · Wi-Fi casa è la scelta iniziale. Al primo avvio premi I per italiano
+o E per inglese. Cambia lingua prima di Avvia e riapri il monitor notifiche.
+La dashboard e Lite hanno anche un selettore indipendente. La guida in tre
+passaggi si apre al primo uso del certificato generato. Riaprila dal pulsante
+Certificato telefono. La conferma è manuale e non controlla il telefono.
+
+Bluetooth PAN · Associa i dispositivi nelle impostazioni di sistema, abilita
+il tethering Bluetooth del telefono e connetti il PC alla rete PAN del telefono
+come punto di accesso. Scegli Bluetooth PAN e Avvia. Serve una sola rete PAN
+con IPv4 privato. Autorizza il certificato relativo al nuovo IP. Entrambi i
+dispositivi devono supportare PAN e consentire il traffico verso il PC.
+Se non disponibile usa il Wi-Fi di casa o un hotspot. Non è Bluetooth BLE.

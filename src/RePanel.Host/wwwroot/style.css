@@ -100,3 +100,18 @@ footer{display:flex;justify-content:space-between;align-items:center;margin-top:
 @media(prefers-reduced-motion:reduce){.fill{transition:none}}
 #toast{position:fixed;z-index:10;top:14px;left:50%;transform:translateX(-50%);width:90%;max-width:470px;padding:17px;border-radius:14px;border:1px solid #51dfc5;background:#193c40;color:#efffff;font-weight:650;box-shadow:0 6px 25px #0007;overflow-wrap:anywhere}
 #readAll{margin-bottom:12px;color:#51dfc5}
+
+#editDeck{margin:0 0 14px}
+#controls button[aria-pressed]{position:relative}
+#controls button[aria-pressed=true]{border-color:#51dfc5}
+#controls button[aria-pressed=true]::after{content:'✓';position:absolute;right:6px;top:3px;color:#51dfc5}
+#controls button[aria-pressed=false]{opacity:.58;border-style:dashed}
+#pairLinks canvas{display:block;margin:10px auto;width:min(100%,222px);image-rendering:pixelated}
+#desktopActions{margin:18px 0}
+#desktopActions summary{cursor:pointer;padding:8px 0}
+#desktopActions button{margin:4px 0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+
+#guideExit{display:block;text-align:center;padding:12px;color:var(--a)}
+
+.liteLink{display:block;margin:4px auto;padding:7px;width:fit-content;color:var(--a,#51dfc5);font-size:14px}
+#switcher button:focus-visible,.launchTile:focus-visible{outline:3px solid var(--a);outline-offset:2px}

@@ -1,6 +1,6 @@
 @echo off
 cd /d "%~dp0"
-echo Accesso locale - apri http://127.0.0.1:8765
+echo PC only / Solo PC - http://127.0.0.1:8765
 if exist "app\RePanel.exe" (
   app\RePanel.exe
 ) else if exist "runtime\dotnet.exe" (

@@ -1,0 +1,35 @@
+RePanel | Windows x64 | Home Wi-Fi and Bluetooth PAN
+
+Extract the entire ZIP into a new folder. Close older RePanel instances.
+Run AVVIA-WIFI.cmd and press E for English or I for Italian the first time.
+The tests and build require .NET SDK 11 and may download build dependencies.
+After the build use portable\RePanel.exe. Change language before Start.
+Close and reopen the Windows alert listener after changing language.
+Use the IT / EN switch in the web dashboard or Lite at any time.
+
+Home Wi-Fi is the default. Join the same trusted private network on both
+devices, press Start and confirm the PC's Wi-Fi or Ethernet address.
+Skip VPNs and virtual networks. Only allow firewall access on private networks.
+
+For Bluetooth PAN, pair the devices in OS settings, enable Bluetooth
+tethering and join the phone's network on the PC as a PAN access point.
+Select Bluetooth PAN in RePanel, then Start. Only one private IPv4 PAN must
+be active. Both devices must support PAN and allow the phone to reach the
+PC. If unavailable, use Home Wi-Fi or a Wi-Fi hotspot. This is not BLE.
+
+The Windows launcher can create a certificate for each address. On first
+use, the three-step guide opens automatically for the generated certificate.
+1. Select the phone type and show RePanel.crt. Transfer only this public
+file through a trusted channel, e.g. paired Bluetooth where supported.
+A CA changes device trust. Verify the origin and SHA-256 fingerprint.
+2. On Android search Settings for Install CA certificate. On iOS/iPadOS
+open the profile and install under General > VPN & Device Management,
+then enable the verified CA under General > About > Certificate Trust Settings.
+Only do this on personal devices. Stop if the certificate cannot be verified.
+3. Confirm in RePanel and open the QR within 90 seconds, or use the HTTPS
+address and 8-digit PIN. Never ignore browser security warnings.
+
+The wizard does not install or inspect phone credentials remotely. Repeat
+if the IP changes or the certificate expires after 90 days. Remove old
+CAs from user credentials or profiles. The signing key is discarded after
+issuance. To disconnect sessions choose Disconnect all. Close RePanel to stop.

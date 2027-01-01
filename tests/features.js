@@ -1,0 +1,43 @@
+const assert=require('node:assert/strict'), vm=require('node:vm'), fs=require('node:fs');
+const read=name=>fs.readFileSync('src/RePanel.Host/wwwroot/'+name+'.js','utf8');
+const nodes={}, data={};
+function node(){
+  return {value:'',children:[],dataset:{},setAttribute(){},append(...items){this.children.push(...items)},
+    set textContent(s){this.text=s;this.children=[]},get textContent(){return this.text}};
+}
+const $=id=>nodes[id]??=node();
+const storage=(key,value)=>value===undefined?data[key]:data[key]=value;
+const studio=read('studio');
+const ctx=vm.createContext({$,storage,confirm:()=>true,tr:a=>a,document:{createElement:node}});
+vm.runInContext(studio.slice(studio.indexOf(' const dayKey'),studio.indexOf(' let wallpaper')),ctx);
+ctx.agenda();
+$('eventTime').value='13:00';$('eventTitle').value='Call';$('addEvent').onclick();
+$('eventTime').value='09:00';$('eventTitle').value='Review';$('addEvent').onclick();
+assert.equal(JSON.parse(data.appointments)[0].title,'Review');
+assert.equal($('events').children.length,2);
+$('events').children[0].children[1].onclick();
+assert.equal(JSON.parse(data.appointments).length,1);
+$('eventDay').value='2035-02-02';$('eventDay').onchange();
+assert.equal($('calendar').value,'2035-02-02');
+assert.equal($('events').children.length,0);
+vm.runInContext("jobRows=['done','running'].map(s=>({title:'RP:'+s+':000000000001',source:'Codex',message:'Demo'}));jobs();telemetry()",ctx);
+assert.equal($('jobs').children.length,1);
+assert.equal($('jobs').children[0].dataset.state,'done');
+assert($('traffic').textContent.includes('—'));
+vm.runInContext("lastMetrics={downloadBps:2100000,uploadBps:12000,gpuLoad:0,cpuCelsius:52};telemetry()",ctx);
+assert($('traffic').textContent.includes('2.1 MB/s'));
+assert($('sensors').textContent.includes('GPU 0%'));
+const pixels=new Set();
+ctx.document.createElement=()=>({...node(),getContext:()=>({fillRect(x,y,w){if(w===6)pixels.add([x,y].join())}})});
+vm.runInContext(read('qr'),ctx);
+const canvas=ctx.pairQR('https://192.168.100.100:65535/');
+assert.equal(canvas.width,222);
+assert(pixels.size>300);
+assert(pixels.has('24,24'));
+console.log('Agenda, AI events, telemetry and local QR rendering passed');
+assert(ctx.pairQR('https://192.168.100.100:65535/?lang=en#join-'+'A'.repeat(48)).width>222);
+console.log('QR capacity with language and single-use ticket passed');
+vm.runInContext("jobRows=[{title:'RP:lost:000000000008',source:'ChatGPT',message:''}];jobs()",ctx);
+assert.equal($('jobs').children[0].dataset.state,'lost');
+assert($('jobs').children[0].textContent.includes('Scheda non visibile'));
+console.log('Lost focus is distinct from task completion');

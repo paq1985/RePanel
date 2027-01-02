@@ -353,11 +353,11 @@
       });
     });
   };
-  function showConnectionGuide(links,hash,ticket){
+  function showConnectionGuide(links,hash,ticket,allowHttp){
     var match=/^#connect-(\d+)$/.exec(hash);
     if(!match||!Array.isArray(links)||!links.length)return false;
     var selected=links[Number(match[1])]||links[0];
-    if(!mobileLink(selected))return false;
+    if(!mobileLink(selected,allowHttp))return false;
     show('loading',false);show('pairing',true);show('pairForm',false);
     show('dashboard',false);show('guideExit',true);
     el('pairHeading').setAttribute('data-i18n','scanTitle');
@@ -375,8 +375,8 @@
     localize();
     return true;
   }
-  function mobileLink(s){
-    var m=/^https:\/\/(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3}):(\d{1,5})\/$/.exec(s);
+  function mobileLink(s,allowHttp){
+    var m=(allowHttp?/^https?:\/\/(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3}):(\d{1,5})\/$/:/^https:\/\/(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3}):(\d{1,5})\/$/).exec(s);
     if(!m||+m[5]<1024||+m[5]>65535)return false;
     for(var i=1;i<=4;i++)if(+m[i]>255||String(+m[i])!==m[i])return false;
     return +m[1]===10||(+m[1]===192&&+m[2]===168)||(+m[1]===172&&+m[2]>=16&&+m[2]<=31);
@@ -387,15 +387,16 @@
     var join=/^#join-([0-9A-F]{48})$/.exec(hash);
     if(guide||join)window.history.replaceState(null,'',location.pathname+location.search);
     request('GET','/api/session',null,function(status,data){
-      if(status===200 && showConnectionGuide(data.links,guide?guide[1]:hash,guide&&guide[2]))return;
-      if(join && location.protocol==='https:' && status===200 && !data.paired){
+      var allowHttp=Boolean(data&&data.allowHttp);
+      if(status===200 && showConnectionGuide(data.links,guide?guide[1]:hash,guide&&guide[2],allowHttp))return;
+      if(join && (location.protocol==='https:'||allowHttp) && status===200 && !data.paired){
         request('POST','/api/pair',{code:null,ticket:join[1]},function(result,response){
           if(result===200 && response.paired){setPaired(true);return;}
           setPaired(false);setPairFeedback(response.error||'network');
         });
         return;
       }
-      if(status===200 && Array.isArray(data.links))data.links.filter(mobileLink).forEach(function(link){
+      if(status===200 && Array.isArray(data.links))data.links.filter(function(link){return mobileLink(link,allowHttp);}).forEach(function(link){
         var box=document.createElement('div');
         box.textContent=link;box.appendChild(pairQR(link));el('pairLinks').appendChild(box);
       });

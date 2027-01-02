@@ -44,6 +44,11 @@ for(const url of ['http://127.0.0.1:8765/','https://127.0.0.1:8765/','https://lo
 }
 assert(c.mobileLink('https://172.31.0.5:8765/'));
 assert(c.mobileLink('https://10.2.0.1:8765/'));
+assert.equal(c.mobileLink('http://192.168.1.1:8765/'),false);
+assert.equal(c.mobileLink('http://192.168.1.1:8765/',true),true);
+assert.equal(c.mobileLink('http://127.0.0.1:8765/',true),false);
+assert.equal(c.mobileLink('http://8.8.8.8:8765/',true),false);
+assert.equal(c.showConnectionGuide(['http://192.168.1.1:8765/'],'#connect-0',ticket,true),true);
 console.log('Mobile QR address restrictions passed');
 c.language='it';
 assert(c.showConnectionGuide(links,'#connect-0',ticket));

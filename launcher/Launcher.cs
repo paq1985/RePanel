@@ -60,7 +60,7 @@ partial class Launcher : Form {
         language=ActionAt(T("English","Italiano"),370,14,135,ChangeLanguage);
         language.BringToFront();
         state=TextAt("",65,10,Color.White,42);
-        Combo(mode,115,300);mode.Items.AddRange(new object[]{T("Wi-Fi casa · HTTPS","Home Wi-Fi · HTTPS"),"Bluetooth PAN",T("Solo questo PC","This PC only"),T("Wi-Fi · certificato esistente","Wi-Fi · existing certificate"),T("Bluetooth diretto (BLE · beta)","Direct Bluetooth (BLE · beta)")});mode.SelectedIndex=Array.IndexOf(Environment.GetCommandLineArgs(),"--pan")>=0?1:0;
+        Combo(mode,115,300);mode.Items.AddRange(new object[]{T("Wi-Fi casa · HTTPS","Home Wi-Fi · HTTPS"),"Bluetooth PAN",T("Solo questo PC","This PC only"),T("Wi-Fi · certificato esistente","Wi-Fi · existing certificate"),T("Bluetooth diretto (BLE · beta)","Direct Bluetooth (BLE · beta)"),T("Wi-Fi casa · rapido (HTTP)","Home Wi-Fi · quick (HTTP)")});mode.SelectedIndex=Array.IndexOf(Environment.GetCommandLineArgs(),"--pan")>=0?1:0;
         toggle=ActionAt(T("Avvia","Start"),340,110,165,()=>{if(host==null)StartHost();else StopHost();},true);
         caption=TextAt(T("Indirizzo HTTPS per il telefono","HTTPS address for your phone"),171,10,mint);
         Combo(addresses,200,480);
@@ -203,28 +203,31 @@ partial class Launcher : Form {
         return "";
     }
     void ShowQR(){
-        if(!ready||host==null||mode.SelectedIndex==2||addresses.SelectedItem==null)return;
+        if(!ready||host==null||mode.SelectedIndex==2||mode.SelectedIndex==4||addresses.SelectedItem==null)return;
         var link=addresses.SelectedItem.ToString();
-        if(!link.StartsWith("https://",StringComparison.OrdinalIgnoreCase))return;
+        if(!link.StartsWith("https://",StringComparison.OrdinalIgnoreCase) && !(mode.SelectedIndex==5 && link.StartsWith("http://",StringComparison.OrdinalIgnoreCase)))return;
         host.StandardInput.WriteLine("qr");
     }
     void Guide(){
         if(host!=null)return;
         caption.Text=mode.SelectedIndex==2?T("Solo PC · usa Apri sul PC qui sotto","PC only · choose Open on PC below")
             :mode.SelectedIndex==4?T("Pagina Bluetooth BLE (Android Chrome/Edge)","Bluetooth BLE page (Android Chrome/Edge)")
+            :mode.SelectedIndex==5?T("Indirizzo HTTP rapido (solo rete di casa fidata)","Quick HTTP address (trusted home network only)")
             :T("Indirizzo HTTPS per il telefono","HTTPS address for your phone");
         state.Text=new[]{
             T("Collega i dispositivi alla rete di casa e premi Avvia. Al primo uso autorizza il certificato sul telefono.","Connect both devices to your home network and press Start. Follow the certificate guide on first use."),
             T("1. Attiva il tethering Bluetooth e collega il PC alla rete PAN. Poi premi Avvia.","Enable Bluetooth tethering, join the PAN on the PC, then press Start."),
             T("1. Per collegare il telefono scegli Wi-Fi o Bluetooth. Per provare solo sul PC premi Avvia.","For mobile devices use Wi-Fi or Bluetooth. Press Start to test on this PC."),
             T("Usa un certificato già configurato per la rete locale.","Use a certificate already configured for your network."),
-            T("Nessun Wi-Fi né certificato. Richiede Bluetooth BLE sul PC e Chrome/Edge su Android.","No Wi-Fi or certificate needed. Requires BLE peripheral support on PC and Chrome/Edge on Android.")
+            T("Nessun Wi-Fi né certificato. Richiede Bluetooth BLE sul PC e Chrome/Edge su Android.","No Wi-Fi or certificate needed. Requires BLE peripheral support on PC and Chrome/Edge on Android."),
+            T("Collegamento immediato senza certificato (QR + PIN). Usa solo sulla tua rete Wi-Fi di casa fidata.","Instant connection without a certificate (QR + PIN). Use only on your trusted home Wi-Fi.")
         }[mode.SelectedIndex];
     }
     void RefreshUI(){
         language.Enabled=host==null;
         revoke.Enabled=ready;
-        qr.Enabled=ready && mode.SelectedIndex!=2 && mode.SelectedIndex!=4 && addresses.Items.Count>0 && addresses.Items[0].ToString().StartsWith("https://");
+        qr.Enabled=ready && mode.SelectedIndex!=2 && mode.SelectedIndex!=4 && addresses.Items.Count>0 &&
+            (addresses.Items[0].ToString().StartsWith("https://") || (mode.SelectedIndex==5 && addresses.Items[0].ToString().StartsWith("http://")));
         media.Enabled=chooseApps.Enabled=allowApps.Enabled=host==null;
         toggle.Text=host==null?T("Avvia","Start"):T("Ferma","Stop");mode.Enabled=host==null;
         open.Enabled=renew.Enabled=ready;copy.Enabled=ready&&secret.Length==64;
@@ -305,7 +308,7 @@ partial class Launcher : Form {
         if(line=="REPANEL_CERT_ERROR") error=T("Certificato HTTPS non accessibile. Chiedi assistenza IT o scegli Solo questo PC.","Cannot access the HTTPS certificate. Check permissions or use PC only.");
         if(line.Contains("HTTPS required") && error.Length==0)error=T("Nessun certificato HTTPS valido per questa rete. Contatta l’IT o scegli Solo questo PC.","No valid certificate. Try Home Wi-Fi or PC only.");
         if(line=="REPANEL_PAN_ERROR" || (line.Contains("Bluetooth")&&line.Contains("riprova")))error=T("Collega il PC a una sola rete Bluetooth PAN e riprova. Vedi BLUETOOTH.md.","Connect to one Bluetooth PAN and retry. Check the phone's tethering settings.");
-        if(mode.SelectedIndex!=2 && mode.SelectedIndex!=4 && line.Contains("On your tablet: https://")){
+        if(mode.SelectedIndex!=2 && mode.SelectedIndex!=4 && (line.Contains("On your tablet: https://") || (mode.SelectedIndex==5 && line.Contains("On your tablet: http://")))){
             addresses.Items.Add(line.Substring(line.IndexOf("http")).Trim());addresses.SelectedIndex=0;
         }
         if(line.Contains("Local notification key:"))secret=line.Substring(line.LastIndexOf(' ')+1);
@@ -336,8 +339,8 @@ partial class Launcher : Form {
     void StartHost(){
         error="";code.Tag=null;state.Text=T("Avvio in corso…","Starting…");
         fingerprint="";homeIp="";
-        var args=new[]{"--lan","--bluetooth --home-pan","","--lan",""}[mode.SelectedIndex];
-        if(mode.SelectedIndex==0){
+        var args=new[]{"--lan","--bluetooth --home-pan","","--lan","","--lan --allow-http"}[mode.SelectedIndex];
+        if(mode.SelectedIndex==0 || mode.SelectedIndex==5){
             homeIp=SelectHomeIp();
             if(homeIp.Length==0){state.Text=T("Nessuna rete privata selezionata. Controlla il Wi-Fi e riprova.","No private network selected. Check Wi-Fi and retry.");return;}
             args+=" --home-ip="+homeIp;

@@ -61,6 +61,7 @@ var availableCommands=controls ? PcCommands.Available : mediaOnly
 var desktop = OperatingSystem.IsWindows() && controls && args.Contains("--desktop-actions");
 var allowApps=args.Contains("--apps");
 var catalog=new ApplicationCatalog(allowApps);
+var allowHttp = lan && !bluetooth && args.Contains("--allow-http");
 var certPassword=Environment.GetEnvironmentVariable("REPANEL_PFX_PASSWORD");
 Environment.SetEnvironmentVariable("REPANEL_PFX_PASSWORD",null);
 var certificates = new Dictionary<IPAddress,System.Security.Cryptography.X509Certificates.X509Certificate2>();
@@ -81,22 +82,25 @@ if (lan)
         Environment.ExitCode=3;
         return;
     }
-    try
+    if (!allowHttp)
     {
-        certificates=BrowserHttps.Select(addresses,Environment.GetEnvironmentVariable("REPANEL_PFX"),certPassword);
-        if(homeIp!=null && certificates.Count==0 && string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("REPANEL_PFX")))
-            certificates.Add(addresses[0],HomeTls.Get(addresses[0]));
-    }
-    catch(Exception e) when(e is CryptographicException or IOException or UnauthorizedAccessException or NotSupportedException)
-    {
-        Console.Error.WriteLine("REPANEL_CERT_ERROR");
-    }
-    addresses=addresses.Where(ip=>certificates.ContainsKey(ip)).ToArray();
-    if(addresses.Length==0)
-    {
-        Console.Error.WriteLine("HTTPS required: no suitable server certificate for a private address.");
-        Environment.ExitCode=4;
-        return;
+        try
+        {
+            certificates=BrowserHttps.Select(addresses,Environment.GetEnvironmentVariable("REPANEL_PFX"),certPassword);
+            if(homeIp!=null && certificates.Count==0 && string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("REPANEL_PFX")))
+                certificates.Add(addresses[0],HomeTls.Get(addresses[0]));
+        }
+        catch(Exception e) when(e is CryptographicException or IOException or UnauthorizedAccessException or NotSupportedException)
+        {
+            Console.Error.WriteLine("REPANEL_CERT_ERROR");
+        }
+        addresses=addresses.Where(ip=>certificates.ContainsKey(ip)).ToArray();
+        if(addresses.Length==0)
+        {
+            Console.Error.WriteLine("HTTPS required: no suitable server certificate for a private address.");
+            Environment.ExitCode=4;
+            return;
+        }
     }
 }
 certPassword=null;
@@ -110,7 +114,10 @@ builder.WebHost.ConfigureKestrel(options =>
     options.Listen(IPAddress.Loopback, port);
     if (lan)
         foreach (var address in addresses)
-            options.Listen(address, port, endpoint => endpoint.UseHttps(certificates[address]));
+        {
+            if (allowHttp) options.Listen(address, port);
+            else options.Listen(address, port, endpoint => endpoint.UseHttps(certificates[address]));
+        }
     options.Limits.MaxRequestBodySize = 4096;
     options.AddServerHeader = false;
 });
@@ -286,16 +293,18 @@ Console.WriteLine($"  On this PC: http://127.0.0.1:{port}");
 if (lan)
 {
     if (bluetooth) Console.WriteLine("  Bluetooth PAN | Apri sul dispositivo associato:");
-    foreach (var address in addresses) Console.WriteLine($"  On your tablet: https://{address}:{port}");
+    foreach (var address in addresses) Console.WriteLine($"  On your tablet: {remoteScheme}://{address}:{port}");
     if (addresses.Length == 0) Console.WriteLine("  No compatible private IPv4 interface detected.");
-    Console.WriteLine("  HTTPS on remote interfaces. Local loopback uses HTTP.");
+    Console.WriteLine(allowHttp
+        ? "  Quick Home Wi-Fi mode (HTTP on trusted private LAN only)."
+        : "  HTTPS on remote interfaces. Local loopback uses HTTP.");
 }
 else Console.WriteLine("  Start with --lan to connect another device.");
 PrintPairCode();
 Console.WriteLine($"  Local notification key: {notifyKey}");
 Console.WriteLine("  Console: pair = new code | revoke = disconnect every device | Ctrl+C = exit");
 var managed = args.Contains("--launcher") && Console.IsInputRedirected;
-if(managed && OperatingSystem.IsWindows())app.Lifetime.ApplicationStarted.Register(()=>{
+app.Lifetime.ApplicationStarted.Register(()=>{
     _=AiEvent.Bridge(notifications,app.Lifetime.ApplicationStopping);
 });
 if (managed) app.Lifetime.ApplicationStarted.Register(() => Console.WriteLine("REPANEL_READY"));

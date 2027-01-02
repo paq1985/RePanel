@@ -13,7 +13,7 @@ if(args.Length==3 && args[0]=="--ai-config"){
 }
 if(args.Length>0 && args[0]=="--ai-hook")
 {
-    if(OperatingSystem.IsWindows() && args.Length==3)await AiEvent.Hook(args[1],args[2]);
+    if(args.Length==3)await AiEvent.Hook(args[1],args[2]);
     Console.WriteLine("{}");
     return;
 }
@@ -62,6 +62,7 @@ var desktop = OperatingSystem.IsWindows() && controls && args.Contains("--deskto
 var allowApps=args.Contains("--apps");
 var catalog=new ApplicationCatalog(allowApps);
 var allowHttp = lan && !bluetooth && args.Contains("--allow-http");
+var remoteScheme = allowHttp ? "http" : "https";
 var certPassword=Environment.GetEnvironmentVariable("REPANEL_PFX_PASSWORD");
 Environment.SetEnvironmentVariable("REPANEL_PFX_PASSWORD",null);
 var certificates = new Dictionary<IPAddress,System.Security.Cryptography.X509Certificates.X509Certificate2>();
@@ -148,7 +149,7 @@ app.Use(async (context, next) =>
     res.Headers["Referrer-Policy"] = "no-referrer";
     res.Headers["Content-Security-Policy"] = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'";
     res.Headers["Cache-Control"] = "no-store";
-    if (!req.IsHttps && req.Host.Host is not ("localhost" or "127.0.0.1")) { res.StatusCode=403; return; }
+    if (!req.IsHttps && !allowHttp && req.Host.Host is not ("localhost" or "127.0.0.1")) { res.StatusCode=403; return; }
     if (!allowedHosts.Contains(req.Host.Host) || (req.Host.Port ?? 80) != port ||
         !NetworkPolicy.IsAllowed(context.Connection.RemoteIpAddress, lan))
     {
@@ -181,12 +182,12 @@ app.Use(async (context, next) =>
 app.MapHub<RefreshHub>("/live");
 app.UseDefaultFiles();
 app.UseStaticFiles();
-app.MapGet("/api/session", (HttpContext ctx) => Results.Ok(new { paired = IsPaired(ctx), version = "1.0.0",
+app.MapGet("/api/session", (HttpContext ctx) => Results.Ok(new { paired = IsPaired(ctx), version = "1.0.0", allowHttp,
     links = ctx.Connection.RemoteIpAddress is {} ip && IPAddress.IsLoopback(ip)
-        ? addresses.Select(a=>$"https://{a}:{port}/").ToArray() : Array.Empty<string>() }));
+        ? addresses.Select(a=>$"{remoteScheme}://{a}:{port}/").ToArray() : Array.Empty<string>() }));
 app.MapPost("/api/pair", (PairRequest request, HttpContext ctx) =>
 {
-    if(request.Ticket!=null && !ctx.Request.IsHttps)return Results.StatusCode(403);
+    if(request.Ticket!=null && !ctx.Request.IsHttps && !allowHttp)return Results.StatusCode(403);
     var result = pairing.TryPair(request.Ticket??request.Code,request.Ticket!=null);
     if (result.Token is null)
         return Results.Json(new { error = result.Error }, statusCode: result.Error == "locked" ? 429 : 401);
